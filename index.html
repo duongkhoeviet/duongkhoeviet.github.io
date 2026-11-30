@@ -1765,6 +1765,12 @@ html,body{overflow-x:clip}
 .dh-steps b{color:#7E1E12;font-size:15.5px}.dh-steps span{color:#4A3A32;font-size:15px;line-height:1.55}
 .dh-steps a{color:#7E1E12;font-weight:600}
 @media(max-width:820px){.dh-card{grid-template-columns:1fr;padding:16px;gap:20px}.dh-ph img{aspect-ratio:4/3}}
+.mf-who{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:8px 16px 8px 8px;border-radius:999px;background:#fff;border:1px solid #E3CFB4;text-decoration:none;color:#3A1712;font-size:14.5px;box-shadow:0 8px 20px -14px rgba(90,30,20,.5);transition:.2s}
+.mf-nm{font-style:normal}@media(max-width:560px){.mf-nm{display:none}}
+.mf-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #C9A06A}
+.mf-who b{color:#7E1E12}.mf-who i{font-style:normal;color:#7E1E12;font-weight:700}
+.mf-who:hover{transform:translateY(-2px);border-color:#A52A1E}
+@media(max-width:560px){.mf-who{font-size:13.5px;border-radius:16px}}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2251,10 +2257,11 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   <canvas class="sparkles" data-tone="light" aria-hidden="true"></canvas>
   <div class="wrap mf-grid">
     <div class="mf-copy">
-      <p class="vk-eyebrow in mf-id"><img class="mf-ava" src="img/ava-thao.jpg" alt="" aria-hidden="true"><span>Bích Thảo · Người sáng lập<span class="mf-dkv"> Dưỡng Khỏe Việt</span><br>Huấn luyện nâng cao cho người làm nghề chăm mẹ sau sinh</span></p>
+      <p class="vk-eyebrow in mf-id"><img class="mf-ava" src="img/ava-thao.jpg" alt="" aria-hidden="true"><span><i class="mf-nm">Bích Thảo · </i>Người đứng sau hơn 4.500 ca<span class="mf-dkv"> chăm mẹ và bé của học viên</span><br>Huấn luyện nâng cao cho người làm nghề chăm mẹ sau sinh</span></p>
       <h1 class="vk-h1 in">Tự do bằng nghề.<br><em>Nhẹ tay mà vững, tự chủ mà không đi một mình.</em></h1>
       <div class="mf-body mf-chat in">
-        <p>Từ 2023, Bích Thảo âm thầm đứng sau những người làm nghề chăm mẹ sau sinh đang kín lịch. Nay Thảo mở trọn lộ trình: <b>từ người mới vào nghề</b>, <b>đến khi khách đông phải xếp lịch</b>, rồi <b>làm chủ thương hiệu của riêng mình</b>. Thảo đã đi con đường này. Bạn cũng đi được.</p>
+        <p>Từ 2023, Thảo âm thầm <b>chỉnh từng lực tay, từng câu nói với mẹ</b> cho những người làm nghề nay đã kín lịch, có thương hiệu và đội ngũ riêng. Giờ Thảo mở lộ trình cho người đi sau.</p>
+        <a class="mf-who" href="#dong-hanh"><img src="img/ava-my.jpg" alt="My, sáng lập Tâm An Babycare" width="44" height="44"><span>Một người Thảo đứng sau: <b>My, sáng lập Tâm An Babycare</b></span><i aria-hidden="true">→</i></a>
       </div>
       <div class="ctas in">
         <a class="btn" href="https://zalo.me/0967678787" target="_blank" rel="noopener" data-book="zalo">Giữ chỗ trải nghiệm 1:1 cùng Thảo <span aria-hidden="true">→</span></a>
