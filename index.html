@@ -1778,6 +1778,25 @@ html,body{overflow-x:clip}
 .eg-all{margin-top:54px}
 @media(max-width:640px){.eg-pain{padding:16px;margin-top:28px}}
 .eg-kq{margin-top:50px}
+.lm{list-style:none;padding:0;margin:26px auto 0;max-width:1000px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.lm::before{content:"";position:absolute;left:12.5%;right:12.5%;top:22px;height:3px;background:linear-gradient(90deg,#C9A06A,#A52A1E 40%,#E3CFB4 60%,#E3CFB4);border-radius:3px}
+.lm li{position:relative;text-align:center}
+.lm a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#3A1712;padding:0 8px}
+.lm-n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:#fff;border:3px solid #C9A06A;color:#7E1E12;position:relative;z-index:1;margin-bottom:6px;transition:.2s}
+.lm-hot .lm-n{background:#7E1E12;border-color:#7E1E12;color:#fff;box-shadow:0 0 0 6px rgba(165,42,30,.15)}
+.lm-soon .lm-n{border-color:#E3CFB4;color:#B89A80}
+.lm i{font-style:normal;font-size:12.5px;color:#8A6A4E;line-height:1.35}
+.lm b{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600}
+.lm-soon b{color:#8A6A4E}
+.lm-tag{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#7E1E12;color:#fff;margin-top:2px}
+.lm-soon .lm-tag{background:#F3E4CC;color:#7E1E12}
+.lm a:hover .lm-n{transform:scale(1.08)}
+.lm-cta{margin:30px auto 0;max-width:760px;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:18px;background:#3A1712;color:#F6E7D3}
+.lm-cta p{margin:0;font-size:15.5px;line-height:1.55;flex:1}.lm-cta b{color:#E8C48E}
+.lm-cta .btn{white-space:nowrap}
+@media(max-width:700px){.lm{grid-template-columns:1fr;gap:14px;max-width:420px}.lm::before{left:22px;right:auto;top:22px;bottom:22px;width:3px;height:auto;background:linear-gradient(180deg,#C9A06A,#A52A1E 40%,#E3CFB4 60%)}
+.lm li{text-align:left}.lm a{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:center;padding:0}.lm-n{grid-row:span 3;margin:0}.lm i{min-height:0}.lm-tag{justify-self:start}
+.lm-cta{flex-direction:column;text-align:center}.lm-cta .btn{white-space:normal}}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2358,13 +2377,14 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 </div>
     <div class="eg-lt" id="lo-trinh">
       <p class="vk-kicker center">Lộ trình trọn vẹn</p>
-      <h3 class="eg-lt-h">Từ người mới vào nghề <em>đến khi khách đông phải xếp lịch.</em></h3>
-      <ol class="lt-g">
-      <li><span class="lt-n">01</span><i class="lt-who">Mới vào nghề</i><h3>Chạm Từng Lớp</h3><p>Nền tay nghề: chạm nhẹ mà sâu, tay không gồng, mẹ thấy rõ khác biệt từ buổi đầu.</p><a href="#eg-ctl">Xem ngay →</a></li>
-      <li class="lt-hot"><span class="lt-tag">Đang tuyển sinh</span><span class="lt-n">02</span><i class="lt-who">Đang đi ca, khách chưa ở lại</i><h3>Giữ Khách</h3><p>Phương pháp cùng quy trình trước, trong, sau ca. Mẹ đặt lại lịch đến hết cữ và lâu hơn.</p><a href="#eg-gk">Xem lịch lớp →</a></li>
-      <li><span class="lt-tag lt-soon">Sắp mở</span><span class="lt-n">03</span><i class="lt-who">Khách ổn, muốn tăng thu nhập</i><h3>Tăng Thu</h3><p>Tăng thu nhập trên chính khách quen: chăm thêm ông bà, người thân trong nhà.</p><a href="#eg-next">Xem chặng tiếp →</a></li>
-      <li><span class="lt-tag lt-soon">Sắp mở</span><span class="lt-n">04</span><i class="lt-who">Khách quá đông, muốn làm chủ</i><h3>Tự Chủ</h3><p>Đội ngũ, hệ thống, thương hiệu và website mang tên mình. Đồng hành 1:1.</p><a href="#eg-next">Xem chặng tiếp →</a></li>
-    </ol>
+      <h3 class="eg-lt-h">Bạn đang đứng ở bậc nào?</h3>
+      <ol class="lm">
+        <li><a href="#eg-ctl"><span class="lm-n">1</span><i>Mới vào nghề</i><b>Chạm Từng Lớp</b></a></li>
+        <li class="lm-hot"><a href="#eg-gk"><span class="lm-n">2</span><i>Đang đi ca, khách chưa ở lại</i><b>Giữ Khách</b><em class="lm-tag">Đang tuyển sinh</em></a></li>
+        <li class="lm-soon"><a href="#eg-next"><span class="lm-n">3</span><i>Khách ổn, muốn tăng thu nhập</i><b>Tăng Thu</b><em class="lm-tag">Sắp mở</em></a></li>
+        <li class="lm-soon"><a href="#eg-next"><span class="lm-n">4</span><i>Khách quá đông, muốn làm chủ</i><b>Tự Chủ</b><em class="lm-tag">Sắp mở</em></a></li>
+      </ol>
+      <div class="lm-cta"><p><b>Chưa biết mình ở bậc nào?</b> 5 phút trắc nghiệm, biết ngay bạn đang vững ở đâu và bước tiếp theo là gì.</p><a class="btn js-open-quiz" href="#diem-nghen">Làm trắc nghiệm nghề 5 phút, miễn phí →</a></div>
     </div>
     <p class="vk-kicker center eg-all">Mọi mảnh ghép trong hệ sinh thái</p>
     <div class="eg-grid">
