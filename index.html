@@ -1820,6 +1820,11 @@ body h1 em,body h2 em,body h3 em,body h4 em,body .sp-h em,body .vk-h2 em,body .v
 :is(h1,h2,h3,h4) :is(em,b,i):not(#_){font-family:"Playfair Display",Georgia,serif!important}
 .vk-stat b:not(#_),.nt-price:not(#_),.vk-recap-r b:not(#_),.pp-who figcaption b:not(#_){font-family:"Playfair Display",Georgia,serif!important}
 .vk-recap-n{margin:10px 0 0;font-size:15px;line-height:1.55;color:#7A3A2A;max-width:560px}
+/* đơn giản hoá phông 30/11 */
+:is(h1,h2,h3,h4) :is(em,i):not(#_),.sp-h em:not(#_),.vk-h2 em:not(#_),.vk-h1 em:not(#_){font-style:normal!important}
+.hero-mf h1.vk-h1 em:not(#_){font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-style:normal!important;font-weight:500!important;font-size:.5em!important;line-height:1.35!important;letter-spacing:0!important;margin-top:.45em}
+.vt-q:not(#_),.vt-letter-q:not(#_),.vt-fq:not(#_),.vt-sign:not(#_),.fk-q:not(#_),.my-quote p:not(#_),.kd-q blockquote:not(#_),.eg-quote:not(#_),.st-sub:not(#_),.sm-vals-sub:not(#_),.eg-fit:not(#_),.eg-fit b:not(#_),.vt-lead:not(#_),.mv2-sub:not(#_){font-family:"Be Vietnam Pro",system-ui,sans-serif!important}
+.eg-fit:not(#_),.eg-fit b:not(#_),.st-sub:not(#_),.sm-vals-sub:not(#_),.vt-lead:not(#_){font-style:normal!important}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2310,7 +2315,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
       <p class="vk-eyebrow in mf-id"><img class="mf-ava" src="img/ava-thao.jpg" alt="" aria-hidden="true"><span><i class="mf-nm">Bích Thảo · </i>Người đứng sau hơn 4.600 ca<span class="mf-dkv"> mẹ và bé của học viên từ 2023</span><br>Người phát triển phương pháp Chạm Từng Lớp<br>Huấn luyện nâng cao cho người làm nghề chăm mẹ sau sinh</span></p>
       <h1 class="vk-h1 in">Tự do bằng nghề.<br><em>Người chăm sóc người khác, cũng xứng đáng được chăm sóc.</em></h1>
       <div class="mf-body mf-chat in">
-        <p>Từ 2023, Thảo âm thầm <b>chỉnh từng lực tay, từng câu nói với mẹ</b> cho những người làm nghề nay đã kín lịch, có thương hiệu và đội ngũ riêng. Giờ Thảo mở lộ trình cho người đi sau.</p>
+        <p>Những người làm nghề hôm nay <b>kín lịch, có thương hiệu và đội ngũ riêng</b>, từng được Thảo chỉnh từng lực tay, từng câu nói với mẹ. Giờ Thảo mở lộ trình đó cho bạn.</p>
       <a class="mf-who" href="#chuyen-cua-my"><img src="img/ava-my.jpg" alt="My, sáng lập Tâm An Babycare" width="44" height="44"><span>Học viên tiêu biểu: <b>My, sáng lập Tâm An Babycare</b></span><i aria-hidden="true">→</i></a>
       <div class="ctas in">
         <a class="btn js-open-quiz" href="#diem-nghen">Xem bức tranh nghề của bạn trong 5 phút <span aria-hidden="true">→</span></a>
