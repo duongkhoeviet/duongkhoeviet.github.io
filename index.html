@@ -1798,6 +1798,12 @@ html,body{overflow-x:clip}
 @media(max-width:700px){.lm{grid-template-columns:1fr;gap:14px;max-width:420px}.lm::before{left:22px;right:auto;top:22px;bottom:22px;width:3px;height:auto;background:linear-gradient(180deg,#C9A06A,#A52A1E 40%,#E3CFB4 60%)}
 .lm li{text-align:left}.lm a{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:center;padding:0}.lm-n{grid-row:span 3;margin:0}.lm i{min-height:0}.lm-tag{justify-self:start}
 .lm-cta{flex-direction:column;text-align:center}.lm-cta .btn{white-space:normal}}
+.mf-cred{list-style:none;padding:0;margin:18px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;max-width:640px}
+.mf-cred li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.45;color:#4A2C22}
+.mf-cred li::before{content:"✦";position:absolute;left:0;top:0;color:#C9A06A;font-size:15px}
+.mf-cred b{color:#7E1E12}
+.pp-book-d{margin:8px 0 12px;font-size:15.5px;line-height:1.6;color:#4A3A32;max-width:560px}
+@media(max-width:560px){.mf-cred{grid-template-columns:1fr;gap:6px}.mf-cred li{font-size:14px}}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2272,6 +2278,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
       <li><a href="#phuong-phap">Chạm Từng Lớp</a></li>
       <li><a href="#dong-hanh">Học viên</a></li>
       <li><a href="#founder">Về Thảo</a></li>
+      <li><a href="#doi-tac">Quà giới thiệu</a></li>
     </ul>
     <a class="btn js-open-quiz" href="#diem-nghen">Trắc nghiệm nghề miễn phí</a>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M6 13h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -2285,26 +2292,24 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   <div class="wrap mf-grid">
     <div class="mf-copy">
       <p class="vk-eyebrow in mf-id"><img class="mf-ava" src="img/ava-thao.jpg" alt="" aria-hidden="true"><span><i class="mf-nm">Bích Thảo · </i>Người đứng sau hơn 4.500 ca<span class="mf-dkv"> chăm mẹ và bé của học viên</span><br>Huấn luyện nâng cao cho người làm nghề chăm mẹ sau sinh</span></p>
-      <h1 class="vk-h1 in">Tự do bằng nghề.<br><em>Nhẹ tay mà vững, tự chủ mà không đi một mình.</em></h1>
+      <h1 class="vk-h1 in">Tự do bằng nghề.<br><em>Người chăm sóc người khác, cũng xứng đáng được chăm sóc.</em></h1>
       <div class="mf-body mf-chat in">
         <p>Từ 2023, Thảo âm thầm <b>chỉnh từng lực tay, từng câu nói với mẹ</b> cho những người làm nghề nay đã kín lịch, có thương hiệu và đội ngũ riêng. Giờ Thảo mở lộ trình cho người đi sau.</p>
-        <a class="mf-who" href="#dong-hanh"><img src="img/ava-my.jpg" alt="My, sáng lập Tâm An Babycare" width="44" height="44"><span>Học viên tiêu biểu: <b>My, sáng lập Tâm An Babycare</b></span><i aria-hidden="true">→</i></a>
-      </div>
       <div class="ctas in">
         <a class="btn js-open-quiz" href="#diem-nghen">Xem bức tranh nghề của bạn trong 5 phút <span aria-hidden="true">→</span></a>
         <p class="mf-quiz-sub"><b>Miễn phí, có kết quả ngay:</b> biết bạn đang vững ở đâu và nên cải thiện bước nào trước.</p>
         <a class="ulink" href="#he-sinh-thai">Khám phá hệ sinh thái Dưỡng Khỏe Việt <span class="ar">→</span></a>
       </div>
-      <ul class="mf-proof in" aria-label="Bích Thảo trong vài con số">
-        <li><b>Hơn 4.500 ca</b><span> mẹ và bé do học viên chăm</span></li>
-        <li><b><i class="mf-m">Cố vấn từ </i><i class="mf-d">Từ </i>2023</b><span> cố vấn người làm nghề</span></li>
-        <li><b>Mẹ 2 con</b><span> hiểu mẹ vì từng là mẹ</span></li>
+      <ul class="mf-cred in" aria-label="Bích Thảo là ai">
+        <li><b>Người phát triển Chạm Từng Lớp</b>, chạm nhẹ mà sâu, tay không gồng</li>
+        <li><b>Đứng sau hơn 4.500 ca</b> mẹ và bé do học viên chăm</li>
+        <li><b>Vẫn tự tay nhận ca</b>, có khách theo suốt 4 năm</li>
+        <li><b>Viết 3 cẩm nang nghề</b> từ chính những ca thật</li>
+        <li><b>Học viên nay có thương hiệu</b>, đội ngũ của riêng mình</li>
+        <li><b>Hai lần làm mẹ</b>, từng đi qua những ngày sau sinh gần như một mình</li>
       </ul>
-      <ul class="mf-points in">
-        <li><b>Nhẹ sức đôi tay:</b> Chạm Từng Lớp, không cần gồng lực.</li>
-        <li><b>Giữ khách lâu dài:</b> mẹ muốn đặt lại lịch đến hết cữ và lâu hơn.</li>
-        <li><b>Tự chủ thời gian và thu nhập:</b> chọn ca, chọn khách, có tên tuổi của riêng bạn.</li>
-      </ul>
+        <a class="mf-who" href="#dong-hanh"><img src="img/ava-my.jpg" alt="My, sáng lập Tâm An Babycare" width="44" height="44"><span>Học viên tiêu biểu: <b>My, sáng lập Tâm An Babycare</b></span><i aria-hidden="true">→</i></a>
+      </div>
     </div>
     <figure class="mf-figure">
       <img src="img/hero-cut.png" alt="Chân dung Bích Thảo, Người sáng lập Dưỡng Khỏe Việt" width="650" height="1277" fetchpriority="high">
@@ -3160,10 +3165,11 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <div class="pp-book-txt">
         <span class="pp-book-k">✦ Cảm nhận trước khi học</span>
         <h3>Đặt lịch trải nghiệm <em>Chạm Từng Lớp</em></h3>
+        <p class="pp-book-d">Thảo trực tiếp chăm cho bạn bằng Chạm Từng Lớp, để bạn cảm nhận trên chính cơ thể mình. Sau đó Thảo tư vấn lộ trình hợp với tay nghề và lượng khách của bạn.</p>
         <div class="pp-tags"><span>Phí 500.000đ</span><span>Trừ vào học phí khi đăng ký học</span><span>Tư vấn lộ trình miễn phí</span></div>
       </div>
       <div class="pp-book-act">
-        <a class="btn btn-journey" href="https://zalo.me/0967678787" target="_blank" rel="noopener" data-book="zalo"><span class="bj-k">Trải nghiệm 1:1 cùng Thảo</span><span class="bj-t">Đặt lịch qua Zalo <i>→</i></span></a>
+        <a class="btn btn-journey" href="https://zalo.me/0967678787" target="_blank" rel="noopener" data-book="zalo"><span class="bj-k">Đặt buổi trải nghiệm 1:1</span><span class="bj-t">Đặt lịch qua Zalo <i>→</i></span></a>
         <a class="ulink" href="#hoc-vien">Xem học viên đã thay đổi thế nào →</a>
       </div>
     </div>
