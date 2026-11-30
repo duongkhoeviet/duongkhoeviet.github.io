@@ -1746,6 +1746,11 @@ html,body{overflow-x:clip}
 .kd-who{margin:0;font-size:13.5px;color:#7A5A44}
 .eg-quote{margin:10px 0 12px;padding:10px 12px;background:#FFF6EC;border-radius:10px;font-style:italic;font-size:14px;line-height:1.5;color:#3A1712}
 .eg-quote cite{display:block;margin-top:5px;font-style:normal;font-size:12.5px;color:#8A6A4E}
+.my-msg{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 22px;padding:16px 18px;background:#EAF2FF;border-radius:16px;max-width:420px}
+.my-bub{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:16px;color:#1d2b3a;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.my-msg small{font-size:12.5px;color:#5b6b7d}
+.my-cta{margin:36px 0 10px;padding:24px;border-radius:18px;background:#FFF6EC;border:1.5px solid #E3CFB4;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.my-cta p{margin:0;font-size:16.5px;line-height:1.6;color:#3A1712}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -3272,57 +3277,38 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
   <div class="sp-body my-page">
     <div class="wrap narrow">
       <p class="vk-kicker center">Câu chuyện điển hình · 4 năm đồng hành</p>
-      <h2 class="sp-h">Từ người khách hàng, <em>đến người xây đội ngũ của riêng mình.</em></h2>
+      <h2 class="sp-h">Ngày My còn chạy ca cùng cô giáo, <em>tôi hỏi em có nghĩ đến chuyện nhận học viên chưa.</em></h2>
       <div class="my-hero2 my-hero-solo"><figure class="my-hero-p"><img src="img/g-thao-my.jpg" alt="My và Bích Thảo" style="object-position:50% 30%"><figcaption>My (phải), người sáng lập Tâm An Babycare</figcaption></figure></div>
-      <p class="my-lead">My tìm đến Bích Thảo khi đã học rất nhiều khóa mà vẫn loay hoay, và khi chính cơ thể mình cũng cần được chăm sóc. Bích Thảo không bắt đầu bằng một bài giảng. Bích Thảo chăm My trước, để My tự cảm nhận cái chạm nhẹ mà sâu trên chính cơ thể mình. Rồi mới đi từng bước: dùng tư thế thay cho sức tay, quan sát từng người mẹ, nói rõ giá trị của mỗi ca. Khi My đã vững, Bích Thảo tiếp tục cùng My kèm từng người trong đội ngũ Tâm An Babycare.</p>
-      <p class="my-lead"><b>Bốn năm, một người làm nghề đi trọn con đường: được chăm sóc, vững tay nghề, rồi nâng đỡ người đi sau.</b></p>
+      <p class="my-lead">Lần đầu My đến chỗ tôi, cổ vai gáy và thắt lưng em đau đến mức bật khóc. Khi ấy, My đang chạy ca cùng cô giáo. Em đã học nhiều, đã đi làm, nhưng thu nhập lúc có lúc không. Điều khiến em thấy lạc lõng nhất là chưa biết mình sẽ đi tiếp thế nào với nghề.</p>
+      <p class="my-lead">Hôm đó, tôi chăm cho My bằng những động tác nhẹ. Sau buổi ấy, em nhắn:</p>
+      <div class="my-msg"><span class="my-bub">Làm xong khoẻ ra nhiều lắm luôn đó c.</span><small>Tin nhắn của My sau buổi đầu tiên</small></div>
+      <p class="my-lead">Trong buổi gặp ấy, tôi hỏi My vì sao em chưa xây tên tuổi riêng và nhận học viên. My nói em chưa biết cách. Tôi làm cho em xem từng việc nhỏ để em biết bắt đầu từ đâu. My thử làm, thấy từng việc có kết quả, rồi tin mình có thể làm tiếp.</p>
 
-      <div class="my-chap"><span class="my-n">Chặng 01</span><h3>Người chăm sóc cũng cần được chăm sóc</h3>
-        <p>My làm nghề chăm sóc mẹ và bé sau sinh, lịch kín ca từ sáng đến tối. Phía sau đôi tay được khách tin tưởng là một cơ thể cũng cần được chăm sóc, sau nhiều năm làm nghề.</p>
-        <p>My tìm đến Bích Thảo trước hết không phải để học, mà để được chăm sóc cho chính mình.</p>
-        <figure class="my-ph1"><img src="img/g-my-con.jpg" alt="My cùng hai con" loading="lazy"><figcaption>My, mẹ của hai con, vừa làm nghề vừa chăm các con</figcaption></figure>
-        <div class="my-sign"><figure><video class="my-video" src="img/m-my-vao-nghe.mp4" data-alt="img/m-my-vao-nghe.mp4" poster="img/my-vao-nghe.jpg" controls playsinline preload="metadata"></video></figure><div><p class="my-n">Những ngày mới vào nghề</p><h4>Tấm bảng giấy tô tay từng chữ</h4><p>Ngày mới vào nghề, kinh phí còn eo hẹp, My tự tay viết và tô màu từng chữ “Tâm An Babycare” lên tấm bảng giấy, mang theo mỗi lần đi làm để giới thiệu mình với khách. Từ tấm bảng nhỏ đó, Tâm An Babycare đã đi một chặng đường dài.</p></div></div></div>
+      <div class="my-chap"><span class="my-n">Chỉ điểm</span><h3>Tôi đã chỉnh gì cho My khi đi ca?</h3>
+        <p>Tôi chỉnh cho My cách dùng tư thế để bớt dồn sức vào tay, cách điều chỉnh lực theo Chạm Từng Lớp, và cách quan sát từng người mẹ, từng em bé. Có những việc rất nhỏ như hỏi mẹ thế nào trước khi bắt đầu, để ý phản ứng của mẹ trong lúc chăm, rồi giải thích cho mẹ hiểu mình đang làm gì và vì sao. Tôi cùng My tập từng việc để khi đi ca, em biết cách điều chỉnh theo người trước mặt.</p>
+        <figure class="my-ph1"><img src="img/g-thao-my-ca.jpg" alt="Bích Thảo đồng hành cùng My trong ca chăm sóc bé" loading="lazy" style="aspect-ratio:4/5;max-width:560px;object-position:50% 55%"><figcaption>Bích Thảo (trái) đồng hành cùng My trong ca chăm sóc bé</figcaption></figure>
+      </div>
 
-      <div class="my-chap"><span class="my-n">Chặng 02</span><h3>Cảm nhận trên chính cơ thể mình</h3>
-        <p>Những năm đầu vào nghề, My học rất nhiều khóa, tốn nhiều thời gian và chi phí, mà vẫn loay hoay, chưa thấy hướng đi.</p>
-        <blockquote class="my-inline">“Có những ngày hồi xưa, My đi học rất nhiều thứ luôn, mà sao My vẫn không thoát khỏi sự loay hoay của mình, không có hướng đi.”</blockquote>
-        <p>Khi được chăm sóc bằng cái chạm nhẹ nhàng, đi qua từng lớp, My hiểu rằng sự dễ chịu không nằm ở lực mạnh. My quyết định học để mang cách chạm này vào nghề, và lần này có người đồng hành.</p>
-        <blockquote class="my-inline">“Từ khi My được gặp và đồng hành với Thảo, điều My thấy rất bất ngờ là… gắn bó đến giờ luôn.”</blockquote>
-        <p>My học cách dùng tư thế thay cho sức tay, cách quan sát từng người mẹ, từng em bé, và cách giải thích giá trị của mỗi ca làm.</p>
-        <figure class="my-ph1"><img src="img/g-thao-my-ca.jpg" alt="Bích Thảo đồng hành cùng My trong ca chăm sóc bé" loading="lazy" style="aspect-ratio:4/5;max-width:560px;object-position:50% 55%"><figcaption>Bích Thảo (trái) đồng hành cùng My trong ca chăm sóc bé</figcaption></figure></div>
-
-      <div class="my-chap"><span class="my-n">Chặng 03</span><h3>Từ một người làm ca đến một thương hiệu</h3>
-        <p>Hôm nay, My xây dựng nhân hiệu Tâm An Babycare, tuyển thêm học viên và phát triển đội ngũ của riêng mình. Những gì My từng được nhận, giờ My trao lại cho các mẹ, các bé và cho chính những người làm nghề đi sau.</p>
+      <div class="my-chap"><span class="my-n">Kết quả</span><h3>Các mẹ kể lại điều gì?</h3>
         <div class="my-client"><figure><video class="my-video" src="img/m-my-client.mp4" data-alt="img/m-my-client.mp4" poster="img/my-client-poster.jpg" controls playsinline preload="metadata"></video></figure><div><p class="my-n">Khách của My</p><blockquote>“Ba tháng sau thấy khỏe ra luôn. Bé giỏi lắm, ngủ xuyên đêm luôn. Cảm ơn cô My nhiều nhen.”</blockquote><span>Mẹ sau sinh, sau 3 tháng được My chăm sóc</span></div></div>
-        <div class="kd-q"><p class="my-n">Khách 4 năm kể lại</p><blockquote>“Có định thôi không làm nữa á hả? Có chứ (lười đi). Mà lười vận động nên thấy đau, nên đi tiếp… kaka.”<br>“Giờ siêng thể dục hơn, nhưng cũng bị đau, lịch làm không cố định, những lúc bị đau sẽ đi.”</blockquote><p class="kd-who">Chị Đ. · khách của Bích Thảo 4 năm. Những hôm Thảo bận, My, học viên đã vững Chạm Từng Lớp, chăm thay.</p></div>
-        <div class="my-team"><figure><img src="img/g-baby-real.jpg" alt="Đội ngũ Tâm An Babycare thực hành cùng My" style="object-position:50% 45%"></figure><figure><video class="my-video" src="img/m-my-cham-me2.mp4" data-alt="img/m-my-cham-me2.mp4" poster="img/my-cham-me2.jpg" controls playsinline preload="metadata"></video></figure></div>
-        <p class="my-team-cap"><b>My và đội ngũ của My.</b> Video: sau ca chăm sóc, My hỏi thăm và mẹ chia sẻ người khỏe, nhẹ nhõm, đỡ khòm lưng. Những học viên đã thực hành vững được My kèm sát khi thực hành trên bé thật. Mỗi người trong đội ngũ đều do My và Bích Thảo trực tiếp đồng hành.</p></div>
-
-      <div class="my-chap my-life"><span class="my-n">Ngoài giờ làm nghề</span><h3>Người mẹ phía sau Tâm An Babycare</h3>
-        <p>Trước khi là người sáng lập, My là mẹ của hai con. Những khoảnh khắc đời thường này nhắc rằng nghề chăm sóc mẹ và bé bắt đầu từ chính trái tim của một người mẹ.</p>
-        <div class="my-sign"><figure><video class="my-video" src="media/m-my-uoc-mo.mp4" poster="img/my-uoc-mo.jpg" controls playsinline preload="metadata"></video></figure><div><p class="my-n">Gieo mầm ước mơ cho con</p><p>Giữa những ngày kín ca, My vẫn dành thời gian trò chuyện cùng con, lắng nghe và nuôi dưỡng những ước mơ nhỏ của con.</p></div></div></div>
-
-      <div class="my-praise">
-        <p class="vk-kicker center">Khách hàng của My nói gì</p>
-        <h3 class="my-ph">Những gia đình đã tin <em>Tâm An Babycare</em></h3>
+        <p>Dưới một bài đăng của My có 19 lời cảm ơn công khai về những trải nghiệm chăm sóc mẹ và bé. Có gia đình gắn bó với My suốt tám tháng. Có mẹ đến lần sinh con thứ ba vẫn quay lại đặt lịch với em.</p>
         <div class="fbq-stats"><div><b>19</b><span>lời cảm ơn công khai dưới một bài viết</span></div><div><b>8 tháng</b><span>có gia đình gắn bó liên tục</span></div><div><b>Con thứ 3</b><span>vẫn quay lại đặt My</span></div></div>
         <div class="fbq-grid fbq-img"><img src="img/my-fb/q4.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q18.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q14.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q1.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q9.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q5.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q6.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q8.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q19.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q10.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q15.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q16.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q17.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q3.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q12.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q13.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q11.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q7.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"><img src="img/my-fb/q2.jpg" alt="Bình luận cảm ơn của một mẹ trên Facebook Tâm An Babycare" loading="lazy"></div>
-        <p class="vk-small center" style="margin-top:16px">Bình luận thật của các mẹ dưới bài viết của Tâm An Babycare. <a class="ulink" href="https://www.facebook.com/share/p/19RfDrKiSu/" target="_blank" rel="noopener">Xem bài viết gốc ↗</a></p>
+        <p class="center" style="margin-top:14px"><a class="ulink" href="https://www.facebook.com/share/p/19RfDrKiSu/" target="_blank" rel="noopener">Đọc lời các mẹ dưới bài đăng của My →</a></p>
+        <div class="kd-q"><p class="my-n">Khách 4 năm kể lại</p><blockquote>“Có định thôi không làm nữa á hả? Có chứ (lười đi). Mà lười vận động nên thấy đau, nên đi tiếp… kaka.”<br>“Giờ siêng thể dục hơn, nhưng cũng bị đau, lịch làm không cố định, những lúc bị đau sẽ đi.”</blockquote><p class="kd-who">Chị Đ. · khách của Bích Thảo 4 năm. Những hôm Thảo bận, My, học viên đã vững Chạm Từng Lớp, chăm thay.</p></div>
       </div>
 
-      <div class="my-journey">
-        <div><b>Sức khỏe</b><span>Được chăm sóc</span></div>
-        <div><b>Tay nghề</b><span>Học và ứng dụng</span></div>
-        <div><b>Nhân hiệu</b><span>Tâm An Babycare</span></div>
-        <div><b>Đội ngũ</b><span>Kèm cặp người đi sau</span></div>
+      <div class="my-chap"><span class="my-n">Truyền tiếp</span><h3>Từ tấm bảng viết tay đến đội ngũ Tâm An Babycare</h3>
+        <p>Hồi đầu, My tự viết và tô từng chữ Tâm An Babycare lên một tấm bảng giấy, mang theo khi đi ca để giới thiệu với khách. Bốn năm kể từ buổi gặp đầu tiên, My đã xây được đội ngũ và có những học viên của riêng mình. Khi em bắt đầu hướng dẫn người khác, tôi vẫn ở đó, cùng em kèm thực hành cho những bạn em dìu dắt.</p>
+        <div class="my-sign"><figure><video class="my-video" src="img/m-my-vao-nghe.mp4" data-alt="img/m-my-vao-nghe.mp4" poster="img/my-vao-nghe.jpg" controls playsinline preload="metadata"></video></figure><div><p class="my-n">Những ngày mới vào nghề</p><h4>Tấm bảng giấy tô tay từng chữ</h4><p>Ngày mới vào nghề, kinh phí còn eo hẹp, My tự tay viết và tô màu từng chữ “Tâm An Babycare” lên tấm bảng giấy, mang theo mỗi lần đi làm để giới thiệu mình với khách. Từ tấm bảng nhỏ đó, Tâm An Babycare đã đi một chặng đường dài.</p></div></div>
+        <div class="my-team"><figure><img src="img/g-baby-real.jpg" alt="Đội ngũ Tâm An Babycare thực hành cùng My" style="object-position:50% 45%"></figure><figure><video class="my-video" src="img/m-my-cham-me2.mp4" data-alt="img/m-my-cham-me2.mp4" poster="img/my-cham-me2.jpg" controls playsinline preload="metadata"></video></figure></div>
+        <p class="my-team-cap"><b>My kèm học viên của mình</b>, với Thảo đồng hành phía sau.</p>
       </div>
 
-      <blockquote class="my-quote"><p>“My không nghĩ là có ngày mình sẽ có cơ hội giúp người khác bắt đầu lại, giống như My hồi xưa.”</p><cite>My · Người sáng lập Tâm An Babycare</cite></blockquote>
-      <div class="my-fb"><div><b>Tâm An Babycare</b><span>Chăm sóc mẹ và bé sau sinh · Đội ngũ của My</span></div><a class="btn" href="https://www.facebook.com/TamAnBabyCare" target="_blank" rel="noopener">Ghé trang Tâm An Babycare ↗</a></div>
+      <blockquote class="my-quote"><p>“My không nghĩ là có ngày mình sẽ có cơ hội giúp người khác bắt đầu lại, giống như My hồi xưa.”</p><cite>My · Sáng lập Tâm An Babycare</cite></blockquote>
 
-      <div class="my-next"><p class="my-n">Hôm nay và phía trước</p><h3>Cánh tay nối dài của Dưỡng Khỏe Việt</h3><p>Và giờ đây, My chọn đồng hành cùng Bích Thảo lan tỏa những giá trị mình đã nhận được, như một cánh tay nối dài, để Dưỡng Khỏe Việt đến với nhiều người làm nghề hơn nữa. Và từ mỗi đôi tay, sự chăm sóc tử tế lại đến với thêm thật nhiều người mẹ, nhiều gia đình và khách hàng.</p><div class="my-chain"><span>Bích Thảo</span><i>→</i><span>My</span><i>→</i><span>Nhiều người làm nghề</span><i>→</i><span>Nhiều mẹ &amp; gia đình</span></div></div>
-      <p class="my-lead">Có những hành trình không đi một mình được. Câu chuyện của My là lý do Dưỡng Khỏe Việt không chỉ dạy kỹ thuật. Chúng tôi đồng hành từ sức khỏe, đến tay nghề, đến sự nghiệp.</p>
-      <div class="center-cta" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px"><a class="btn btn-journey" href="#nen-tang"><span class="bj-k">Chương trình Giữ Khách</span><span class="bj-t">Bắt đầu hành trình như My <i>→</i></span></a></div>
+      <div class="my-cta"><p>Bạn đã đi ca và muốn có người nhìn cách mình làm, chỉ đúng chỗ cần chỉnh? Trong lớp Giữ Khách, Thảo trực tiếp góp ý cách bạn thực hành, từ tư thế và lực tay đến cách hỏi mẹ và theo sát từng ca.</p>
+        <a class="btn" href="#nen-tang">Xem lịch và giữ chỗ lớp Giữ Khách →</a></div>
     </div>
   </div>
 </div>
