@@ -1835,6 +1835,39 @@ body h1 em,body h2 em,body h3 em,body h4 em,body .sp-h em,body .vk-h2 em,body .v
 @media(max-width:880px){.hero-mf .mf-copy>*:not(#_){max-width:100%!important;min-width:0}.hero-mf .mf-copy{min-width:0;overflow-wrap:anywhere}.hero-mf .mf-grid{grid-template-columns:minmax(0,1fr)!important}.mf-who:not(#_){display:flex;width:100%;box-sizing:border-box}.hero-mf .ctas .btn{max-width:100%;white-space:normal;text-align:center}}
 .mf-hm{font-style:normal}@media(max-width:560px){.mf-hm{display:none}}
 .mf-who-s{display:block;font-size:12.5px;color:#8A6A4E;margin-top:2px}
+.ct-sec{background:linear-gradient(180deg,#FBF5EC,#F6EBDD)}
+.ct-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.ct-kick{font:700 12.5px/1.4 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.ct-h{font:700 clamp(40px,6vw,64px)/1.05 var(--f-display);color:var(--wine);margin:10px 0 6px}
+.ct-sub{font:700 18px/1.4 var(--f-display);color:#8A5F2E;margin:0 0 18px}
+.ct-hook{font:600 clamp(19px,2.3vw,23px)/1.5 var(--f-body);color:#2B1A14;margin:0 0 14px}
+.ct-hook b{color:var(--wine)}
+.ct-p{font:400 16.5px/1.65 var(--f-body);color:#5A4036;margin:0}
+.ct-img{border-radius:14px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 18px 40px -20px rgba(126,30,18,.45)}
+.ct-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.ct-val{background:#fff;border:1px solid #EADBC6;border-radius:12px;padding:22px 22px 20px}
+.ct-val h3{font:700 19px/1.35 var(--f-display);color:var(--wine);margin:0 0 8px}
+.ct-val p{font:400 15px/1.6 var(--f-body);color:#5A4036;margin:0}
+.ct-worth{margin:36px auto 0;max-width:820px;text-align:center;font:700 clamp(19px,2.4vw,24px)/1.5 var(--f-display);color:var(--wine)}
+.ct-worth span{display:block;font:400 15.5px/1.6 var(--f-body);color:#5A4036;margin-top:8px}
+.ct-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px;padding:0;list-style:none}
+.ct-list li{background:#fff;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:baseline;border:1px solid #EFE2D0}
+.ct-list .ct-n{font:700 22px/1 var(--f-display);color:#C9A06A;flex-shrink:0}
+.ct-list b{display:block;font:700 15.5px/1.35 var(--f-body);color:#2B1A14}
+.ct-list small{display:block;font:400 13.5px/1.45 var(--f-body);color:#5A4036;margin-top:2px}
+.ct-price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.ct-pc{border-radius:14px;padding:26px 26px 24px;color:#FBF5EC;background:linear-gradient(140deg,#8E2416,#6A170D)}
+.ct-pc.dk{background:linear-gradient(140deg,#3A1712,#22100C)}
+.ct-pc .ct-k{font:700 12.5px/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#F2D3A6}
+.ct-pc .ct-l{font:400 15px/1.4 var(--f-body);color:#F2D3A6;margin-top:10px}
+.ct-pc .ct-v{font:700 clamp(34px,4.4vw,46px)/1.1 var(--f-display);color:#F7DDB0;margin:4px 0 12px}
+.ct-pc p{font:400 15px/1.55 var(--f-body);color:#F6E7D3;margin:0;border-top:1px solid rgba(242,211,166,.35);padding-top:12px}
+.ct-inc{margin:18px 0 0;font:400 15px/1.6 var(--f-body);color:#5A4036;text-align:center}
+.ct-cta{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px}
+.ct-note{margin:18px 0 0;text-align:center;font:400 13px/1.5 var(--f-body);color:#8A7466}
+@media(max-width:900px){.ct-hero{grid-template-columns:1fr}.ct-img{max-width:420px;aspect-ratio:4/3}.ct-vals{grid-template-columns:1fr}.ct-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-price{grid-template-columns:1fr}}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2376,6 +2409,10 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
         <a class="eg-img" href="#nen-tang"><img src="img/g-chinhtay.jpg" alt="Bích Thảo chỉnh tay cho học viên trong lớp Giữ Khách" loading="lazy" style="object-position:50% 30%"><span class="eg-badge">Đang tuyển sinh</span></a>
         <div class="eg-b"><h3>Giữ Khách</h3><p>12 buổi thực hành: tay không gồng, quy trình trước, trong, sau ca để mẹ giữ bạn đến hết cữ.</p><p class="eg-fit"><b>Phù hợp:</b> người đang đi ca, muốn có khách quen lâu dài.</p><a class="eg-go" href="#nen-tang">Xem chương trình →</a></div>
       </article>
+      <article class="eg eg-hot rv" id="eg-ct">
+        <a class="eg-img" href="#cham-thuong"><img src="img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già" loading="lazy" style="object-position:50% 50%"><span class="eg-badge">Đang tuyển sinh</span></a>
+        <div class="eg-b"><h3>Chạm Thương</h3><p>8 buổi, 8 bài chạm để mẹ tự chăm chồng, ông bà, con và chính mình mỗi tối tại nhà.</p><p class="eg-fit"><b>Phù hợp:</b> mẹ muốn chủ động sức khỏe cả nhà.</p><a class="eg-go" href="#cham-thuong">Xem khóa học →</a></div>
+      </article>
       <article class="eg rv" id="eg-my">
         <a class="eg-img" href="#hoc-vien"><img src="img/hv-cung-thao.jpg" alt="Bích Thảo ngồi cạnh học viên trong ca chăm sóc thực hành" loading="lazy" style="object-position:60% 30%"></a>
         <div class="eg-b"><h3>Câu chuyện học viên</h3><p>Video, tin nhắn thật và hành trình của những người làm nghề Thảo đã đồng hành.</p><p class="eg-fit"><b>Phù hợp:</b> người đang phân vân, muốn xem người đi trước.</p><a class="eg-go" href="#hoc-vien">Đọc câu chuyện →</a></div>
@@ -2400,6 +2437,49 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     <p class="eg-swipe">Vuốt ngang để xem thêm →</p>
   </div>
 </section>
+
+<section class="sec ct-sec" id="cham-thuong">
+  <div class="wrap">
+    <div class="ct-hero">
+      <div class="rv">
+        <div class="ct-kick">Khóa dành cho mẹ · Đang tuyển sinh</div>
+        <h2 class="ct-h">Chạm Thương</h2>
+        <p class="ct-sub">Phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p>
+        <p class="ct-hook">Từ người lo cho cả nhà, mẹ trở thành <b>người hiểu và chăm được sức khỏe cả nhà</b>, ngay trong phòng ngủ của mình.</p>
+        <p class="ct-p">8 buổi, 8 bài chạm cho chồng, ông bà, con và chính mẹ. Mỗi buổi một bài trọn vẹn, mẹ mang về làm được ngay tối hôm đó. Giúp cơ thể an tâm thả lỏng để tự phục hồi.</p>
+      </div>
+      <div class="ct-img rv"><img src="img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già" loading="lazy"></div>
+    </div>
+
+    <div class="ct-vals">
+      <div class="ct-val rv"><h3>Cả nhà được chăm mỗi tối, ngay tại nhà</h3><p>Không phải chờ đến khi mỏi quá mới hẹn lịch ra ngoài. Đôi tay mẹ thành chỗ thả lỏng quen thuộc của cả nhà, mỗi ngày, không tốn thêm một đồng nào.</p></div>
+      <div class="ct-val rv"><h3>Chủ động sức khỏe thay vì chạy theo bệnh</h3><p>Hiểu cơ thể tự phục hồi cần những gì. Biết lúc nào chạm, lúc nào dừng, lúc nào phải đưa người thân đi khám.</p></div>
+      <div class="ct-val rv"><h3>Bước vào tri thức dưỡng khỏe</h3><p>Bộ lọc 5 câu hỏi giúp mẹ tự phân biệt lời khuyên có cơ sở với mẹo truyền miệng, để cả nhà không còn làm theo mọi tin trên mạng.</p></div>
+    </div>
+
+    <p class="ct-worth rv">Học một lần, dùng cho cả nhà, suốt đời.<span>Giá trị của khóa không nằm ở 8 buổi học, mà ở hàng nghìn buổi tối sau đó mẹ chăm được người mình thương.</span></p>
+
+    <ol class="ct-list">
+      <li class="rv"><span class="ct-n">1</span><div><b>Ba lớp chạm</b><small>15 phút cổ vai gáy</small></div></li>
+      <li class="rv"><span class="ct-n">2</span><div><b>Đôi tay không mỏi</b><small>15 phút bàn tay, cánh tay</small></div></li>
+      <li class="rv"><span class="ct-n">3</span><div><b>Bàn chân ấm, ngủ ngon</b><small>20 phút trước giờ ngủ</small></div></li>
+      <li class="rv"><span class="ct-n">4</span><div><b>Lưng người gánh việc</b><small>30 phút cho chồng</small></div></li>
+      <li class="rv"><span class="ct-n">5</span><div><b>Ông bà</b><small>30 phút ngồi ghế, nhẹ và ấm</small></div></li>
+      <li class="rv"><span class="ct-n">6</span><div><b>Con ngủ sâu</b><small>Vỗ về con mỗi tối</small></div></li>
+      <li class="rv"><span class="ct-n">7</span><div><b>Dưỡng mẹ</b><small>Mẹ được cả lớp chạm 30 phút</small></div></li>
+      <li class="rv"><span class="ct-n">8</span><div><b>Lễ Trao Chạm</b><small>Mẹ chạm cho người thân</small></div></li>
+    </ol>
+
+    <div class="ct-price">
+      <div class="ct-pc rv"><div class="ct-k">Lớp nhóm · tối đa 6 mẹ</div><div class="ct-l">Trọn 8 buổi</div><div class="ct-v">6.400.000đ</div><p>Học tại nhà ấm cúng, đi cùng bạn thân hoặc người nhà.</p></div>
+      <div class="ct-pc dk rv"><div class="ct-k">1:1 riêng với Thảo</div><div class="ct-l">Trọn 8 buổi</div><div class="ct-v">9.900.000đ</div><p>Lịch theo mẹ, bài làm riêng cho từng người trong nhà.</p></div>
+    </div>
+    <p class="ct-inc">Đã gồm sổ tay học viên, bộ thẻ ví, giấy hoàn thành khóa và Lễ Trao Chạm cùng người thân. Vắng buổi nào, học bù buổi đó.</p>
+    <div class="ct-cta"><a class="btn btn-gold" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Nhắn Thảo giữ chỗ</a></div>
+    <p class="ct-note">Lớp nhỏ, Thảo chỉnh tay từng người nên số chỗ có hạn. Chạm Thương giúp thư giãn, giảm căng mỏi; không thay cho việc khám và chữa bệnh.</p>
+  </div>
+</section>
+
 
 
 
