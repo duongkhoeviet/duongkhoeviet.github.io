@@ -1868,6 +1868,12 @@ body h1 em,body h2 em,body h3 em,body h4 em,body .sp-h em,body .vk-h2 em,body .v
 .ct-note{margin:18px 0 0;text-align:center;font:400 13px/1.5 var(--f-body);color:#8A7466}
 @media(max-width:900px){.ct-hero{grid-template-columns:1fr}.ct-img{max-width:420px;aspect-ratio:4/3}.ct-vals{grid-template-columns:1fr}.ct-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-price{grid-template-columns:1fr}}
+.ct-clips{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:22px;justify-content:center;margin-top:36px}
+.ct-clips figure{margin:0}
+.ct-clips video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#2B1A14;display:block;box-shadow:0 16px 36px -22px rgba(126,30,18,.55)}
+.ct-clips figcaption{font:400 14px/1.5 var(--f-body);color:#5A4036;margin-top:10px;text-align:center}
+.ct-clips figcaption b{display:block;color:var(--wine);font-weight:700}
+@media(max-width:560px){.ct-clips{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ct-clips figcaption{font-size:12.5px}}
 .eg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
 .eg{display:flex;flex-direction:column;background:#FFFCF8;border:1px solid rgba(192,142,116,.45);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .eg:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(64,22,14,.5)}
@@ -2458,6 +2464,11 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     </div>
 
     <p class="ct-worth rv">Học một lần, dùng cho cả nhà, suốt đời.<span>Giá trị của khóa không nằm ở 8 buổi học, mà ở hàng nghìn buổi tối sau đó mẹ chăm được người mình thương.</span></p>
+
+    <div class="ct-clips">
+      <figure class="rv"><video class="my-video" src="media/m-cham-tung-lop.mp4" poster="img/cham-tung-lop-clip.jpg" controls playsinline preload="metadata"></video><figcaption><b>Chạm Từng Lớp</b>Nhẹ mà sâu, không dùng sức ép</figcaption></figure>
+      <figure class="rv"><video class="my-video" src="media/m-fb-khach1.mp4" poster="img/fb-khach1.jpg" controls playsinline preload="metadata"></video><figcaption><b>Khách của Bích Thảo kể lại</b>Cảm nhận sau khi được chạm</figcaption></figure>
+    </div>
 
     <ol class="ct-list">
       <li class="rv"><span class="ct-n">1</span><div><b>Ba lớp chạm</b><small>15 phút cổ vai gáy</small></div></li>
