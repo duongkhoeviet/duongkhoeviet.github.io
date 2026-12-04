@@ -3,496 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Góc học viên · Đấu trường dưỡng khỏe | Bích Thảo</title>
-<meta name="description" content="Góc học viên Chạm Thương: đấu trường trắc nghiệm ôn Buổi 1, lưu ý an toàn và dưỡng khỏe cho cả gia đình. Mỗi trận một bộ câu mới.">
+<title>Góc học viên · Dưỡng Khỏe Việt</title>
+<meta name="description" content="Góc học viên Dưỡng Khỏe Việt: thư viện khóa học, lộ trình từng buổi, đấu trường ôn bài và bảng điểm của bạn.">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<meta property="og:title" content="Góc học viên · Đấu trường dưỡng khỏe">
-<meta property="og:description" content="Ôn bài Chạm Thương qua đấu trường trắc nghiệm: 20 câu mỗi trận, biết ngay đúng sai.">
+<meta property="og:title" content="Góc học viên · Dưỡng Khỏe Việt">
+<meta property="og:description" content="Học hiểu, thực hành mỗi tối, ghi nhận tiến bộ cùng Bích Thảo.">
 <meta property="og:image" content="https://duongkhoeviet.com/img/og-cover.jpg">
 <meta property="og:url" content="https://duongkhoeviet.com/goc-hoc-vien/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hv.css">
 <style>
-/* VOICE: đấu trường game rực rỡ nhưng ấm áp, khích lệ học viên
-   IDEA: sân vận động về đêm, giữa sân là quả cầu ấm với ba vòng quỹ đạo = Ba lớp chạm
-   PICTURE: đấu trường 3D bằng SVG: khán đài, đèn rọi, bục, quả cầu phát sáng, sàn lưới phối cảnh
-   COLOUR and TYPE: đêm tím sâu, hồng san hô, vàng kim, ngọc lam; Baloo 2 cho tiêu đề, Be Vietnam Pro cho chữ
-   LAYOUT: một cột thẻ kính, nút 3D bấm lún, ảnh đấu trường ở đầu */
-:root{color-scheme:dark;--bg:#0c0824;--bg2:#1a0f3d;--ink:#f8f4ff;--soft:#bfb4e6;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);
---pink:#ff4f8b;--gold:#ffc94d;--teal:#27e3c8;--ok:#36e59a;--okd:#0f8a57;--no:#ff5a6e;--nod:#a3203a;
---skin:#f0c3ad;--hair:#3a2045;--body:#e2ab94;--acc:#ff4f8b;--card:#22163f;--accbg:rgba(255,79,139,.16)}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
-background:radial-gradient(900px 520px at 15% -5%,rgba(255,79,139,.35),transparent 60%),radial-gradient(800px 520px at 100% 30%,rgba(39,227,200,.22),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(255,201,77,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
-.floor{position:fixed;left:-50%;right:-50%;bottom:-10vh;height:55vh;z-index:-1;pointer-events:none;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;
-background-image:linear-gradient(rgba(255,79,139,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(39,227,200,.28) 1px,transparent 1px);background-size:56px 56px;
--webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:run 3s linear infinite}
-@keyframes run{to{background-position:0 56px}}
-button,input{font:inherit;color:inherit}
-h1,h2,.disp{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;letter-spacing:.2px}
-.wrap{max-width:780px;margin:0 auto;padding:14px max(4vw,14px) 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}
-.brand{font-weight:700;font-size:15px;color:var(--soft)}
-.brand b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.chip{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:15px;backdrop-filter:blur(8px)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-h1{font-size:clamp(34px,7vw,54px);line-height:1.02;margin:4px 0 10px;text-wrap:balance;font-weight:800}
-h1 .g{background:linear-gradient(90deg,var(--gold),#ff8a5c 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:26px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
-.lead{color:var(--soft);margin:0 0 18px;max-width:62ch}
-.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3.5vw,28px);backdrop-filter:blur(14px);box-shadow:0 24px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
-.hero{position:relative;margin:0 -4px 8px}
-.hero svg{display:block;width:100%;height:auto;max-height:430px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.stats span{padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;font-weight:700}
-label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--soft)}
-input[type=text]{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:rgba(0,0,0,.25);padding:10px 16px;font-size:17px;color:var(--ink)}
-input::placeholder{color:#8d82b8}
-.btn{position:relative;min-height:56px;padding:0 26px;border-radius:18px;border:0;cursor:pointer;font-weight:800;font-size:18px;color:#2a0a1c;
-background:linear-gradient(180deg,#ffd96e,var(--gold) 55%,#f5a623);box-shadow:0 6px 0 #b86d0b,0 14px 28px -8px rgba(255,180,60,.6);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b86d0b,0 6px 14px -6px rgba(255,180,60,.6)}
-.btn.pink{color:#fff;background:linear-gradient(180deg,#ff7aa8,var(--pink) 55%,#e0306c);box-shadow:0 6px 0 #9c1746,0 14px 28px -8px rgba(255,79,139,.6)}
-.btn.pink:active{box-shadow:0 1px 0 #9c1746}
-.btn.ghost{color:var(--ink);background:var(--glass);border:1.5px solid var(--line);box-shadow:0 5px 0 rgba(0,0,0,.35)}
-.btn.ghost:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
-.btn.wide{width:100%}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.note{font-size:14px;color:var(--soft)}
-.mt{margin-top:16px}
-/* safety */
-.sgrid{display:grid;gap:12px}
-.scard{border-radius:20px;padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-left:6px solid var(--c,var(--pink))}
-.scard h3{margin:0 0 6px;font:800 20px/1.2 "Baloo 2",sans-serif}
-.scard p{margin:6px 0;font-size:16px}
-.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.1);color:var(--c,var(--pink))}
-.ask{counter-reset:a;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
-.ask li{counter-increment:a;position:relative;padding:12px 14px 12px 54px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
-.ask li::before{content:counter(a);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2a0a1c;background:linear-gradient(180deg,#ffe08a,var(--gold))}
-.chk{display:flex;gap:12px;align-items:center;margin:18px 0 12px;font-weight:700;cursor:pointer}
-.chk input{width:26px;height:26px;accent-color:var(--gold);flex:none}
-.btn:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed;transform:none}
-/* countdown */
-.cd{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:radial-gradient(circle at 50% 50%,rgba(255,79,139,.35),rgba(12,8,36,.92) 60%)}
-.cd b{font:800 clamp(110px,30vw,200px)/1 "Baloo 2",sans-serif;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(255,201,77,.6));animation:pop .9s ease-out}
-@keyframes pop{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.2}}
-/* quiz */
-.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.pill{padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;background:var(--glass);border:1px solid var(--line)}
-.pill.sc{color:#2a0a1c;background:linear-gradient(180deg,#ffe08a,var(--gold));border:0}
-.combo{color:var(--gold)}
-.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 16px;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
-.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--pink));transition:width .4s}
-.qtag{display:inline-block;font-size:14px;font-weight:700;color:var(--teal);margin-bottom:6px}
-.qtext{font-size:clamp(20px,3.8vw,25px);line-height:1.38;font-weight:700;margin:0 0 16px;text-wrap:pretty}
-.fig{border-radius:20px;background:radial-gradient(circle at 50% 30%,rgba(255,201,77,.25),rgba(255,79,139,.14) 50%,rgba(0,0,0,.2));margin:0 0 14px;overflow:hidden;border:1px solid var(--line)}
-.fig svg{display:block;width:100%;height:auto;max-height:290px}
-.opts{display:grid;gap:12px}
-.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--line);cursor:pointer;font-size:17px;line-height:1.38;
-background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:0 5px 0 rgba(0,0,0,.45);transition:transform .08s,border-color .15s}
-.opt:hover:not(:disabled){border-color:var(--gold)}
-.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
-.opt .k{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35)}
-.opt:nth-child(1) .k{background:#ff4f8b}.opt:nth-child(2) .k{background:#7b5cff}.opt:nth-child(3) .k{background:#1fb8a6}.opt:nth-child(4) .k{background:#f59e0b}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--ok);background:linear-gradient(180deg,rgba(54,229,154,.35),rgba(54,229,154,.12));box-shadow:0 5px 0 var(--okd),0 0 24px rgba(54,229,154,.45)}
-.opt.ok .k{background:var(--ok)!important}
-.opt.no{border-color:var(--no);background:linear-gradient(180deg,rgba(255,90,110,.35),rgba(255,90,110,.1));box-shadow:0 5px 0 var(--nod)}
-.opt.no .k{background:var(--no)!important}
-.opt.dim{opacity:.45}
-.fb{margin-top:16px;border-radius:18px;padding:14px 16px;background:rgba(54,229,154,.14);border:1.5px solid rgba(54,229,154,.5)}
-.fb.bad{background:rgba(255,90,110,.13);border-color:rgba(255,90,110,.55)}
-.fb b.t{display:block;font:800 22px/1.2 "Baloo 2",sans-serif;margin-bottom:4px}
-.fb p{margin:6px 0}
-.fb .src{font-size:14px;color:var(--soft)}
-.shake{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.pulse{animation:pu 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pu{50%{transform:scale(1.35);opacity:.6}}
-.float{animation:fl 5s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-10px)}}
-.spin{animation:sp 14s linear infinite;transform-box:fill-box;transform-origin:center}
-@keyframes sp{to{transform:rotate(360deg)}}
-/* result */
-.trophy{width:min(260px,70%);display:block;margin:-6px auto 0}
-.big{font:800 clamp(64px,16vw,104px)/1 "Baloo 2",sans-serif;text-align:center;margin:4px 0;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.big small{font-size:.32em;-webkit-text-fill-color:var(--soft)}
-.rank{text-align:center;font:800 22px "Baloo 2",sans-serif;color:var(--teal);margin:0}
-.rmsg{text-align:center;max-width:52ch;margin:8px auto 16px}
-.rev{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
-.rev li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(0,0,0,.2)}
-.rev li b{display:block;margin-bottom:4px}
-.rev .ans{color:var(--ok);font-weight:700}
-/* map */
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-.pbtn{display:block;text-align:left;width:100%;cursor:pointer;border:1.5px solid var(--line);background:var(--glass);border-radius:18px;padding:14px;font-size:16px;line-height:1.45}
-.pbtn.on{border-color:var(--gold);background:rgba(255,201,77,.14)}
-.pbtn .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:14px;margin-right:8px}
-.pbtn strong{font-size:18px}
-.pbtn p{margin:6px 0 0}
-.hide{display:none!important}
-@media(max-width:600px){.brand .x{display:none}}
-footer{margin-top:28px;font-size:14px;color:var(--soft);text-align:center}
-footer a{color:var(--gold)}
-.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
-.conf i{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:fall 1.9s ease-in forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(600deg);opacity:.5}}
-@media (prefers-reduced-motion:reduce){.floor,.pulse,.float,.spin,.shake,.cd b,.conf i{animation:none}}
+.hero{padding:clamp(16px,3vw,28px) 0 0}
+.hero-box{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(420px,58vw,560px);display:flex;align-items:center;background:#3A1712}
+.hero-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 25%}
+.hero-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,247,242,.97) 0%,rgba(250,247,242,.9) 38%,rgba(250,247,242,.25) 62%,rgba(250,247,242,0) 80%)}
+.hero-tx{position:relative;z-index:1;padding:clamp(24px,5vw,64px);max-width:640px}
+.hero-tx h1{text-transform:none}
+.hero-tx h1 i{color:var(--wine);font-style:italic}
+.hero-tx p{color:var(--soft);font-size:17.5px;margin:16px 0 24px;max-width:44ch}
+.hero-tx .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .strip{margin-top:20px;border-radius:16px;border:1px solid var(--line)}
+@media(max-width:760px){.hero-box{align-items:flex-end;min-height:680px;background:#FAF7F2}.hero-box img{object-position:60% 15%;height:46%}
+.hero-box::after{background:linear-gradient(180deg,rgba(250,247,242,0) 30%,#FAF7F2 47%)}}
 </style>
 </head>
 <body>
-<div class="floor" aria-hidden="true"></div>
-<div class="wrap">
-<header>
-  <a class="brand" href="/" style="text-decoration:none">← <b>Trang chủ</b><span class="x"> · Bích Thảo · Dưỡng Khỏe Việt</span></a>
-  <button class="chip" id="snd" aria-pressed="true">🔊 Bật</button>
-</header>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="./"><img src="../img/logo.png" alt="Logo Dưỡng Khỏe Việt"><span><b>GÓC HỌC VIÊN</b><small>HỌC HIỂU · THỰC HÀNH · CHĂM CẢ NHÀ</small></span></a>
+  <ul class="menu">
+    <li><a href="/">Về trang chủ</a></li>
+    <li><a href="/cham-thuong.html">Khóa Chạm Thương</a></li>
+    <li><a href="/#founder">Về Thảo</a></li>
+    <li><a href="https://zalo.me/0967678787">Hỏi Thảo qua Zalo</a></li>
+  </ul>
+  <button class="btn" id="profBtn" data-profile>Ghi danh học viên</button>
+</div></header>
 
-<section id="home">
-  <div class="hero" id="hero" aria-hidden="true"></div>
-  <span class="qtag">GÓC HỌC VIÊN · CHẠM THƯƠNG</span>
-  <h1>Đấu trường <span class="g">dưỡng khỏe</span></h1>
-  <p class="lead">Ôn Buổi 1 và kiến thức dưỡng khỏe cho cả nhà: chồng, bản thân mẹ, ông bà và con nhỏ. Chọn đáp án là biết ngay đúng hay sai.</p>
-  <div class="stats"><span>⚡ 20 câu mỗi trận</span><span>🎲 Mỗi trận một bộ câu mới</span><span id="best">🏆 Chưa có kỷ lục</span></div>
-  <div class="glass">
-    <label for="nm">Tên chiến binh của mẹ</label>
-    <input type="text" id="nm" maxlength="40" placeholder="Ví dụ: Lan" autocomplete="given-name">
-    <div class="mt"><button class="btn wide" id="go">VÀO ĐẤU TRƯỜNG ⚔️</button></div>
-    <div class="row mt"><button class="btn ghost" id="openMap">Sơ đồ 8 huyệt</button></div>
-  </div>
-</section>
-
-<section id="safe" class="hide">
-  <span class="qtag">BƯỚC 1 · ĐỌC TRƯỚC KHI THI ĐẤU</span>
-  <h1>Lưu ý an toàn: <span class="g">khi nào cần tránh</span></h1>
-  <p class="lead">“Không dùng sức ép, chỉ mở từng lớp” đã giúp hạn chế rủi ro từ thao tác thô bạo. Nhưng chạm bằng sự lắng nghe bắt đầu ngay từ lúc hỏi thăm: nhận ra thể trạng để biết khi nào chỉ chạm lướt giữ ấm, khi nào cần tạm hoãn để bảo vệ sức khỏe cho người thân.</p>
-  <div class="sgrid" id="slist"></div>
-  <div class="glass mt">
-    <h2>Ba câu hỏi “lắng nghe” trước mỗi lần chạm</h2>
-    <p class="note" style="margin:0">Không hỏi dồn dập như đi khám bệnh. Trò chuyện nhẹ nhàng trong lúc xoa ấm tay:</p>
-    <ol class="ask">
-      <li>“Hôm nay có chỗ nào đang đau nhức cấp, sưng nóng hay mới bị va chạm không?”</li>
-      <li>“Mình có đang theo dõi huyết áp, tim mạch, gan thận hay đang dùng thuốc gì không, để con điều chỉnh độ ấm và nhịp tay cho hợp?”</li>
-      <li>Với mẹ sau sinh: “Vết mổ, vết khâu và sản dịch mấy hôm nay ổn chứ, có chỗ nào thấy mệt hay căng tức không?”</li>
-    </ol>
-    <label class="chk"><input type="checkbox" id="readOk"> Tôi đã đọc kỹ các lưu ý an toàn</label>
-    <button class="btn pink wide" id="fight" disabled>BẮT ĐẦU TRẬN ĐẤU →</button>
-  </div>
-  <p class="mt"><button class="chip" id="safeBack">← Trang đầu</button></p>
-</section>
-
-<section id="quiz" class="hide">
-  <div class="hud"><span class="pill" id="qn">CÂU 1/20</span><span class="pill combo hide" id="qc"></span><span class="pill sc" id="qs">0 điểm</span></div>
-  <div class="bar"><i id="qb" style="width:0"></i></div>
-  <div class="glass" id="qcard">
-    <span class="qtag" id="qtag"></span>
-    <div class="fig hide" id="qfig"></div>
-    <div class="qtext" id="qt"></div>
-    <div class="opts" id="qo"></div>
-    <div id="qf"></div>
-    <button class="btn wide hide mt" id="qnext">Câu tiếp →</button>
-  </div>
-  <p class="mt"><button class="chip" id="quit">← Rời trận</button></p>
-</section>
-
-<section id="result" class="hide">
-  <div class="glass">
-    <svg class="trophy" viewBox="0 0 240 220" aria-hidden="true">
-      <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#b8740c"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#c98510"/></linearGradient>
-      <radialGradient id="tglow"><stop offset="0" stop-color="#ffc94d" stop-opacity=".6"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="120" cy="90" r="95" fill="url(#tglow)"/>
-      <path d="M70 34h100v34c0 34-22 58-50 58S70 102 70 68Z" fill="url(#tg)"/>
-      <path d="M70 46H46c0 30 14 44 30 46M170 46h24c0 30-14 44-30 46" fill="none" stroke="url(#tg)" stroke-width="9" stroke-linecap="round"/>
-      <rect x="110" y="124" width="20" height="30" fill="url(#tg)"/>
-      <path d="M84 154h72l8 24H76Z" fill="url(#tg)"/>
-      <rect x="66" y="178" width="108" height="18" rx="4" fill="#5b2a83"/>
-      <path d="M92 44c-2 26 6 48 22 60" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/>
-    </svg>
-    <h2 id="rh" style="text-align:center"></h2>
-    <div class="big" id="rs"></div>
-    <p class="rank" id="rk"></p>
-    <p class="rmsg" id="rm"></p>
-    <div class="row" style="justify-content:center">
-      <button class="btn" id="again">TRẬN MỚI · BỘ CÂU MỚI</button>
-      <button class="btn pink" id="retryWrong">Ôn lại câu sai</button>
-      <button class="btn ghost" id="home2">Trang đầu</button>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-box">
+    <img src="../img/vt-thao-studio.jpg" alt="Bích Thảo mỉm cười trong phòng chăm sóc">
+    <div class="hero-tx">
+      <span class="kick">Một tài khoản · nhiều hành trình dưỡng khỏe</span>
+      <h1>Học để hiểu,<br><i>chạm để thương.</i></h1>
+      <p>Không gian riêng của học viên Dưỡng Khỏe Việt: ôn lại từng buổi, làm bài ở đấu trường, điểm danh và theo dõi tiến bộ của chính mình.</p>
+      <div class="row"><a class="btn" href="#thu-vien">Khám phá bài học ↓</a><a class="btn out" href="#hanh-trinh">Hành trình của tôi</a></div>
     </div>
-    <div id="rv"></div>
   </div>
-</section>
+  <div class="strip"><ol>
+    <li><b>01</b> Học hiểu từng buổi</li>
+    <li><b>02</b> Thực hành mỗi tối</li>
+    <li><b>03</b> Ghi nhận tiến bộ</li>
+  </ol></div>
+</div></section>
 
-<section id="map" class="hide">
-  <h1>Sơ đồ <span class="g">8 huyệt</span></h1>
-  <p class="lead">Chạm vào một huyệt để xem vị trí, tác dụng và điều cần lưu ý. Hầu hết các huyệt có ở cả hai bên cơ thể.</p>
-  <div class="fig" id="mapFig"></div>
-  <div class="fig" id="mapArm"></div>
-  <div class="pgrid" id="plist"></div>
-  <div class="scard mt" style="--c:var(--gold)"><b>Cách day huyệt tại nhà:</b> xoa ấm tay, làm ấm vùng quanh huyệt trước, rồi đặt đầu ngón tay lên huyệt, ấn nhẹ và giữ yên qua 3–5 hơi thở (Ấn Lặng). Không ấn lên xương sống cổ. Dừng ngay nếu chóng mặt, tê lan hay đau nhói. Người đang mang thai: không ấn Hợp cốc và Kiên tỉnh. Người huyết áp không ổn định: không day ấn mạnh.</div>
-  <p class="mt"><button class="chip" id="mapBack">← Trang đầu</button></p>
-</section>
+<section id="thu-vien"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="kick">Thư viện học tập</span><h2>Chọn khóa học của bạn.</h2></div>
+    <p>Học theo nhịp của mẹ.<br>Thực hành để nhớ lâu hơn.</p>
+  </div>
 
-<footer>
-  Phần huyệt là kiến thức Đông y phổ biến để chăm sóc tại nhà. Chạm Thương giúp thư giãn, giảm căng mỏi; không thay cho việc khám và chữa bệnh.<br>
-  Thắc mắc khi chạm tại nhà: Zalo Thảo 0967 678 787 · <a href="/">Về trang chủ duongkhoeviet.com</a>
-</footer>
+  <article class="card course">
+    <div class="ph"><img src="../img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già" loading="lazy"><em>Khóa dưỡng khỏe gia đình dành cho mẹ</em></div>
+    <div class="bd">
+      <span class="pill live">Đang học · 8 buổi</span>
+      <h3>Chạm Thương</h3>
+      <p class="sub" style="margin:0">8 buổi, 8 bài chạm để mẹ tự chăm chồng, ông bà, con và chính mình mỗi tối tại nhà.</p>
+      <ul class="feats"><li>8 bài chạm mang về</li><li>Điểm danh từng buổi</li><li>Đấu trường ôn bài</li><li>Bảng điểm riêng</li></ul>
+      <div><a class="btn" href="cham-thuong/">Vào cổng khóa học ↗</a></div>
+    </div>
+  </article>
+
+  <div class="card more">
+    <div><span class="kick">Không gian tiếp tục mở rộng</span><h3>Nhiều kiến thức.<br>Nhiều cách chăm cả nhà.</h3></div>
+    <p>Các khóa tiếp theo sẽ xuất hiện tại đây khi Thảo mở lớp. Mẹ tiếp tục dùng cùng một hồ sơ học viên.</p>
+  </div>
+</div></section>
+
+<section id="hanh-trinh" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="kick">Hành trình của bạn</span><h2>Các khóa tôi tham gia.</h2></div>
+    <p id="today"></p>
+  </div>
+  <div class="card" id="jbox"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="msg">
+    <div class="tx">
+      <span class="kick">Một lời nhắn từ Thảo</span>
+      <h2>Chạm nhẹ thôi, nhưng chạm tới đâu, bình an mở ra tới đó.</h2>
+      <p>Muốn nâng đỡ được người khác mà không cạn năng lượng, trước hết người phụ nữ phải biết dưỡng thân chủ động cho chính mình. Người chăm sóc cũng cần được chăm sóc.</p>
+      <p class="sig">Bích Thảo · Dưỡng Khỏe Việt</p>
+    </div>
+    <div class="ph"><img src="../img/founder.jpg" alt="Bích Thảo, người sáng lập Dưỡng Khỏe Việt" loading="lazy"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© Dưỡng Khỏe Việt · Bích Thảo · Chạm Thương giúp thư giãn, giảm căng mỏi; không thay cho việc khám và chữa bệnh.</span>
+  <span><a href="/">Trang chủ ↗</a> · Zalo Thảo 0967 678 787</span>
+</div></footer>
+
+<div class="modal hide" id="prof" role="dialog" aria-modal="true" aria-labelledby="profT">
+  <div class="card">
+    <span class="kick">Chào mừng đến Góc học viên</span>
+    <h3 id="profT">Bắt đầu hành trình</h3>
+    <label for="profName">Tên của mẹ</label>
+    <input id="profName" type="text" maxlength="40" placeholder="Ví dụ: Lan" autocomplete="given-name">
+    <p class="note">Hồ sơ, điểm danh và điểm đấu trường được lưu trên điện thoại hoặc máy tính mẹ đang dùng.</p>
+    <div class="row"><button class="btn" id="profSave">Lưu và bắt đầu</button><button class="btn out" id="profCancel">Để sau</button></div>
+  </div>
 </div>
-<div class="conf" id="conf"></div>
-<div class="cd hide" id="cd"><b id="cdn">3</b></div>
 
+<script src="hv.js"></script>
 <script>
 {
-const DATA = {"buoi1": [{"id": "b01", "difficulty": "easy", "question": "Theo sổ tay, công thức DƯỠNG KHỎE gồm hai phần nào?", "options": {"A": "Bảo tồn + Nuôi dưỡng", "B": "Ăn kiêng + Tập luyện", "C": "Khám bệnh + Uống thuốc", "D": "Ngủ sớm + Dậy sớm"}, "correct_answer": "A", "explanation": "DƯỠNG KHỎE = BẢO TỒN + NUÔI DƯỠNG. Bảo tồn là bớt dần thói quen không tốt, nuôi dưỡng là thêm thói quen tốt mỗi ngày.", "source_note": "Buổi 1 · Điều cần hiểu"}, {"id": "b02", "difficulty": "easy", "question": "Trong công thức dưỡng khỏe, “Bảo tồn” nghĩa là gì?", "options": {"A": "Thêm một thói quen tốt mỗi ngày", "B": "Bớt dần những thói quen không tốt cho sức khỏe", "C": "Giữ nguyên nếp sống hiện tại, không thay đổi gì", "D": "Đi khám sức khỏe định kỳ mỗi năm"}, "correct_answer": "B", "explanation": "Bảo tồn là bớt dần thói quen không tốt; còn thêm thói quen tốt mỗi ngày là phần Nuôi dưỡng.", "source_note": "Buổi 1 · Điều cần hiểu"}, {"id": "b03", "difficulty": "easy", "question": "Bốn trụ nuôi dưỡng sức khỏe mỗi ngày là gì?", "options": {"A": "Thể chất, tinh thần, trí tuệ, xã hội", "B": "Tây y, Đông y, dinh dưỡng, dân gian", "C": "Vận động, nghỉ ngơi, dinh dưỡng, tinh thần", "D": "Ăn, ngủ, thuốc bổ, tập thể dục"}, "correct_answer": "C", "explanation": "Bốn trụ là vận động, nghỉ ngơi, dinh dưỡng, tinh thần. Bốn câu tự hỏi mỗi tối là bài của Buổi 7, bốn góc nhìn sức khỏe là bài của Buổi 5.", "source_note": "Buổi 1 · Điều cần hiểu"}, {"id": "b04", "difficulty": "easy", "question": "Trong 5 nguyên tắc vàng khi chạm tại nhà, khi không chắc mình nên làm tiếp thế nào, mẹ làm gì?", "options": {"A": "Làm nhẹ tay hơn rồi làm tiếp cho xong bài", "B": "Hỏi người được chạm có muốn mạnh hơn không", "C": "Chuyển sang vùng khác rồi quay lại sau", "D": "Dừng, rồi hỏi"}, "correct_answer": "D", "explanation": "Nguyên tắc vàng số 3: “Không chắc thì dừng, rồi hỏi.” An toàn quan trọng hơn làm cho xong.", "source_note": "Năm nguyên tắc vàng khi chạm tại nhà"}, {"id": "b05", "difficulty": "easy", "question": "Theo sổ tay, Chạm Từng Lớp nằm ở chỗ giao nhau của hai trụ nào?", "options": {"A": "Nghỉ ngơi và tinh thần", "B": "Vận động và dinh dưỡng", "C": "Vận động và nghỉ ngơi", "D": "Dinh dưỡng và tinh thần"}, "correct_answer": "A", "explanation": "Một lần chạm đúng giúp người được chạm thả lỏng, dễ ngủ hơn (nghỉ ngơi) và thấy mình được quan tâm (tinh thần).", "source_note": "Buổi 1 · Điều cần hiểu"}, {"id": "b06", "difficulty": "easy", "question": "Sổ tay mô tả vòng lặp khiến cơ thể mệt mỏi là gì?", "options": {"A": "Lạnh → co → đau", "B": "Căng → gồng → mỏi", "C": "Mỏi → nghỉ → khỏe", "D": "Đau → ấn → hết đau"}, "correct_answer": "B", "explanation": "Vòng lặp căng → gồng → mỏi: cơ càng căng càng gồng, càng gồng càng mỏi.", "source_note": "Buổi 1 · Điều cần hiểu"}, {"id": "b07", "difficulty": "medium", "question": "Vì sao Chạm Thương không dùng sức ấn thật sâu, thật mạnh?", "options": {"A": "Vì ấn mạnh làm mẹ mau mỏi tay", "B": "Vì ấn mạnh tốn nhiều dầu hơn", "C": "Vì cơ đang gồng cứng mà gặp lực mạnh thì chỉ càng bó chặt hơn", "D": "Vì người lớn tuổi không chịu được lực mạnh"}, "correct_answer": "C", "explanation": "Cơ thể có cơ chế tự vệ: càng gặp lực mạnh càng gồng cứng. Muốn cơ nhả ra, đôi tay phải đủ ấm và chạm chậm từng lớp.", "source_note": "Thư gửi mẹ · Buổi 1"}, {"id": "b08", "difficulty": "medium", "question": "Thứ tự đúng của BA LỚP CHẠM (đi từ ngoài vào trong) là gì?", "options": {"A": "Chạm chậm để giải tỏa → Chạm bằng hơi ấm → Chạm vào sự bình an", "B": "Chạm bằng hơi ấm để mở cửa → Chạm chậm để giải tỏa → Chạm vào sự bình an", "C": "Chạm vào sự bình an → Chạm bằng hơi ấm → Chạm chậm để giải tỏa", "D": "Chạm bằng hơi ấm → Chạm vào sự bình an → Chạm chậm để giải tỏa"}, "correct_answer": "B", "explanation": "Lớp 1 hơi ấm mở cửa → Lớp 2 chạm chậm giải tỏa → Lớp 3 chạm vào sự bình an.", "source_note": "Buổi 1 · Ba lớp chạm"}, {"id": "b09", "difficulty": "medium", "question": "Lớp thứ nhất “Chạm bằng hơi ấm để mở cửa” nhằm điều gì?", "options": {"A": "Đi sâu ngay vào thớ cơ đang bó chặt", "B": "Tìm và ấn thật kỹ vào điểm đau nhất", "C": "Thoa thật nhiều dầu cho trơn tay", "D": "Làm dịu bề mặt da, xua cái lạnh và gửi tín hiệu an toàn cho cơ thể"}, "correct_answer": "D", "explanation": "Lớp 1 làm dịu bề mặt da, xua đi cái lạnh âm thầm, để cơ thể biết mình đang được nâng niu chứ không bị xâm lấn.", "source_note": "Buổi 1 · Ba lớp chạm"}, {"id": "b10", "difficulty": "medium", "question": "Khi nào đôi tay mẹ mới bắt đầu đi sâu hơn vào từng thớ cơ đang bó chặt?", "options": {"A": "Khi bề mặt đã mềm, ở lớp thứ hai", "B": "Ngay từ lúc vừa đặt tay", "C": "Khi người được chạm bảo “mạnh nữa đi”", "D": "Khi đã hết thời gian làm ấm, dù cơ còn cứng"}, "correct_answer": "A", "explanation": "Lớp thứ hai: khi bề mặt đã mềm, đôi tay mới đi sâu hơn, không vội, không dùng sức ép, chỉ miết chậm và đều.", "source_note": "Buổi 1 · Ba lớp chạm"}, {"id": "b11", "difficulty": "medium", "question": "Kỹ thuật MIẾT MỞ được thực hiện thế nào?", "options": {"A": "Hai tay véo hai bên dải cơ, kéo nhẹ ngược chiều", "B": "Đặt tay lên điểm sâu nhất, giữ yên qua vài hơi thở", "C": "Miết chậm theo hướng căng, đi dọc thớ cơ đang bó để mở dần từng lớp", "D": "Vỗ nhanh và đều lên toàn vùng vai gáy"}, "correct_answer": "C", "explanation": "Miết Mở = miết chậm theo hướng căng. Véo hai bên là Véo Gỡ; giữ yên theo hơi thở là Ấn Lặng.", "source_note": "Buổi 1 · Ba kỹ thuật"}, {"id": "b12", "difficulty": "medium", "question": "Kỹ thuật VÉO GỠ được thực hiện thế nào?", "options": {"A": "Hai tay véo hai bên dải cơ cứng, kéo nhẹ ngược chiều để gỡ chỗ bó", "B": "Một tay véo thật mạnh vào chỗ đau nhất", "C": "Véo nhanh liên tục dọc xương sống cổ", "D": "Miết chậm dọc thớ cơ theo hướng căng"}, "correct_answer": "A", "explanation": "Véo Gỡ là kỹ thuật đối kháng, véo đối xứng: hai tay hai bên dải cơ, kéo nhẹ ngược chiều.", "source_note": "Buổi 1 · Ba kỹ thuật"}, {"id": "b13", "difficulty": "medium", "question": "Kỹ thuật ẤN LẶNG được thực hiện thế nào?", "options": {"A": "Ấn mạnh liên tục cho tới khi hết đau", "B": "Ấn rồi xoay tròn thật nhanh", "C": "Ấn nhấp nhả theo nhịp đếm 1–2–3", "D": "Đặt tay lên điểm sâu nhất, giữ yên qua vài hơi thở, chờ cơ tự mềm"}, "correct_answer": "D", "explanation": "Ấn Lặng = ấn giữ theo nhịp thở: giữ yên, chờ cơ tự mềm, không dùng sức ép.", "source_note": "Buổi 1 · Ba kỹ thuật"}, {"id": "b14", "difficulty": "medium", "question": "Tư thế đúng khi làm bài 15 phút cổ vai gáy là gì?", "options": {"A": "Người được chạm nằm sấp, mẹ ngồi bên cạnh", "B": "Người được chạm ngồi ghế tựa, hai tay đặt lên đùi; mẹ đứng phía sau", "C": "Người được chạm ngồi ghế tựa ngược, ôm gối", "D": "Người được chạm nằm ngửa, mẹ ngồi phía đầu"}, "correct_answer": "B", "explanation": "Bài Buổi 1: ngồi ghế tựa, hai tay đặt lên đùi, mẹ đứng phía sau. Ngồi ghế tựa ngược ôm gối là tư thế bài 30 phút cho chồng (Buổi 4).", "source_note": "Buổi 1 · Bài chạm 15 phút"}, {"id": "b15", "difficulty": "medium", "question": "Bài 15 phút cổ vai gáy chia thời gian thế nào?", "options": {"A": "Kết nối 3 – Làm ấm 1 – Chăm sóc chính 8 – Xả 3 phút", "B": "Kết nối 1 – Làm ấm 5 – Chăm sóc chính 5 – Xả 4 phút", "C": "Kết nối 1 – Làm ấm 3 – Chăm sóc chính 8 – Xả 3 phút", "D": "Kết nối 2 – Làm ấm 2 – Chăm sóc chính 10 – Xả 1 phút"}, "correct_answer": "C", "explanation": "Kết nối 1 phút → Lớp 1 làm ấm 3 phút → Lớp 2 chăm sóc chính 8 phút → Lớp 3 xả 3 phút, rồi hỏi lại “Giờ còn mức mấy?”.", "source_note": "Buổi 1 · Bài chạm 15 phút"}, {"id": "b16", "difficulty": "medium", "question": "Ở bước KẾT NỐI (1 phút đầu), mẹ làm gì?", "options": {"A": "Thoa dầu rồi ấn ngay vào chỗ cứng nhất", "B": "Hỏi mỏi nhất chỗ nào, mức mấy trên 10; kiểm tra nhanh cơ cổ vai gáy; xoa ấm tay; thở chậm ba nhịp", "C": "Bóp mạnh hai vai để thử sức chịu của người thân", "D": "Xoay cổ người thân vài vòng cho khớp mềm ra"}, "correct_answer": "B", "explanation": "Kết nối: hỏi “Hôm nay mỏi nhất chỗ nào? Mức mấy trên 10?”, kiểm tra nhanh để chọn vùng ưu tiên, xoa ấm hai bàn tay, thở chậm ba nhịp.", "source_note": "Buổi 1 · Bài chạm 15 phút"}, {"id": "b17", "difficulty": "medium", "question": "Điều nào ĐÚNG với lưu ý an toàn vùng cổ?", "options": {"A": "Bẻ cổ cho kêu “rắc” để người thân nhẹ người", "B": "Ấn mạnh dọc theo xương sống cổ để thông kinh", "C": "Xoay kéo nhanh đầu người thân để giãn cơ", "D": "Không ấn lên xương sống cổ, không bẻ hay xoay kéo giật mạnh khớp"}, "correct_answer": "D", "explanation": "Không ấn lên xương sống cổ, không bẻ hay xoay kéo giật mạnh khớp.", "source_note": "Buổi 1 · Lưu ý an toàn"}, {"id": "b18", "difficulty": "hard", "question": "Tình huống: Đang chạm gáy, mẹ chồng bỗng nói thấy chóng mặt và tê lan xuống tay. Mẹ nên làm gì?", "options": {"A": "Dừng ngay", "B": "Giảm lực rồi làm tiếp cho hết bài", "C": "Chuyển sang Ấn Lặng để cơ mềm ra", "D": "Động viên cố thêm chút vì sắp xong"}, "correct_answer": "A", "explanation": "Dừng ngay khi người được chạm thấy chóng mặt, tê lan xuống tay, đau nhói hoặc gồng người. Nếu các dấu hiệu không hết, đưa đi khám.", "source_note": "Buổi 1 · Lưu ý an toàn · Phụ lục"}, {"id": "b19", "difficulty": "hard", "question": "Tình huống: Chồng kêu mỏi cổ vai, nhưng đang sốt; vai bên phải còn sưng nóng sau cú ngã xe hôm qua. Mẹ nên làm gì?", "options": {"A": "Chỉ làm Lớp 1 làm ấm thật kỹ chỗ sưng", "B": "Không chạm lúc này; nghỉ ngơi và đi khám nếu cần", "C": "Chạm bên trái, còn bên phải thì Véo Gỡ nhẹ", "D": "Chườm nóng rồi làm đủ bài 15 phút"}, "correct_answer": "B", "explanation": "Không chạm khi đang sốt, vùng cổ vai đang sưng nóng hoặc vừa chấn thương. Chạm Thương không thay cho việc khám và chữa bệnh.", "source_note": "Buổi 1 · Lưu ý an toàn"}, {"id": "b20", "difficulty": "hard", "question": "Phần VỀ NHÀ của Buổi 1 gồm những gì?", "options": {"A": "Học thuộc ba kỹ thuật và chép lại vào sổ", "B": "Ngâm chân nước gừng mỗi tối trong 7 ngày", "C": "Làm bài 15 phút cho một người trong nhà, ghi mức căng mỏi trước và sau; chấm 0–10 từng trụ cho mỗi người", "D": "Tự chạm cho mình 5 phút mỗi tối và hỏi bốn câu"}, "correct_answer": "C", "explanation": "Về nhà: làm bài 15 phút, ghi mức trước/sau vào nhật ký; chấm cho mỗi người 0–10 ở từng trụ vận động, nghỉ ngơi, dinh dưỡng, tinh thần.", "source_note": "Buổi 1 · Về nhà"}], "huyet": [{"id": "h01", "pt": "phongtri", "show": "before", "difficulty": "easy", "question": "Hai hõm sâu ở sau gáy, ngay dưới xương chẩm, nằm giữa hai dải cơ lớn của cổ (điểm đang sáng trên hình). Đó là huyệt nào?", "options": {"A": "Phong phủ", "B": "Phong trì", "C": "Ế phong", "D": "Kiên tỉnh"}, "correct_answer": "B", "explanation": "Phong trì (có ở cả hai bên): hay dùng khi đau đầu, cứng gáy, cảm lạnh, chóng mặt, mỏi mắt.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h02", "pt": "phongphu", "show": "before", "difficulty": "easy", "question": "Điểm lõm CHÍNH GIỮA gáy, ngay dưới ụ xương chẩm, trên chân tóc gáy khoảng một đốt ngón tay. Đó là huyệt nào?", "options": {"A": "Phong phủ", "B": "Phong trì", "C": "Đại chùy", "D": "Thiên tông"}, "correct_answer": "A", "explanation": "Phong phủ: hỗ trợ đau đầu, cứng gáy, cảm gió. Chỉ day thật nhẹ, không ấn sâu và không ấn xuống xương sống cổ.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h03", "pt": "ephong", "show": "before", "difficulty": "medium", "question": "Chỗ lõm ngay sau dái tai, giữa góc xương hàm và xương chũm. Huyệt này hay được day nhẹ khi nào?", "options": {"A": "Ù tai, đau tai, đau răng, sưng má", "B": "Đau khớp vai, khó giơ tay", "C": "Mỏi bả vai lan xuống lưng", "D": "Tê bì bàn chân"}, "correct_answer": "A", "explanation": "Đây là huyệt Ế phong: thường dùng khi ù tai, đau tai, đau răng, sưng má, méo miệng do lạnh.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h04", "pt": "kientinh", "show": "before", "difficulty": "easy", "question": "Điểm cao nhất trên đỉnh vai, ở giữa đường nối từ đốt sống cổ lồi nhất (C7) ra đầu vai. Đó là huyệt nào?", "options": {"A": "Kiên ngung", "B": "Thiên tông", "C": "Kiên tỉnh", "D": "Khúc trì"}, "correct_answer": "C", "explanation": "Kiên tỉnh: huyệt quen thuộc khi mỏi cứng vai gáy, đau vai lưng; dân gian còn dùng hỗ trợ tắc tia sữa.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h05", "pt": "kienngung", "show": "after", "difficulty": "medium", "question": "Ông nội bị đau khớp vai, khó giơ tay lên ngang. Huyệt nào ở ngay đầu vai thường được chọn?", "options": {"A": "Ế phong", "B": "Kiên ngung", "C": "Phong phủ", "D": "Hợp cốc"}, "correct_answer": "B", "explanation": "Kiên ngung: chỗ lõm phía trước đầu vai khi dang tay ngang. Hay dùng khi đau khớp vai, khó giơ tay, tê mỏi cánh tay. Với người lớn tuổi, nhớ day nhẹ hơn.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h06", "pt": "thientong", "show": "after", "difficulty": "medium", "question": "Mỏi nhức ở GIỮA xương bả vai, lan ra vai. Huyệt nào nằm ở giữa hõm xương bả vai?", "options": {"A": "Kiên tỉnh", "B": "Phong trì", "C": "Khúc trì", "D": "Thiên tông"}, "correct_answer": "D", "explanation": "Thiên tông nằm giữa hõm xương bả vai, hay dùng khi đau mỏi bả vai, đau vai lan xuống cánh tay.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h07", "pt": "khuctri", "show": "before", "difficulty": "medium", "question": "Gập khuỷu tay lại, huyệt nằm ở ĐẦU NGOÀI nếp gấp khuỷu (điểm đang sáng). Đó là huyệt nào?", "options": {"A": "Hợp cốc", "B": "Kiên ngung", "C": "Khúc trì", "D": "Thiên tông"}, "correct_answer": "C", "explanation": "Khúc trì: hỗ trợ đau khuỷu, tê mỏi cánh tay; còn hay dùng khi nóng sốt, ngứa nổi mẩn.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h08", "pt": "hopcoc", "show": "after", "difficulty": "medium", "question": "“Mặt, miệng tìm Hợp cốc.” Vậy huyệt Hợp cốc nằm ở đâu?", "options": {"A": "Mu bàn tay, giữa ngón cái và ngón trỏ, chỗ cơ nổi cao khi khép hai ngón", "B": "Lòng bàn tay, ngay giữa gan bàn tay", "C": "Cổ tay mặt trong, giữa hai gân", "D": "Đầu ngoài nếp gấp khuỷu tay"}, "correct_answer": "A", "explanation": "Hợp cốc ở mu tay, giữa xương ngón cái và ngón trỏ. Hay dùng khi đau đầu, đau răng, đau vùng mặt, cảm. Đầu ngoài nếp khuỷu là Khúc trì.", "source_note": "Kiến thức Đông y phổ biến"}, {"id": "h09", "pt": "hopcoc", "show": "after", "difficulty": "hard", "question": "Với người đang MANG THAI, cần tránh ấn hai huyệt nào?", "options": {"A": "Phong trì và Khúc trì", "B": "Thiên tông và Kiên ngung", "C": "Ế phong và Phong phủ", "D": "Hợp cốc và Kiên tỉnh"}, "correct_answer": "D", "explanation": "Hợp cốc và Kiên tỉnh được Đông y dặn tránh ấn ở người mang thai. Sổ tay cũng dặn: đang mang thai thì hỏi bác sĩ trước.", "source_note": "Kiến thức Đông y phổ biến · Phụ lục sổ tay"}, {"id": "h10", "pt": "phongtri", "show": "after", "difficulty": "hard", "question": "Khi day các huyệt vùng gáy theo tinh thần Chạm Thương, cách nào đúng?", "options": {"A": "Ấn thật mạnh cho “tới huyệt”, người thân càng đau càng hiệu quả", "B": "Day nhanh liên tục để huyệt nóng lên", "C": "Làm ấm trước, rồi Ấn Lặng nhẹ theo nhịp thở; không ấn lên xương sống cổ", "D": "Bẻ nhẹ cổ trước để huyệt dễ mở"}, "correct_answer": "C", "explanation": "Vẫn đi đủ ba lớp: làm ấm trước, rồi Ấn Lặng giữ yên theo hơi thở, chờ cơ tự mềm. Không ấn lên xương sống cổ, không bẻ khớp.", "source_note": "Buổi 1 · Ba kỹ thuật · Lưu ý an toàn"}], "bosung": [{"id": "s03", "difficulty": "medium", "question": "Vì sao TUYỆT ĐỐI không xoa bóp bắp chân đang sưng, nóng, đỏ, đau một bên?", "options": {"A": "Vì xoa bóp có thể làm cục máu đông di chuyển", "B": "Vì sẽ làm người được chạm buồn ngủ", "C": "Vì tốn nhiều dầu và mất thời gian", "D": "Vì bắp chân là vùng ít tác dụng"}, "correct_answer": "A", "explanation": "Nếu nghi huyết khối tĩnh mạch sâu, xoa bóp có thể làm di chuyển cục máu đông. Rất nguy hiểm, cần đi khám ngay.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s06", "difficulty": "medium", "question": "Người dễ bầm tím, rối loạn đông máu hoặc đang uống thuốc chống đông: cách chạm nào phù hợp?", "options": {"A": "Hỏi bác sĩ trước; nếu được chạm thì chỉ giữ tay ấm, chạm lướt nhẹ bề mặt", "B": "Ấn Lặng thật sâu để máu lưu thông", "C": "Véo Gỡ mạnh hai bên vai", "D": "Chạm như bình thường vì thuốc đã bảo vệ"}, "correct_answer": "A", "explanation": "Với người dễ bầm tím hoặc dùng thuốc chống đông: hỏi bác sĩ trước (sổ tay), và chỉ giữ đôi tay đủ ấm, chạm lướt nhẹ bề mặt.", "source_note": "Kiến thức bổ sung Buổi 1 · Sổ tay Phụ lục"}, {"id": "s07", "difficulty": "easy", "question": "Với chân có búi tĩnh mạch nổi ngoằn ngoèo, sưng nhức (giãn tĩnh mạch nặng), mẹ cần nhớ điều gì?", "options": {"A": "Miết dọc búi tĩnh mạch để máu chạy đều", "B": "Ấn giữ lên búi tĩnh mạch qua vài hơi thở", "C": "Tuyệt đối không miết dọc hay ấn lên búi tĩnh mạch nổi", "D": "Chườm nóng thật lâu lên búi tĩnh mạch"}, "correct_answer": "C", "explanation": "Với giãn tĩnh mạch: tuyệt đối không miết dọc hay ấn lên búi tĩnh mạch nổi.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s08", "difficulty": "medium", "question": "Người thân đang tăng huyết áp hoặc tụt huyết áp, thấy chóng mặt. Điều nào cần TRÁNH?", "options": {"A": "Nói chuyện nhẹ nhàng, hỏi han", "B": "Day ấn huyệt mạnh", "C": "Để người thân ngồi nghỉ có tựa lưng", "D": "Mời uống chút nước ấm"}, "correct_answer": "B", "explanation": "Không day ấn huyệt mạnh, vì có thể kích thích thần kinh giao cảm. Nếu chóng mặt thì dừng chạm.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s09", "difficulty": "medium", "question": "Người tiểu đường lâu năm: điều gì cần đặc biệt cẩn thận khi chườm ấm?", "options": {"A": "Chườm càng nóng càng tốt cho máu lưu thông", "B": "Không cần để ý vì họ chịu nóng giỏi", "C": "Chườm thật lâu ở bàn chân", "D": "Kiểm tra kỹ độ ấm bằng tay mình, vì họ giảm cảm giác nóng nên dễ bị bỏng"}, "correct_answer": "D", "explanation": "Người tiểu đường lâu năm da mỏng, dễ trầy và giảm cảm giác nóng/đau ở tay chân: kiểm tra kỹ độ ấm của túi chườm, nước ngâm.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s10", "difficulty": "hard", "question": "Người bị viêm gan B/C mạn hoặc suy thận: cách chăm sóc nào ĐÚNG?", "options": {"A": "Làm thật lâu và ấn sâu để thải độc", "B": "Dùng nhiều tinh dầu đậm đặc cho thơm", "C": "Chạm thật nhẹ 15–20 phút; tránh vùng hạ sườn phải và thắt lưng sâu; dùng ít dầu nền trung tính", "D": "Tập trung xoa mạnh vùng gan và vùng thận"}, "correct_answer": "C", "explanation": "Chỉ thao tác nhẹ 15–20 phút để thư giãn; tránh vùng hạ sườn phải (vùng gan) và thắt lưng sâu (vùng thận); dùng ít dầu nền trung tính, tránh tinh dầu đậm đặc.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s11", "difficulty": "medium", "question": "Tình huống: Chồng bị bong gân cổ chân 2 ngày trước, chỗ đó còn sưng nóng. Mẹ nên làm gì?", "options": {"A": "Xoa dầu nóng và day bóp cho tan máu bầm", "B": "Không xoa dầu nóng, không day bóp; chỉ chạm nhẹ vùng cơ xung quanh", "C": "Chườm nóng rồi bóp thật mạnh", "D": "Kéo nhẹ cổ chân cho khớp vào lại"}, "correct_answer": "B", "explanation": "Chấn thương mới trong 48–72 giờ, đang sưng nóng: không xoa dầu nóng, không day bóp (làm sưng viêm nặng hơn). Chỉ chạm nhẹ các vùng xung quanh.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s12", "difficulty": "easy", "question": "Ông bà bị loãng xương nặng: điều nào TUYỆT ĐỐI không làm?", "options": {"A": "Nắn bẻ, ấn đè trực tiếp lên cột sống hoặc khớp", "B": "Cầm tay, xoa ấm, hỏi chuyện", "C": "Vuốt nhẹ từ gáy ra vai", "D": "Đắp ấm chân sau khi chạm"}, "correct_answer": "A", "explanation": "Với người lớn tuổi, đặc biệt loãng xương nặng: tuyệt đối không nắn bẻ, ấn đè trực tiếp lên cột sống hoặc khớp.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s13", "difficulty": "easy", "question": "Người thân đang sốt từ 38°C trở lên hoặc cảm cúm nặng. Mẹ nên làm gì?", "options": {"A": "Chạm thật mạnh cho ra mồ hôi", "B": "Chỉ chạm bàn chân là được", "C": "Làm đủ bài 15 phút như thường", "D": "Tạm hoãn buổi chạm để cơ thể nghỉ ngơi"}, "correct_answer": "D", "explanation": "Sốt cao, nhiễm trùng cấp: tạm hoãn buổi chăm sóc để cơ thể nghỉ ngơi. Sổ tay cũng dặn không chạm khi đang sốt.", "source_note": "Kiến thức bổ sung Buổi 1 · Sổ tay Lưu ý an toàn"}, {"id": "s14", "difficulty": "hard", "question": "Người thân đang điều trị ung thư hoặc có khối u chưa rõ bản chất. Cách nào đúng?", "options": {"A": "Xoa bóp mạnh vùng có khối u cho tan", "B": "Chỉ chạm thư giãn nhẹ nhàng khi bác sĩ điều trị đã đồng ý", "C": "Không cần hỏi ai, cứ chạm nhẹ", "D": "Chườm nóng lên vùng khối u mỗi tối"}, "correct_answer": "B", "explanation": "Với bệnh lý u bướu: chỉ chạm thư giãn nhẹ nhàng khi có sự đồng ý của bác sĩ điều trị.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s15", "difficulty": "easy", "question": "Vùng da đang trầy xước, có vết thương hở, nấm, phát ban hay dị ứng thì sao?", "options": {"A": "Thoa dầu lên cho mau lành", "B": "Chạm nhẹ lên đúng chỗ đó", "C": "Tránh hoàn toàn vùng da đang tổn thương", "D": "Chườm nóng trước rồi chạm"}, "correct_answer": "C", "explanation": "Tránh hoàn toàn các vùng da đang tổn thương: vết thương hở, trầy xước, nấm, phát ban, dị ứng.", "source_note": "Kiến thức bổ sung Buổi 1 · An toàn khi chạm"}, {"id": "s16", "difficulty": "hard", "question": "Theo bộ câu hỏi “lắng nghe”, mẹ nên hỏi thăm sức khỏe người thân thế nào trước khi chạm?", "options": {"A": "Hỏi dồn dập một loạt câu như đi khám bệnh", "B": "Không cần hỏi, nhìn là biết", "C": "Chạm xong rồi mới hỏi có bệnh gì không", "D": "Trò chuyện nhẹ nhàng lúc làm ấm tay: có chỗ nào đau cấp, sưng nóng, mới va chạm; có bệnh đang theo dõi hay thuốc đang dùng không"}, "correct_answer": "D", "explanation": "Hỏi nhẹ nhàng trong lúc làm ấm tay, không hỏi dồn dập: có chỗ nào đau cấp, sưng nóng, mới va chạm không; có đang theo dõi huyết áp, tim mạch, gan thận hay dùng thuốc gì không.", "source_note": "Kiến thức bổ sung Buổi 1 · Ba câu hỏi lắng nghe"}], "giadinh": [{"id": "g01", "difficulty": "easy", "question": "Chồng đi tiệc về, vừa uống bia, kêu mỏi cổ vai gáy và nhờ vợ chạm. Mẹ nên làm gì?", "options": {"A": "Chạm mạnh cho chồng mau tỉnh", "B": "Hẹn hôm khác, không chạm khi vừa uống rượu bia", "C": "Chỉ làm Véo Gỡ ở vai", "D": "Chườm nóng rồi làm đủ 15 phút"}, "correct_answer": "B", "explanation": "Không chạm khi người đó vừa uống rượu bia. Mời chồng uống nước ấm, nghỉ ngơi, hôm sau làm.", "source_note": "Sổ tay · Buổi 4 · Phụ lục"}, {"id": "g02", "difficulty": "medium", "question": "Đang chạm vai, chồng bảo “mạnh nữa đi” nhưng vai vẫn co, mặt vẫn nhăn. Mẹ làm gì?", "options": {"A": "Tăng lực ngay theo ý chồng", "B": "Dừng hẳn bài chạm", "C": "Không tăng lực; chậm lại và mở thêm một lớp", "D": "Chuyển sang bóp thật nhanh"}, "correct_answer": "C", "explanation": "Không dùng một mức lực cho mọi người. Vai còn co, mặt còn nhăn thì không tăng lực: mẹ chậm lại và mở thêm một lớp.", "source_note": "Sổ tay · Buổi 2"}, {"id": "g03", "difficulty": "medium", "question": "Cách tìm điểm căng trên vai lưng của chồng theo sổ tay là gì?", "options": {"A": "Ấn thật sâu khắp lưng xem chỗ nào đau nhất", "B": "Hỏi trước rồi bóp mạnh cả hai vai", "C": "Nhìn bằng mắt là đủ", "D": "Sờ nhẹ, so hai bên xem bên nào cứng hơn, rồi hỏi “Chỗ này sao anh?”"}, "correct_answer": "D", "explanation": "Sờ nhẹ, so hai bên xem bên nào cứng hơn, rồi hỏi “Chỗ này sao anh?”. Hỏi thật, không hỏi cho có.", "source_note": "Sổ tay · Buổi 4"}, {"id": "g04", "difficulty": "easy", "question": "Chạm xong cho người chồng ngồi làm việc nhiều, mẹ dặn thêm điều gì?", "options": {"A": "Uống chút nước ấm, đứng dậy vươn vai mỗi giờ làm việc", "B": "Ngồi yên thật lâu cho cơ nghỉ", "C": "Uống cà phê cho tỉnh", "D": "Tắm nước lạnh ngay"}, "correct_answer": "A", "explanation": "Phần Xả và dặn: vuốt dài từ gáy xuống lưng, hỏi lại mức mấy, dặn uống chút nước ấm và đứng dậy vươn vai mỗi giờ làm việc.", "source_note": "Sổ tay · Buổi 4"}, {"id": "g05", "difficulty": "hard", "question": "Chồng đau lưng kèm đau nhói lan xuống chân. Mẹ nên làm gì?", "options": {"A": "Ấn mạnh dọc cột sống thắt lưng", "B": "Không chạm lúc này; nếu đau nặng dần hoặc yếu chân thì đi khám", "C": "Dẫm nhẹ lên lưng cho giãn", "D": "Bẻ lưng cho kêu để đỡ đau"}, "correct_answer": "B", "explanation": "Không chạm khi đau nhói lan xuống chân. Không ấn lên cột sống, không dẫm, không bẻ lưng. Đi khám nếu đau nặng dần, yếu chân hoặc tê lan.", "source_note": "Sổ tay · Buổi 4 · Phụ lục"}, {"id": "g06", "difficulty": "easy", "question": "Bài 5 phút tự chăm mình mỗi tối của người phụ nữ bắt đầu bằng động tác nào?", "options": {"A": "Bóp mạnh hai vai", "B": "Xoay cổ thật nhanh", "C": "Xoa hai bàn tay cho ấm, úp lên mắt, thở chậm ba nhịp", "D": "Ngâm chân nước nóng"}, "correct_answer": "C", "explanation": "Bước 1: xoa hai bàn tay vào nhau cho ấm, úp lên mắt, thở chậm ba nhịp.", "source_note": "Sổ tay · Buổi 7"}, {"id": "g07", "difficulty": "easy", "question": "Vì sao người phụ nữ cần “dưỡng thân chủ động” cho chính mình?", "options": {"A": "Để có thể nâng đỡ người khác mà không cạn năng lượng", "B": "Để không phải chăm ai khác nữa", "C": "Vì chăm người khác là không cần thiết", "D": "Để thay cho việc đi khám bệnh"}, "correct_answer": "A", "explanation": "Muốn nâng đỡ người khác mà không cạn năng lượng, trước hết người phụ nữ phải biết chăm mình. Người mẹ kiệt sức thì đôi tay cũng khó đủ ấm.", "source_note": "Sổ tay · Năm từ khóa · Buổi 7"}, {"id": "g08", "difficulty": "medium", "question": "Người phụ nữ tự chạm cổ vai gáy cho mình buổi tối thế nào?", "options": {"A": "Nhờ người dẫm lên vai", "B": "Một tay miết chậm gáy từ chân tóc xuống vai, rồi đổi tay", "C": "Dùng ngón cái ấn thật sâu vào xương sống cổ", "D": "Xoay đầu thật mạnh mười vòng"}, "correct_answer": "B", "explanation": "Bài 5 phút: một tay miết chậm gáy từ chân tóc xuống vai, đổi tay. Mỗi tuần thêm 30 phút cho mình theo bài Buổi 1.", "source_note": "Sổ tay · Buổi 7"}, {"id": "g09", "difficulty": "medium", "question": "Chị bị đau cổ tay kéo dài, tê ngón tay về đêm. Lời khuyên đúng là gì?", "options": {"A": "Tự xoa thật mạnh mỗi tối là hết", "B": "Chườm đá rồi bỏ qua", "C": "Đi khám, đừng chỉ tự xoa", "D": "Đeo nhẫn cho ấm tay"}, "correct_answer": "C", "explanation": "Đau cổ tay kéo dài, tê ngón tay về đêm: đi khám, đừng chỉ tự xoa.", "source_note": "Sổ tay · Buổi 7"}, {"id": "g10", "difficulty": "easy", "question": "Khi chạm cho ông bà, điều gì khác so với người trẻ?", "options": {"A": "Lực mạnh hơn cho thấm", "B": "Làm nhanh cho ông bà đỡ mệt", "C": "Không cần nói chuyện", "D": "Lực nhẹ hơn, nhịp chậm hơn, lời nói nhiều hơn"}, "correct_answer": "D", "explanation": "Người lớn tuổi da mỏng, mạch máu dễ bầm, xương giòn hơn: cần lực nhẹ hơn, nhịp chậm hơn và lời nói nhiều hơn.", "source_note": "Sổ tay · Buổi 5"}, {"id": "g11", "difficulty": "hard", "question": "Bà bảo “con ấn thật mạnh vào cho bà”. Cách làm nào đúng tinh thần Chạm Thương?", "options": {"A": "Ấn thật mạnh theo ý bà cho bà vui", "B": "Từ chối và dừng ngay", "C": "Bẻ khớp vai cho bà nghe tiếng kêu", "D": "Giữ lực nhẹ vừa, chậm và đủ ấm, vừa làm vừa hỏi han, quan sát nét mặt"}, "correct_answer": "D", "explanation": "Da ông bà mỏng, dễ bầm, xương giòn: không dùng lực mạnh. Cách làm phục vụ người thân nhưng an toàn quan trọng hơn: chậm, ấm, lắng nghe để cơ tự nhả.", "source_note": "Sổ tay · Buổi 5 · Buổi 8"}, {"id": "g12", "difficulty": "medium", "question": "Đang chạm, ông bỗng khó thở, đau ngực, môi tím tái. Mẹ phải làm gì?", "options": {"A": "Dừng ngay và gọi hỗ trợ y tế", "B": "Xoa ngực cho ông dễ thở", "C": "Cho ông nằm nghỉ rồi chạm tiếp", "D": "Bấm huyệt Hợp cốc thật mạnh"}, "correct_answer": "A", "explanation": "Dừng ngay và gọi hỗ trợ y tế nếu chóng mặt, khó thở, đau ngực, môi hay da tím tái.", "source_note": "Sổ tay · Buổi 5"}, {"id": "g13", "difficulty": "easy", "question": "Chạm xong cho ông bà, khi ông bà đứng dậy cần lưu ý gì?", "options": {"A": "Đứng dậy thật nhanh cho máu lưu thông", "B": "Đứng dậy từ từ, có người đỡ", "C": "Tự đứng, không cần ai", "D": "Đi tắm nước lạnh ngay"}, "correct_answer": "B", "explanation": "Xả và dặn: vuốt dài, đắp ấm chân, mời uống chút nước ấm; đứng dậy từ từ, có người đỡ.", "source_note": "Sổ tay · Buổi 5"}, {"id": "g14", "difficulty": "medium", "question": "Bắp chân bà bỗng sưng, nóng, đỏ, đau một bên. Mẹ nên làm gì?", "options": {"A": "Xoa dầu nóng bắp chân cho tan", "B": "Chỉ chườm nóng rồi bóp nhẹ", "C": "Không chạm bắp chân; hỏi bác sĩ hoặc đưa bà đi khám", "D": "Vuốt mạnh từ cổ chân lên gối"}, "correct_answer": "C", "explanation": "Bắp chân sưng nóng đỏ đau một bên có thể là dấu hiệu cục máu đông: không xoa bóp, hỏi bác sĩ hoặc đi khám.", "source_note": "Sổ tay · Buổi 3, 5 · Kiến thức bổ sung"}, {"id": "g15", "difficulty": "easy", "question": "Cái chạm của mẹ cho con trước giờ ngủ nhằm điều gì?", "options": {"A": "Giải tỏa cơ thật sâu như người lớn", "B": "Một tín hiệu: “Mẹ ở đây, con được an toàn, đến giờ nghỉ rồi”", "C": "Bấm huyệt cho con cao lớn", "D": "Thay cho việc đưa con đi khám"}, "correct_answer": "B", "explanation": "Chạm với con không nhằm giải tỏa cơ như người lớn. Đó là tín hiệu an toàn; lặp lại mỗi tối cùng giờ, cùng nhịp giúp con dễ dịu xuống.", "source_note": "Sổ tay · Buổi 6"}, {"id": "g16", "difficulty": "medium", "question": "Đang xoa lưng, con nói “thôi mẹ ơi”. Mẹ làm gì?", "options": {"A": "Dỗ con nằm yên thêm cho xong bài", "B": "Làm nhanh hơn cho xong", "C": "Dừng lại; cơ thể con là của con", "D": "Đổi sang xoa chân rồi làm tiếp"}, "correct_answer": "C", "explanation": "Con có quyền nói “thôi”. Con nói thôi là mẹ dừng, không dỗ cho xong. Đó cũng là cách dạy con rằng cơ thể con là của con.", "source_note": "Sổ tay · Buổi 6"}, {"id": "g17", "difficulty": "medium", "question": "Chạm cho em bé, điều nào ĐÚNG?", "options": {"A": "Chỉ vuốt nhẹ trên da, không ấn; tránh thóp và rốn chưa lành; thử dầu trên vùng da nhỏ trước", "B": "Ấn nhẹ lên thóp cho bé ngủ ngon", "C": "Dùng tinh dầu đậm đặc cho ấm", "D": "Xoa bụng thật mạnh khi bé vừa bú no"}, "correct_answer": "A", "explanation": "Với em bé: chỉ vuốt nhẹ, không ấn; tránh thóp và rốn chưa lành; phòng ấm, tay ấm, dầu cho em bé và thử trên vùng da nhỏ trước.", "source_note": "Sổ tay · Buổi 6"}, {"id": "g18", "difficulty": "hard", "question": "Con sốt cao, ho kéo dài, lừ đừ, bỏ bú. Mẹ nên làm gì?", "options": {"A": "Xoa lưng cho con ra mồ hôi là hạ sốt", "B": "Chạm chân cho con ngủ, sáng mai tính", "C": "Đưa con đi khám; chạm không thay cho việc khám", "D": "Cạo gió thật mạnh"}, "correct_answer": "C", "explanation": "Con sốt cao, ho kéo dài, lừ đừ, bỏ bú: đưa con đi khám. Không chạm khi con đang sốt, phát ban, nôn trớ hoặc vừa ăn no.", "source_note": "Sổ tay · Buổi 6"}, {"id": "g19", "difficulty": "medium", "question": "Khi chạm cho con, mẹ KHÔNG ấn lên những vùng nào?", "options": {"A": "Bàn tay và bàn chân", "B": "Bụng, cột sống và thóp", "C": "Bả vai và bắp tay", "D": "Lòng bàn chân"}, "correct_answer": "B", "explanation": "Không ấn lên bụng, cột sống, thóp của con.", "source_note": "Sổ tay · Buổi 6"}]};
-const PTS = {
-  phongphu:{n:1,name:'Phong phủ',v:'back',xy:[[210,190]],
-    pos:'Chính giữa gáy, chỗ lõm ngay dưới ụ xương chẩm, trên chân tóc gáy khoảng một đốt ngón tay.',
-    use:'Đau đầu, cứng gáy, cảm gió.',care:'Chỉ day thật nhẹ, không ấn sâu, không ấn xuống xương sống cổ.'},
-  phongtri:{n:2,name:'Phong trì',v:'back',xy:[[178,178],[242,178]],
-    pos:'Hai hõm sau gáy, dưới xương chẩm, giữa hai dải cơ lớn của cổ; ngang tầm dái tai.',
-    use:'Đau đầu, cứng gáy, cảm lạnh, chóng mặt, mỏi mắt.',care:'Day nhẹ hai bên cùng lúc, tay ấm.'},
-  ephong:{n:3,name:'Ế phong',v:'back',xy:[[150,150],[270,150]],
-    pos:'Chỗ lõm ngay sau dái tai, giữa góc xương hàm và xương chũm.',
-    use:'Ù tai, đau tai, đau răng, sưng má, méo miệng do lạnh.',care:'Vùng nhạy, chỉ day nhẹ bằng đầu ngón tay.'},
-  kientinh:{n:4,name:'Kiên tỉnh',v:'back',xy:[[132,262],[288,262]],
-    pos:'Điểm cao nhất trên đỉnh vai, giữa đường nối đốt sống cổ lồi nhất (C7) và đầu vai.',
-    use:'Mỏi cứng vai gáy, đau vai lưng; dân gian dùng hỗ trợ tắc tia sữa.',care:'Không ấn khi đang mang thai.'},
-  kienngung:{n:5,name:'Kiên ngung',v:'back',xy:[[54,290],[366,290]],
-    pos:'Chỗ lõm phía trước đầu vai, rõ nhất khi dang tay ngang.',
-    use:'Đau khớp vai, khó giơ tay, tê mỏi cánh tay.',care:'Với ông bà, day nhẹ và chậm hơn.'},
-  thientong:{n:6,name:'Thiên tông',v:'back',xy:[[136,326],[284,326]],
-    pos:'Giữa hõm xương bả vai.',
-    use:'Đau mỏi bả vai, đau vai lan xuống cánh tay.',care:'Ấn Lặng theo nhịp thở, không ấn giật.'},
-  khuctri:{n:7,name:'Khúc trì',v:'arm',xy:[[170,50]],
-    pos:'Gập khuỷu tay, huyệt ở đầu ngoài nếp gấp khuỷu.',
-    use:'Đau khuỷu, tê mỏi cánh tay; nóng sốt, ngứa nổi mẩn.',care:'Day nhẹ, tránh vùng da trầy xước.'},
-  hopcoc:{n:8,name:'Hợp cốc',v:'arm',xy:[[364,68]],
-    pos:'Mu bàn tay, giữa xương ngón cái và ngón trỏ; khép hai ngón, huyệt ở chỗ cơ nổi cao nhất.',
-    use:'Đau đầu, đau răng, đau vùng mặt, cảm. “Mặt, miệng tìm Hợp cốc.”',care:'Không ấn khi đang mang thai.'}
-};
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store = {get(k,d){try{const v=localStorage.getItem('ct2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-               set(k,v){try{localStorage.setItem('ct2_'+k,JSON.stringify(v))}catch(e){}}};
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const POOL_LABEL={buoi1:'SỔ TAY BUỔI 1',bosung:'AN TOÀN KHI CHẠM',giadinh:'DƯỠNG KHỎE GIA ĐÌNH',huyet:'HUYỆT CỔ VAI GÁY'};
-for(const [k,arr] of Object.entries(DATA)) for(const q of arr) q.pool=k;
-
-/* ---------- 3D arena hero ---------- */
-function arenaSVG(){
-  const seats=[];
-  for(let r=0;r<4;r++){
-    const rx=300-r*34, ry=96-r*12, cy=250-r*26;
-    seats.push(`<ellipse cx="300" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#tier${r%2})" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>`);
+  const d=new Date();
+  document.getElementById('today').textContent='Hôm nay: '+d.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+  function paint(){
+    const box=document.getElementById('jbox'), n=HV.name(), att=HV.att(), done=Object.keys(att).length, best=HV.get('best',null), plays=HV.get('plays',0);
+    if(!n && !done && best===null){
+      box.innerHTML='<div class="empty"><h3>Ghi danh để bắt đầu hành trình</h3><p>Lưu điểm danh từng buổi, điểm đấu trường và theo dõi tiến bộ của mẹ qua 8 buổi Chạm Thương.</p><button class="btn" id="jGo">Ghi danh học viên</button></div>';
+      document.getElementById('jGo').onclick=HV.openProfile; return;
+    }
+    const pct=Math.round(done/HV.BUOI*100);
+    box.innerHTML=`<div class="journey"><div class="jrow">
+      <img src="../img/cham-thuong-tay.jpg" alt="">
+      <div><span class="kick" style="margin:0">${n?HV.esc(n)+' · ':''}Đang học</span><h3 style="font-size:24px">Chạm Thương · 8 buổi</h3>
+        <div class="meter"><i style="width:${pct}%"></i></div>
+        <div class="note">Đã điểm danh ${done}/${HV.BUOI} buổi · Đấu trường: ${best===null?'chưa thi trận nào':`kỷ lục ${best} điểm sau ${plays} trận`}</div></div>
+      <a class="btn" href="cham-thuong/">Tiếp tục học →</a></div></div>`;
   }
-  let dots='';
-  for(let i=0;i<46;i++){const a=Math.PI*(1.05+i/46*0.9);dots+=`<circle cx="${(300+Math.cos(a)*262).toFixed(1)}" cy="${(206+Math.sin(a)*70).toFixed(1)}" r="${(1.5+(i%3)).toFixed(1)}" fill="${['#ff4f8b','#ffc94d','#27e3c8'][i%3]}" opacity=".85"/>`}
-  return `<svg viewBox="0 0 600 400">
-  <defs>
-    <radialGradient id="orb" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#ffc94d"/><stop offset=".7" stop-color="#ff5c8a"/><stop offset="1" stop-color="#7a1f6b"/></radialGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#ff9a6b" stop-opacity=".75"/><stop offset="1" stop-color="#ff4f8b" stop-opacity="0"/></radialGradient>
-    <linearGradient id="tier0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2378"/><stop offset="1" stop-color="#1b0f40"/></linearGradient>
-    <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a8f"/><stop offset="1" stop-color="#22134f"/></linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="podSide" x1="0" x2="1"><stop offset="0" stop-color="#6b2a86"/><stop offset=".5" stop-color="#c4458f"/><stop offset="1" stop-color="#4a1d66"/></linearGradient>
-    <radialGradient id="podTop"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".6" stop-color="#ff8fb3"/><stop offset="1" stop-color="#b03a7c"/></radialGradient>
-    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27e3c8" stop-opacity=".55"/><stop offset="1" stop-color="#0e6f86" stop-opacity=".35"/></linearGradient>
-  </defs>
-  <polygon points="40,0 110,0 280,300 230,300" fill="url(#beam)" opacity=".35"/>
-  <polygon points="560,0 490,0 320,300 370,300" fill="url(#beam)" opacity=".35"/>
-  <polygon points="270,0 330,0 318,300 282,300" fill="url(#beam)" opacity=".25"/>
-  ${seats.join('')}
-  ${dots}
-  <ellipse cx="300" cy="300" rx="190" ry="54" fill="url(#field)" stroke="#27e3c8" stroke-opacity=".7" stroke-width="2"/>
-  <ellipse cx="300" cy="300" rx="120" ry="32" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="6 8"/>
-  <rect x="236" y="262" width="128" height="38" fill="url(#podSide)"/>
-  <ellipse cx="300" cy="300" rx="64" ry="16" fill="#3a1650"/>
-  <ellipse cx="300" cy="262" rx="64" ry="16" fill="url(#podTop)"/>
-  <g class="${reduce?'':'float'}">
-    <circle cx="300" cy="170" r="120" fill="url(#halo)"/>
-    <ellipse cx="300" cy="172" rx="118" ry="30" fill="none" stroke="#27e3c8" stroke-width="3" opacity=".9" transform="rotate(-16 300 172)"/>
-    <ellipse cx="300" cy="172" rx="104" ry="24" fill="none" stroke="#ffc94d" stroke-width="3" opacity=".9" transform="rotate(14 300 172)"/>
-    <ellipse cx="300" cy="172" rx="90" ry="20" fill="none" stroke="#ff4f8b" stroke-width="3" opacity=".95"/>
-    <circle cx="300" cy="170" r="60" fill="url(#orb)"/>
-    <ellipse cx="282" cy="146" rx="22" ry="13" fill="#fff" opacity=".55" transform="rotate(-25 282 146)"/>
-    <path d="M300 196c-24-14-36-26-36-40a16 16 0 0 1 36-8a16 16 0 0 1 36 8c0 14-12 26-36 40z" fill="#fff" opacity=".9"/>
-    <circle cx="190" cy="120" r="9" fill="#27e3c8"/><circle cx="414" cy="208" r="7" fill="#ffc94d"/><circle cx="420" cy="116" r="5" fill="#ff4f8b"/>
-  </g>
-  <text x="300" y="384" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#ffc94d" letter-spacing="3">BA LỚP CHẠM · HƠI ẤM · GIẢI TỎA · BÌNH AN</text>
-</svg>`;
-}
-$('hero').innerHTML = arenaSVG();
-
-/* ---------- body drawings ---------- */
-function dot(mode,id,hi,x,y,n){
-  if(mode==='quiz') return id===hi ? `<circle cx="${x}" cy="${y}" r="17" fill="#ffc94d" opacity=".35" class="pulse"/><circle cx="${x}" cy="${y}" r="9" fill="#ff4f8b" stroke="#fff" stroke-width="3"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".25"/>`;
-  const on=id===hi;
-  return `<g data-p="${id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?19:15}" fill="${on?'#ff4f8b':'#2a1850'}" stroke="${on?'#fff':'#ffc94d'}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${n}</text></g>`;
-}
-function backSVG(mode,hi){
-  let d='';for(const [id,p] of Object.entries(PTS)) if(p.v==='back') for(const [x,y] of p.xy) d+=dot(mode,id,hi,x,y,p.n);
-  return `<svg viewBox="0 0 420 400" role="img" aria-label="Sơ đồ huyệt vùng gáy, vai, bả vai nhìn từ phía sau">
-  <path d="M176 222C172 250 140 256 92 266C52 274 32 300 28 340L26 400L394 400L392 340C388 300 368 274 328 266C280 256 248 250 244 222Z" fill="var(--body)"/>
-  <path d="M100 296L170 300L152 372Z" fill="#000" opacity=".1"/><path d="M320 296L250 300L268 372Z" fill="#000" opacity=".1"/>
-  <path d="M178 160L242 160L246 236C232 246 188 246 174 236Z" fill="var(--skin)"/>
-  <line x1="210" y1="232" x2="210" y2="400" stroke="#000" stroke-opacity=".2" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-  <ellipse cx="210" cy="104" rx="66" ry="76" fill="var(--hair)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-  <ellipse cx="146" cy="124" rx="10" ry="20" fill="var(--skin)"/><ellipse cx="274" cy="124" rx="10" ry="20" fill="var(--skin)"/>
-  <circle cx="210" cy="246" r="4" fill="#000" opacity=".35"/>
-  ${mode==='map'?'<text x="222" y="250" font-size="13" fill="#3a1650">C7</text>':''}${d}</svg>`;
-}
-function armSVG(mode,hi){
-  let d='';for(const [id,p] of Object.entries(PTS)) if(p.v==='arm'){const [x,y]=p.xy[0];d+=dot(mode,id,hi,x,y,p.n)}
-  return `<svg viewBox="0 0 470 170" role="img" aria-label="Sơ đồ cánh tay và mu bàn tay với huyệt Khúc trì và Hợp cốc">
-  <path d="M0 40C60 36 130 38 170 44C230 50 290 56 334 60L334 118C290 120 230 122 170 124C120 126 60 128 0 130Z" fill="var(--skin)"/>
-  <path d="M164 52C172 72 172 100 166 118" stroke="#000" stroke-opacity=".22" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <line x1="350" y1="70" x2="392" y2="28" stroke="var(--skin)" stroke-width="22" stroke-linecap="round"/>
-  <rect x="326" y="58" width="84" height="64" rx="18" fill="var(--skin)"/>
-  <rect x="396" y="60" width="56" height="15" rx="7.5" fill="var(--skin)"/><rect x="396" y="77" width="64" height="15" rx="7.5" fill="var(--skin)"/>
-  <rect x="396" y="94" width="58" height="14" rx="7" fill="var(--skin)"/><rect x="396" y="110" width="46" height="13" rx="6.5" fill="var(--skin)"/>
-  ${mode==='map'?'<text x="120" y="156" font-size="13" fill="#fff">khuỷu tay</text><text x="330" y="156" font-size="13" fill="#fff">mu bàn tay</text>':''}${d}</svg>`;
-}
-
-/* ---------- sound ---------- */
-let soundOn=store.get('snd',true), ac=null;
-function tone(seq){
-  if(!soundOn) return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
-    let t=ac.currentTime;
-    for(const [f,d,type,vol] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
-      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.02);t+=d*0.85;}
-  }catch(e){}
-}
-const SFX={tap:()=>tone([[660,.06,'triangle',.08]]),ok:()=>tone([[660,.16],[990,.28]]),no:()=>tone([[392,.2,'sine',.14],[311,.32,'sine',.12]]),
-  beep:()=>tone([[520,.12,'square',.07]]),go:()=>tone([[880,.3,'square',.08]]),done:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.55]])};
-function paintSnd(){$('snd').textContent=soundOn?'🔊 Âm thanh':'🔈 Tắt tiếng';$('snd').setAttribute('aria-pressed',soundOn)}
-$('snd').addEventListener('click',()=>{soundOn=!soundOn;store.set('snd',soundOn);paintSnd();if(soundOn)SFX.tap()});
-paintSnd();
-
-/* ---------- safety screen ---------- */
-const SAFE=[
- ['1. Mẹ sau sinh','#ff4f8b','Vết mổ hoặc vết khâu còn sưng, đau, chưa lành. Sản dịch ra nhiều bất thường, đỏ tươi trở lại, có mùi hôi. Ngực sưng nóng đỏ đau kèm sốt (nghi viêm tuyến vú). Một bên bắp chân sưng to, nóng, đỏ, đau tức (nghi huyết khối tĩnh mạch sâu).','Tạm hoãn / không chạm vùng đó','Tuyệt đối tránh bụng dưới, vết mổ, vùng ngực đang sưng viêm. Có sốt hoặc bắp chân sưng đau một bên: ngừng hoàn toàn, đưa đi khám ngay. Không xoa bóp bắp chân vì có thể làm di chuyển cục máu đông.'],
- ['2. Tim mạch và đông máu','#ffc94d','Huyết áp đang tăng cao hoặc tụt, chóng mặt. Giảm tiểu cầu, rối loạn đông máu, đang uống thuốc chống đông. Chân nổi búi tĩnh mạch ngoằn ngoèo, sưng nhức.','Kiêng lực mạnh / tránh vùng tổn thương','Không day ấn huyệt mạnh. Người dễ bầm tím: hỏi bác sĩ trước, chỉ giữ đôi tay đủ ấm, chạm lướt nhẹ bề mặt. Giãn tĩnh mạch: không miết dọc, không ấn lên búi tĩnh mạch nổi.'],
- ['3. Gan, thận, tiểu đường','#27e3c8','Viêm gan B/C mạn (nhất là khi men gan cao), xơ gan, suy thận. Tiểu đường lâu năm: da mỏng, dễ trầy, giảm cảm giác nóng/đau ở tay chân.','Kiêng lực sâu / hạn chế tinh dầu','Chỉ chạm thật nhẹ 15–20 phút. Tránh vùng hạ sườn phải (gan) và thắt lưng sâu (thận). Dùng ít dầu nền trung tính, tránh tinh dầu đậm đặc. Người tiểu đường: thử kỹ độ ấm túi chườm, nước ngâm.'],
- ['4. Cơ xương khớp','#9b7bff','Loãng xương nặng ở người lớn tuổi. Thoát vị đĩa đệm đang đau cấp, gai cột sống chèn ép. Chấn thương, bong gân, té ngã mới trong 48–72 giờ, đang sưng nóng.','Không dùng sức ép / tránh vùng đau cấp','Tuyệt đối không nắn bẻ, ấn đè lên cột sống hoặc khớp của người lớn tuổi. Vùng mới chấn thương đang sưng nóng: không xoa dầu nóng, không day bóp; chỉ chạm nhẹ vùng cơ xung quanh.'],
- ['5. Toàn thân và ngoài da','#ff8a5c','Sốt từ 38°C trở lên, cảm cúm nặng, nhiễm trùng cấp. Da có vết thương hở, trầy xước, nấm, phát ban, dị ứng. Đang điều trị ung thư hoặc có khối u chưa rõ.','Tạm hoãn / cần ý kiến bác sĩ','Sốt cao, nhiễm trùng cấp: tạm hoãn để cơ thể nghỉ. Tránh hoàn toàn vùng da tổn thương. U bướu: chỉ chạm thư giãn nhẹ khi bác sĩ điều trị đồng ý.']
-];
-$('slist').innerHTML=SAFE.map(([t,c,sign,lv,how])=>`<div class="scard" style="--c:${c}"><h3>${t}</h3><span class="tag">${lv}</span><p><b>Dấu hiệu:</b> ${sign}</p><p><b>Cách làm an toàn:</b> ${how}</p></div>`).join('');
-$('readOk').addEventListener('change',e=>{$('fight').disabled=!e.target.checked; if(e.target.checked) SFX.tap();});
-
-/* ---------- views ---------- */
-function show(id){for(const s of ['home','safe','quiz','result','map']) $(s).classList.toggle('hide',s!==id); window.scrollTo({top:0,behavior:'auto'});}
-function paintBest(){const b=store.get('best',null),n=store.get('plays',0);$('best').textContent=b===null?'🏆 Chưa có kỷ lục':`🏆 Kỷ lục ${b} điểm · ${n} trận`;}
-$('nm').value=store.get('name','');
-$('nm').addEventListener('input',e=>store.set('name',e.target.value.trim()));
-paintBest();
-
-/* ---------- quiz ---------- */
-const MIX={giadinh:7,buoi1:6,bosung:5,huyet:2}, RANK={easy:0,medium:1,hard:2};
-let S=null;
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function drawSet(){
-  const last=new Set(store.get('last',[])),out=[];
-  for(const [pool,n] of Object.entries(MIX)){
-    const fresh=shuffle(DATA[pool].filter(q=>!last.has(q.id))),seen=shuffle(DATA[pool].filter(q=>last.has(q.id)));
-    out.push(...fresh.concat(seen).slice(0,n));
-  }
-  store.set('last',out.map(q=>q.id));
-  return out.map(q=>[q,RANK[q.difficulty]+Math.random()*0.9]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-}
-function countdown(then){
-  if(reduce){then();return}
-  const cd=$('cd'),n=$('cdn');cd.classList.remove('hide');let k=3;
-  const step=()=>{ n.textContent=k>0?k:'BẮT ĐẦU!'; n.style.fontSize=k>0?'':'clamp(56px,14vw,96px)'; n.style.animation='none'; void n.offsetWidth; n.style.animation='';
-    if(k>0){SFX.beep();k--;setTimeout(step,800)} else {SFX.go();setTimeout(()=>{cd.classList.add('hide');then()},650)} };
-  step();
-}
-function start(subset){
-  const qs=subset||drawSet();
-  S={qs,i:0,right:0,pts:0,streak:0,wrong:[],full:!subset,locked:false};
-  show('quiz');render();
-}
-function render(){
-  const q=S.qs[S.i],tot=S.qs.length;
-  $('qn').textContent=`CÂU ${S.i+1}/${tot}`;
-  $('qs').textContent=`${S.pts} điểm`;
-  $('qb').style.width=(S.i/tot*100)+'%';
-  $('qtag').textContent=POOL_LABEL[q.pool];
-  $('qt').textContent=q.question;
-  $('qf').innerHTML='';$('qnext').classList.add('hide');S.locked=false;
-  const fig=$('qfig');
-  if(q.pt&&q.show==='before'){fig.innerHTML=PTS[q.pt].v==='arm'?armSVG('quiz',q.pt):backSVG('quiz',q.pt);fig.classList.remove('hide')}
-  else{fig.innerHTML='';fig.classList.add('hide')}
-  S.order=shuffle(['A','B','C','D']);
-  $('qo').innerHTML=S.order.map((k,ix)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[ix]}</span><span>${esc(q.options[k])}</span></button>`).join('');
-  $('qcard').classList.remove('shake');
-}
-function choose(k){
-  if(S.locked)return;S.locked=true;
-  const q=S.qs[S.i],good=k===q.correct_answer;
-  SFX.tap();
-  const letter='ABCD'[S.order.indexOf(q.correct_answer)];
-  for(const b of $('qo').querySelectorAll('.opt')){b.disabled=true;
-    if(b.dataset.k===q.correct_answer)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('no');else b.classList.add('dim');}
-  let gain=0;
-  if(good){S.right++;S.streak++;gain=100+Math.min(S.streak-1,4)*20;S.pts+=gain;setTimeout(SFX.ok,90)}
-  else{S.streak=0;S.wrong.push(q);setTimeout(SFX.no,90);if(!reduce)$('qcard').classList.add('shake')}
-  $('qs').textContent=`${S.pts} điểm`;
-  const c=$('qc');c.classList.toggle('hide',S.streak<2);c.textContent=`🔥 ${S.streak} liên tiếp`;
-  const figAfter=(q.pt&&q.show==='after')?`<div class="fig" style="margin-top:10px">${PTS[q.pt].v==='arm'?armSVG('quiz',q.pt):backSVG('quiz',q.pt)}</div>`:'';
-  $('qf').innerHTML=`<div class="fb ${good?'':'bad'}" role="status">
-    <b class="t">${good?`CHÍNH XÁC! +${gain} 🎯`:`CHƯA ĐÚNG · Đáp án đúng là ${letter}`}</b>
-    ${good?'':`<p><b>${esc(q.options[q.correct_answer])}</b></p>`}
-    <p>${esc(q.explanation)}</p><p class="src">Nguồn: ${esc(q.source_note)}</p>${figAfter}</div>`;
-  const nx=$('qnext');nx.textContent=S.i+1<S.qs.length?'Câu tiếp →':'Xem kết quả 🏆';nx.classList.remove('hide');nx.focus({preventScroll:true});
-  $('qf').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-}
-function next(){if(!S.locked)return;S.i++;if(S.i<S.qs.length){render();$('qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else finish()}
-function finish(){
-  const tot=S.qs.length,pct=S.right/tot,name=$('nm').value.trim();
-  if(S.full){const b=store.get('best',null);if(b===null||S.pts>b)store.set('best',S.pts);store.set('plays',store.get('plays',0)+1);paintBest()}
-  $('rh').textContent=(name?name+' ơi, ':'')+(S.full?'trận đấu kết thúc!':'đã ôn xong các câu sai!');
-  $('rs').innerHTML=`${S.right}<small> / ${tot} câu đúng</small>`;
-  $('rk').textContent=`${S.pts} điểm · `+(pct>=0.9?'Hạng Kim Cương 💎':pct>=0.75?'Hạng Vàng 🥇':pct>=0.5?'Hạng Bạc 🥈':'Hạng Đồng 🥉');
-  $('rm').textContent=pct>=0.9?'Tuyệt vời! Mẹ đã nắm chắc bài. Tối nay thử làm bài 15 phút cổ vai gáy cho một người trong nhà nhé.'
-    :pct>=0.6?'Mẹ đã nhớ phần lớn bài. Ôn lại các câu sai bên dưới, rồi thử một trận mới với bộ câu khác.'
-    :'Không sao đâu mẹ. Đọc lại sổ tay và lưu ý an toàn, rồi vào trận mới, mỗi trận là một bộ câu khác.';
-  $('retryWrong').classList.toggle('hide',S.wrong.length===0);
-  $('rv').innerHTML=S.wrong.length?`<h2 style="margin-top:22px;font-size:22px">Các câu cần xem lại</h2><ul class="rev">${S.wrong.map(q=>`<li><b>${esc(q.question)}</b><span class="ans">✓ ${esc(q.options[q.correct_answer])}</span><div class="note">${esc(q.explanation)}</div></li>`).join('')}</ul>`:'';
-  show('result');SFX.done();if(pct>=0.7&&!reduce)confetti();
-}
-function confetti(){const c=$('conf'),cols=['#ff4f8b','#ffc94d','#27e3c8','#9b7bff','#ff8a5c'];
-  c.innerHTML=Array.from({length:80},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.4+Math.random()).toFixed(2)}s"></i>`).join('');
-  setTimeout(()=>c.innerHTML='',3200)}
-
-/* ---------- map ---------- */
-let mapSel='kientinh';
-function paintMap(){$('mapFig').innerHTML=backSVG('map',mapSel);$('mapArm').innerHTML=armSVG('map',mapSel);
-  $('plist').innerHTML=Object.entries(PTS).map(([id,p])=>`<button class="pbtn ${id===mapSel?'on':''}" data-p="${id}"><span class="n">${p.n}</span><strong>${p.name}</strong><p><b>Vị trí:</b> ${p.pos}</p><p><b>Tác dụng:</b> ${p.use}</p><p><b>Lưu ý:</b> ${p.care}</p></button>`).join('')}
-
-/* ---------- events ---------- */
-$('go').addEventListener('click',()=>{SFX.tap();$('readOk').checked=false;$('fight').disabled=true;show('safe')});
-$('fight').addEventListener('click',()=>countdown(()=>start()));
-$('safeBack').addEventListener('click',()=>show('home'));
-$('qo').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(b.dataset.k)});
-$('qnext').addEventListener('click',next);
-$('quit').addEventListener('click',()=>show('home'));
-$('again').addEventListener('click',()=>{$('readOk').checked=false;$('fight').disabled=true;show('safe')});
-$('retryWrong').addEventListener('click',()=>start(S.wrong.slice()));
-$('home2').addEventListener('click',()=>show('home'));
-$('openMap').addEventListener('click',()=>{paintMap();show('map')});
-$('mapBack').addEventListener('click',()=>show('home'));
-$('map').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){mapSel=t.dataset.p;paintMap();SFX.tap()}});
-document.addEventListener('keydown',e=>{
-  if($('quiz').classList.contains('hide')||e.target.tagName==='INPUT')return;
-  const k=e.key.toUpperCase(),ix='ABCD'.indexOf(k)>=0?'ABCD'.indexOf(k):'1234'.indexOf(k);
-  if(ix>=0&&!S.locked)choose(S.order[ix]);
-  else if((e.key==='Enter'||e.key==='ArrowRight')&&S.locked&&document.activeElement!==$('qnext'))next();
-});
+  HV.onChange=paint; paint();
 }
 </script>
 </body>
