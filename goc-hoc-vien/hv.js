@@ -135,4 +135,21 @@
     }
     run(false);
   };
+
+  /* hiệu ứng chung: hiện dần khi cuộn, gợn sáng khi chạm */
+  (function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || !document.querySelector('link[href$="hv.css"]')) return;
+    function scan(){
+      if(!('IntersectionObserver' in window)) return;
+      var io=HV._io||(HV._io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');HV._io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}));
+      document.querySelectorAll('main section, .card, .rc, .pc, .steps > div, .layers3 li').forEach(function(el,i){
+        if(el.dataset.rv) return; el.dataset.rv=1;
+        var r=el.getBoundingClientRect(); if(r.top<innerHeight*0.9) { return; }
+        el.classList.add('hv-rv'); el.style.transitionDelay=((i%4)*70)+'ms'; io.observe(el);
+      });
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else setTimeout(scan,0);
+    setTimeout(scan,800);
+    document.addEventListener('pointerdown',function(e){var d=document.createElement('i');d.className='hv-rip';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},750);},true);
+  })();
 })();
