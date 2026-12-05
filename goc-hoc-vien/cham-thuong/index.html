@@ -120,23 +120,13 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
   <span><a href="../">← Góc học viên</a> · Zalo Thảo 0967 678 787</span>
 </div></footer>
 
-<div class="modal hide" id="prof" role="dialog" aria-modal="true" aria-labelledby="profT">
-  <div class="card">
-    <span class="kick">Chào mừng đến Góc học viên</span>
-    <h3 id="profT">Bắt đầu hành trình</h3>
-    <label for="profName">Tên của mẹ</label>
-    <input id="profName" type="text" maxlength="40" placeholder="Ví dụ: Lan" autocomplete="given-name">
-    <p class="note">Hồ sơ, điểm danh và điểm đấu trường được lưu trên điện thoại hoặc máy tính mẹ đang dùng.</p>
-    <div class="row"><button class="btn" id="profSave">Lưu và bắt đầu</button><button class="btn out" id="profCancel">Để sau</button></div>
-  </div>
-</div>
 
 <script src="../hv.js"></script>
 <script>
 {
 const B=[
  {t:'Ba lớp chạm',take:'15 phút cổ vai gáy, làm được cho bất kỳ ai trong nhà.',q:'“Chạm từng lớp không phải là dùng sức thật mạnh, mà là chạm bằng sự lắng nghe để cơ thể tự an tâm thả lỏng.”',open:true,
-  acts:['Đọc lưu ý an toàn: khi nào cần tránh, khi nào tạm hoãn','<b>Đấu trường dưỡng khỏe:</b> 20 câu mỗi trận, mỗi trận một bộ câu mới, biết ngay đúng sai','Về nhà: làm bài 15 phút cổ vai gáy cho một người trong nhà, ghi mức căng mỏi trước và sau']},
+  acts:['Đọc lưu ý an toàn: khi nào cần tránh, khi nào tạm hoãn','<b>Kiến thức mỗi ngày:</b> Bản đồ cơ thể, 12 cơ quan theo Tây y, Đông y và dinh dưỡng, kèm 5 câu hỏi mới mỗi ngày','<b>Đấu trường dưỡng khỏe:</b> 20 câu mỗi trận, mỗi trận một bộ câu mới, biết ngay đúng sai','Về nhà: làm bài 15 phút cổ vai gáy cho một người trong nhà, ghi mức căng mỏi trước và sau']},
  {t:'Đôi tay không mỏi',take:'15 phút bàn tay và cánh tay, hợp cả người lớn tuổi lẫn trẻ nhỏ.'},
  {t:'Bàn chân ấm, ngủ ngon',take:'20 phút bàn chân và bắp chân trước giờ ngủ.'},
  {t:'Lưng người gánh việc',take:'30 phút cho chồng, hoặc bất kỳ ai ngồi nhiều, làm nhiều.'},
@@ -162,6 +152,7 @@ function paint(){
         <div class="row">
           <button class="btn att ${on?'on':'out'}" data-k="${k}">${on?'✓ Đã điểm danh':'Điểm danh buổi '+k}</button>
           ${b.open?`<a class="btn" href="../dau-truong/">Vào đấu trường ⚔️</a>`:''}
+          ${b.open?`<a class="btn out" href="../ban-do-co-the/">Bản đồ cơ thể ↗</a>`:''}
           ${b.open&&best!==null?`<span class="note">Kỷ lục: ${best} điểm · ${plays} trận</span>`:''}
         </div>
       </div></article>`;

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ cơ thể · Góc học viên · Dưỡng Khỏe Việt</title>
+<meta name="description" content="Game bản đồ cơ thể: chạm vào từng cơ quan để biết vị trí, chức năng và cách dưỡng khỏe theo Tây y, Đông y và dinh dưỡng.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:title" content="Bản đồ cơ thể · Dưỡng Khỏe Việt">
+<meta property="og:image" content="https://duongkhoeviet.com/img/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hv.css">
+<style>
+/* IDEA: phòng triển lãm cơ thể: một bức minh họa lớn, chạm vào cơ quan nào thì tấm thẻ bên cạnh kể về cơ quan đó */
+body{background:#F6F0E8}
+.bar{background:#4A1D14;color:#F6E3CC;font-size:14px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;min-height:46px;padding-top:6px;padding-bottom:6px}
+.bar a{color:#F3CC94;font-weight:600}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:end;padding:30px 0 22px}
+.head h1{font-size:clamp(34px,5vw,56px)}
+.head p{color:var(--soft);margin:10px 0 0;font-size:17px}
+.prog{font-weight:600;color:var(--deep)}
+.prog .meter{margin:8px 0 4px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:18px;background:#EFE3D6;margin-bottom:18px}
+.tab{min-height:56px;border:0;border-radius:14px;background:transparent;cursor:pointer;text-align:left;padding:8px 14px;font-weight:600;font-size:15px;color:var(--deep);display:flex;gap:10px;align-items:center;line-height:1.25}
+.tab b{font:600 14px var(--f-d);color:var(--gold)}
+.tab small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#B83426,var(--wine));color:#fff;box-shadow:0 10px 20px -12px rgba(126,30,18,.8)}
+.tab[aria-selected=true] b,.tab[aria-selected=true] small{color:#F3CC94}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:start;padding-bottom:60px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.figc{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+@media(max-width:860px){.figc{position:relative;top:0}}
+.figh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.map{position:relative;max-width:440px;margin:0 auto;aspect-ratio:520/1014;touch-action:manipulation}
+@media(max-width:860px){.map{max-width:340px}}
+.map img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.side{position:absolute;top:10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,253,248,.85);padding:3px 9px;border-radius:999px;color:var(--soft);font-weight:600}
+.spot{position:absolute;inset:0;pointer-events:none;transition:background .35s}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent}
+.dot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;border:3px solid var(--wine);box-shadow:0 0 0 4px rgba(163,39,28,.18)}
+.dot.on::before{background:var(--wine);border-color:#fff;box-shadow:0 0 0 8px rgba(243,204,148,.7)}
+.dot .lb{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;background:var(--deep);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dot:hover .lb,.dot:focus-visible .lb,.dot.on .lb{opacity:1}
+.pulse::before{animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 9px rgba(163,39,28,.08)}}
+.zone{position:absolute;left:0;right:0;border:0;cursor:pointer;background:transparent;transition:background .2s}
+.zone span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:600 13px var(--f-b);padding:4px 10px;border-radius:999px;color:#fff}
+.zone:hover,.zone.on{background:var(--zc)}
+.slot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--deep);background:rgba(255,253,248,.92);font:700 14px var(--f-b);color:var(--deep);cursor:pointer;padding:0}
+.slot.ok{background:var(--ok);border-color:#fff;color:#fff}
+.slot.bad{animation:sh .35s;background:#F8D4CF}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.figf{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.figf .chip{min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.chips button.seen{border-color:#D9B98F;background:#FFF6E8}
+.chips button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.org{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.org img{width:86px;height:80px;object-fit:cover;border-radius:50%;border:3px solid #F1E0C6;background:#fff;flex:none}
+.org h2{font-size:clamp(30px,4vw,40px)}
+.org .dn{font:italic 500 17px var(--f-d);color:var(--gold)}
+.rows{display:grid;gap:0;margin:12px 0}
+.rw{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #F1E6D6;font-size:16px}
+.rw>b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.rw.dy>b{color:var(--wine)}
+@media(max-width:520px){.rw{grid-template-columns:minmax(0,1fr);gap:2px}}
+.warn{background:#FFF1EC;border-left:4px solid var(--wine);padding:10px 14px;border-radius:10px;font-size:15px;margin-top:8px}
+.qz{margin-top:18px;padding-top:4px}
+.qz h3{font-size:20px;margin-bottom:10px}
+.ops{display:grid;gap:8px}
+.op{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.op:hover:not(:disabled){border-color:var(--gold)}
+.op.ok{border-color:var(--ok);background:#E6F3EA}
+.op.no{border-color:#C0392B;background:#FBE7E4}
+.op:disabled{cursor:default}
+.fb{margin-top:10px;font-size:15px;padding:10px 14px;border-radius:12px;background:#F5EFE6}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.cd{border:1.5px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;padding:8px 6px 10px;text-align:center;font-weight:600;font-size:14.5px}
+.cd img{width:64px;height:60px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 6px}
+.cd.on{border-color:var(--wine);box-shadow:0 0 0 3px rgba(163,39,28,.15);background:#FFF6EE}
+.cd.done{opacity:.45;cursor:default;border-style:dashed}
+.msg2{margin-top:14px;padding:12px 16px;border-radius:12px;background:#F5EFE6;font-size:15.5px}
+.big{font:600 56px/1 var(--f-d);color:var(--wine)}
+.lock{position:relative}
+.gate{position:absolute;inset:0;z-index:5;display:grid;place-items:start center;padding-top:80px;background:rgba(246,240,232,.72);backdrop-filter:blur(6px)}
+.gate .card{max-width:440px;padding:28px;text-align:center}
+.hide{display:none!important}
+@media(max-width:600px){#snd{padding:0 10px;min-height:42px}}
+@media (prefers-reduced-motion:reduce){.pulse::before,.slot.bad{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <span>GÓC HỌC VIÊN · Khám phá &amp; thử thách bản đồ cơ thể</span>
+  <a href="../cham-thuong/">← Quay lại khóa học</a>
+  <a href="#" id="toDaily">5 câu hôm nay →</a>
+</div></div>
+<header class="top" style="position:relative"><div class="wrap nav">
+  <a class="brand" href="../"><img src="../../img/logo.png" alt="Logo Dưỡng Khỏe Việt"><span><b>GÓC HỌC VIÊN</b><small>HỌC HIỂU · THỰC HÀNH · CHĂM CẢ NHÀ</small></span></a>
+  <ul class="menu"><li><a href="../">Các khóa học</a></li><li><a href="/">Trang chủ</a></li></ul>
+  <button class="btn out" id="snd" aria-pressed="true">Âm thanh: Bật</button>
+  <button class="btn" id="profBtn" data-profile>Ghi danh học viên</button>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <div><span class="kick">Bảo tàng cơ thể · mỗi ngày một kiến thức</span>
+      <h1>Bản đồ cơ thể: hiểu để dưỡng</h1>
+      <p>Chạm vào từng cơ quan để biết nó nằm ở đâu, làm gì, và cách dưỡng khỏe theo Tây y, Đông y và dinh dưỡng.</p></div>
+    <div class="prog"><span id="progT">Đã khám phá 0 / 12</span><div class="meter"><i id="progB" style="width:0"></i></div><span class="note">Chạm để hiểu cơ thể mình hơn.</span></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="ex" aria-selected="true"><b>01</b><span>Khám phá cơ quan</span></button>
+    <button class="tab" role="tab" data-t="tt" aria-selected="false"><b>02</b><span>Ba vùng Tam Tiêu</span></button>
+    <button class="tab" role="tab" data-t="pl" aria-selected="false"><b>03</b><span>Thử thách vị trí<small>tính điểm</small></span></button>
+    <button class="tab" role="tab" data-t="dl" aria-selected="false"><b>04</b><span>5 câu hôm nay<small>đổi mới mỗi ngày</small></span></button>
+  </div>
+
+  <div class="lock" id="lock">
+    <div class="stage">
+      <div class="figc">
+        <div class="figh"><span id="figT">Minh họa · góc nhìn phía trước</span><span id="figN"></span></div>
+        <div class="map" id="map">
+          <img src="img/co-the.jpg" alt="Minh họa các cơ quan trong lồng ngực và ổ bụng, nhìn từ phía trước" width="520" height="1014">
+          <div class="spot" id="spot"></div>
+          <span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span>
+          <div id="layer"></div>
+        </div>
+        <div class="figf"><span id="figHint">Chạm một cơ quan để khám phá</span><button class="chip" id="figAll">Xem toàn bộ</button></div>
+        <p class="note" style="text-align:center;margin:0;padding:0 16px 14px">Ảnh minh họa; vị trí và tỷ lệ các cơ quan được giản lược.</p>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="gate hide" id="gate"><div class="card">
+      <span class="kick">Dành cho Mẹ VIP &amp; Kỹ thuật viên</span><h3>Ghi danh để vào bảo tàng cơ thể</h3>
+      <p class="note" style="font-size:15px">Chỉ cần họ tên, số Zalo và khu vực sinh sống. Thảo sẽ dùng để theo dõi tiến bộ và hỗ trợ mẹ khi cần.</p>
+      <button class="btn" id="gateGo">Ghi danh và bắt đầu →</button>
+    </div></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>© Dưỡng Khỏe Việt · Thông tin để học và chăm sóc tại nhà; không thay cho việc khám và chữa bệnh.</span>
+  <span><a href="../">← Góc học viên</a> · Zalo Thảo 0967 678 787</span>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="../hv.js"></script>
+<script>
+{
+const B=window.BODY, O=B.ORGANS, $=id=>document.getElementById(id), esc=HV.esc;
+const byId=Object.fromEntries(O.map(o=>[o.id,o]));
+const st=Object.assign({seen:[],best:null,daily:{}},HV.get('bm',{}));
+const save=()=>HV.set('bm',st);
+const pct=(x,y)=>`left:${(x/B.W*100).toFixed(2)}%;top:${(y/B.H*100).toFixed(2)}%`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sound */
+let snd=HV.get('snd',true),ac=null;
+function tone(seq){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
+ for(const[f,d,v]of seq){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.85}}catch(e){}}
+const S={tap:()=>tone([[640,.06,.06]]),ok:()=>tone([[660,.15],[990,.26]]),no:()=>tone([[392,.2,.12],[311,.3,.1]]),done:()=>tone([[523,.13],[659,.13],[784,.13],[1047,.5]])};
+function paintSnd(){$('snd').textContent=(snd?'🔊':'🔇')+(innerWidth>600?' Âm thanh: '+(snd?'Bật':'Tắt'):'');$('snd').setAttribute('aria-label','Âm thanh '+(snd?'bật':'tắt'));$('snd').setAttribute('aria-pressed',snd)}
+$('snd').onclick=()=>{snd=!snd;HV.set('snd',snd);paintSnd();S.tap()};paintSnd();
+
+/* progress */
+function paintProg(){const n=st.seen.length;$('progT').textContent=`Đã khám phá ${n} / ${O.length}`;$('progB').style.width=(n/O.length*100)+'%'}
+
+/* gate */
+function gate(){const locked=!HV.profile();$('gate').classList.toggle('hide',!locked);return locked}
+$('gateGo').onclick=()=>HV.openProfile();
+HV.onChange=()=>{gate()};
+
+/* spotlight */
+function spot(o){$('spot').style.background=o?`radial-gradient(circle at ${(o.pts[0][0]/B.W*100).toFixed(1)}% ${(o.pts[0][1]/B.H*100).toFixed(1)}%, transparent 0, transparent 70px, rgba(246,240,232,.62) 130px)`:'none'}
+
+/* ---------- 01 explore ---------- */
+let cur=null;
+function dots(sel){return O.map(o=>o.pts.map(([x,y])=>`<button class="dot ${o.id===sel?'on':''} ${!st.seen.includes(o.id)&&!reduce?'pulse':''}" style="${pct(x,y)}" data-o="${o.id}" aria-label="${o.name}"><span class="lb">${o.name}</span></button>`).join('')).join('')}
+function exView(id){
+  mode='ex'; cur=id?byId[id]:null;
+  $('figT').textContent='Minh họa · góc nhìn phía trước'; $('figN').textContent=cur?cur.name:'';
+  $('layer').innerHTML=dots(id); spot(cur);
+  $('figHint').textContent=cur?cur.name:'Chạm một cơ quan để khám phá';
+  if(id && !st.seen.includes(id)){st.seen.push(id);save();paintProg(); if(st.seen.length===O.length){S.done();HV.send('score',{game:'ban-do-co-the',part:'kham-pha',score:O.length})}}
+  const chips=`<div class="chips">${O.map(o=>`<button data-o="${o.id}" class="${o.id===id?'on':st.seen.includes(o.id)?'seen':''}">${o.name}${st.seen.includes(o.id)?' ✓':''}</button>`).join('')}</div>`;
+  if(!cur){
+    $('panel').innerHTML=`<span class="kick">Khám phá · ${O.length} cơ quan</span><h2>Cơ thể có gì bên trong?</h2>
+    <p class="sub">Chạm trực tiếp vào chấm trên hình hoặc chọn tên bên dưới. Mỗi cơ quan có vị trí, chức năng, góc nhìn Đông y, dinh dưỡng, cách dưỡng tại nhà và một câu hỏi ngắn để mẹ ghi nhớ.</p>${chips}
+    <div class="msg2">Trên hình nhìn từ phía trước, <b>bên phải của cơ thể nằm ở bên trái màn hình</b>. Vì vậy gan (hạ sườn phải) nằm phía trái hình.</div>`;
+    return;
+  }
+  const o=cur, q=o.q[0];
+  $('panel').innerHTML=`<span class="kick">Khám phá · ${O.indexOf(o)+1}/${O.length}</span>${chips}
+   <div class="org"><img src="img/${o.id}.jpg" alt=""><div><h2>${o.name}</h2><span class="dn">Đông y: ${o.dong}</span></div></div>
+   <div class="rows">
+    <div class="rw"><b>Vị trí</b><span>${o.pos}</span></div>
+    <div class="rw"><b>Chức năng</b><span>${o.fn}</span></div>
+    <div class="rw dy"><b>Theo Đông y</b><span>${o.dy}</span></div>
+    <div class="rw"><b>Dinh dưỡng</b><span>${o.food}</span></div>
+    <div class="rw"><b>Dưỡng tại nhà</b><span>${o.home}${o.warn?`<div class="warn"><b>Lưu ý:</b> ${o.warn}</div>`:''}</span></div>
+    <div class="rw"><b>Đi khám khi</b><span>${o.doc}</span></div>
+   </div>
+   <div class="qz"><h3>${esc(q.t)}</h3><div class="ops" id="qOps">${shuffleIdx(q.o.length).map(i=>`<button class="op" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="qFb"></div></div>
+   <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn out" id="prev">← ${O[(O.indexOf(o)+O.length-1)%O.length].name}</button><button class="btn" id="next">${O[(O.indexOf(o)+1)%O.length].name} →</button></div>`;
+  $('qOps').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.i;
+    $('qOps').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    i===q.a?S.ok():S.no();$('qFb').innerHTML=`<div class="fb"><b>${i===q.a?'Chính xác!':'Chưa đúng.'}</b> ${esc(q.e)}</div>`};
+  $('prev').onclick=()=>{S.tap();exView(O[(O.indexOf(o)+O.length-1)%O.length].id);scrollPanel()};
+  $('next').onclick=()=>{S.tap();exView(O[(O.indexOf(o)+1)%O.length].id);scrollPanel()};
+}
+function scrollPanel(){if(innerWidth<860)$('panel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+function shuffleIdx(n,rnd=Math.random){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- 02 Tam tieu ---------- */
+const ZC={thuong:'rgba(176,122,62,.28)',trung:'rgba(163,39,28,.22)',ha:'rgba(46,125,79,.22)'};
+const ZB={thuong:'#B07A3E',trung:'#A3271C',ha:'#2E7D4F'};
+const ZO={thuong:['phoi','tim'],trung:['daday','ty','gan','mat','tuy'],ha:['than','bangquang','ruotgia','ruotnon','tucung']};
+function ttView(z){
+  mode='tt'; spot(null); $('figT').textContent='Ba vùng Tam Tiêu'; $('figN').textContent='';
+  $('layer').innerHTML=B.ZONES.map(Z=>`<button class="zone ${Z.id===z?'on':''}" style="top:${Z.y0/B.H*100}%;height:${(Z.y1-Z.y0)/B.H*100}%;--zc:${ZC[Z.id]}" data-z="${Z.id}" aria-label="${Z.name}"><span style="background:${ZB[Z.id]}">${Z.name}</span></button>`).join('')
+   +(z?ZO[z].map(id=>byId[id].pts.map(([x,y])=>`<span class="dot on" style="${pct(x,y)};pointer-events:none"><span class="lb">${byId[id].name}</span></span>`).join('')).join(''):'');
+  $('figHint').textContent=z?B.ZONES.find(Z=>Z.id===z).name:'Chạm một vùng trên hình';
+  const Z=B.ZONES.find(x=>x.id===z);
+  $('panel').innerHTML=!Z?`<span class="kick">Đông y · Tam Tiêu</span><h2>Ba vùng, một dòng chảy.</h2>
+   <p class="sub">Theo Đông y, Tam Tiêu chia thân mình thành ba khoang: Thượng tiêu, Trung tiêu, Hạ tiêu. Ba khoang thông suốt thì khí huyết, thức ăn và nước được vận chuyển, bài tiết nhịp nhàng.</p>
+   <div class="chips">${B.ZONES.map(x=>`<button data-z="${x.id}">${x.name}</button>`).join('')}</div>
+   <div class="msg2">Các vạch chia trên hình là ước lượng: cơ hoành nằm ngay dưới hai lá phổi, rốn nằm khoảng giữa ổ bụng.</div>`
+  :`<span class="kick" style="color:${ZB[Z.id]}">Tam Tiêu · ${Z.name}</span>
+   <div class="chips">${B.ZONES.map(x=>`<button data-z="${x.id}" class="${x.id===z?'on':''}">${x.name}</button>`).join('')}</div>
+   <h2>${Z.name}</h2>
+   <div class="rows">
+    <div class="rw"><b>Vùng</b><span>${Z.where}</span></div>
+    <div class="rw dy"><b>Tạng phủ</b><span>${Z.organs}</span></div>
+    <div class="rw"><b>Chức năng</b><span>${Z.fn}</span></div>
+    <div class="rw"><b>Khi tắc nghẽn</b><span>${Z.sign}</span></div>
+    <div class="rw"><b>Chăm sóc</b><span>${Z.care}</span></div>
+   </div>
+   <p class="note">Chạm tên cơ quan để xem chi tiết: ${ZO[z].map(id=>`<a href="#" data-go="${id}">${byId[id].name}</a>`).join(' · ')}</p>`;
+}
+
+/* ---------- 03 placement ---------- */
+let P=null;
+function plStart(){
+  const order=[...O].sort((a,b)=>a.pts[0][1]-b.pts[0][1]||a.pts[0][0]-b.pts[0][0]);
+  P={slots:order.map((o,i)=>({id:o.id,n:i+1})),sel:null,done:{},tries:{},score:0};
+  plView();
+}
+function plView(){
+  mode='pl'; spot(null); $('figT').textContent='Thử thách · vị trí'; $('figN').textContent='';
+  $('layer').innerHTML=P.slots.map(s=>{const o=byId[s.id],[x,y]=o.pts[0];return `<button class="slot ${P.done[s.id]?'ok':''}" style="${pct(x,y)}" data-s="${s.id}" aria-label="Vị trí số ${s.n}">${P.done[s.id]?'✓':s.n}</button>`}).join('');
+  $('figHint').textContent='Chọn thẻ → chạm vòng tròn vị trí';
+  const n=Object.keys(P.done).length;
+  if(n===O.length){plEnd();return}
+  $('panel').innerHTML=`<span class="kick">Thử thách · vị trí</span><h2>Đặt đúng, nhớ lâu.</h2>
+   <p class="sub">Chọn một thẻ cơ quan, rồi chạm vào vòng tròn đúng vị trí trên hình. Đúng ngay lần đầu được 10 điểm, lần hai 5 điểm, sau đó 2 điểm.</p>
+   <div class="prog"><span>${n} / ${O.length} · ${P.score} điểm</span><div class="meter"><i style="width:${n/O.length*100}%"></i></div></div>
+   <div class="cards">${O.map(o=>`<button class="cd ${P.done[o.id]?'done':''} ${P.sel===o.id?'on':''}" data-c="${o.id}" ${P.done[o.id]?'disabled':''}><img src="img/${o.id}.jpg" alt="">${o.name}</button>`).join('')}</div>
+   <div class="msg2" id="plMsg">${P.sel?`Đã chọn <b>${byId[P.sel].name}</b>. Giờ chạm vào vòng tròn vị trí của nó.`:'Chọn một thẻ cơ quan để bắt đầu.'}</div>
+   <div class="row" style="display:flex;gap:10px;margin-top:14px"><button class="btn out" id="plRe">Chơi lại phần vị trí</button><button class="btn out" id="plLearn">Xem kiến thức</button></div>`;
+  $('plRe').onclick=()=>{S.tap();plStart()};$('plLearn').onclick=()=>setTab('ex');
+}
+function plPick(slotId,el){
+  if(!P.sel){$('plMsg').innerHTML='Mẹ chọn một thẻ cơ quan trước nhé.';S.no();return}
+  if(P.done[slotId])return;
+  P.tries[P.sel]=(P.tries[P.sel]||0)+1;
+  if(slotId===P.sel){const t=P.tries[P.sel];P.score+=t===1?10:t===2?5:2;P.done[P.sel]=1;S.ok();P.sel=null;plView()}
+  else{S.no();el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');$('plMsg').innerHTML=`Chưa đúng chỗ của <b>${byId[P.sel].name}</b>. Gợi ý: ${byId[P.sel].pos}`}
+}
+function plEnd(){
+  S.done(); const best=st.best===null||P.score>st.best; if(best){st.best=P.score;save()}
+  HV.send('score',{game:'ban-do-co-the',part:'vi-tri',score:P.score,max:120});
+  $('panel').innerHTML=`<span class="kick">Hoàn thành thử thách</span><h2>Mẹ đã đặt đủ ${O.length} cơ quan!</h2>
+   <div class="big">${P.score}<span style="font-size:22px;color:var(--soft)"> / 120 điểm</span></div>
+   <p class="sub">${best?'Kỷ lục mới của mẹ!':'Kỷ lục của mẹ: '+st.best+' điểm.'} Mỗi ngày quay lại một lần, cơ thể sẽ quen thuộc như căn nhà của mình.</p>
+   <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="plRe">Chơi lại</button><button class="btn out" id="toD">5 câu hôm nay →</button></div>`;
+  $('plRe').onclick=()=>plStart();$('toD').onclick=()=>setTab('dl');
+}
+
+/* ---------- 04 daily ---------- */
+function seedRnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+let D=null;
+function dlStart(){
+  const key=today(), rnd=seedRnd(key*7+13), pool=[];
+  O.forEach(o=>o.q.forEach((q,k)=>pool.push({o,q,k})));
+  const pick=shuffleIdx(pool.length,rnd).slice(0,5).map(i=>pool[i]);
+  D={key,items:pick.map(p=>({...p,ord:shuffleIdx(p.q.o.length,rnd)})),i:0,right:0};
+  dlView();
+}
+function dlView(){
+  mode='dl';
+  const it=D.items[D.i];
+  if(!it){dlEnd();return}
+  const o=it.o,[x,y]=o.pts[0];
+  $('layer').innerHTML=''; spot(null); $('figT').textContent='5 câu hôm nay'; $('figN').textContent=`Câu ${D.i+1}/5`;
+  $('figHint').textContent='Bộ câu đổi mới mỗi ngày';
+  $('panel').innerHTML=`<span class="kick">5 câu hôm nay · ${String(D.key).replace(/(\d{4})(\d{2})(\d{2})/,'$3/$2/$1')}</span>
+   <div class="prog"><span>Câu ${D.i+1} / 5 · ${D.right} câu đúng</span><div class="meter"><i style="width:${D.i/5*100}%"></i></div></div>
+   <div class="org" style="margin-top:12px"><img src="img/${o.id}.jpg" alt=""><div><span class="dn">${o.name}</span></div></div>
+   <div class="qz"><h3>${esc(it.q.t)}</h3><div class="ops" id="dOps">${it.ord.map(i=>`<button class="op" data-i="${i}">${esc(it.q.o[i])}</button>`).join('')}</div><div id="dFb"></div></div>`;
+  $('dOps').onclick=e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;const i=+b.dataset.i,good=i===it.q.a;
+    $('dOps').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    if(good){D.right++;S.ok()}else S.no();
+    $('layer').innerHTML=o.pts.map(([px,py])=>`<span class="dot on" style="${pct(px,py)};pointer-events:none"><span class="lb">${o.name}</span></span>`).join('');spot(o);
+    $('dFb').innerHTML=`<div class="fb"><b>${good?'Chính xác!':'Chưa đúng.'}</b> ${esc(it.q.e)}</div><button class="btn" style="margin-top:12px" id="dNext">${D.i<4?'Câu tiếp →':'Xem kết quả'}</button>`;
+    $('dNext').onclick=()=>{D.i++;dlView()}};
+}
+function dlEnd(){
+  const first=!(D.key in st.daily); if(first){st.daily[D.key]=D.right*10;save();HV.send('score',{game:'ban-do-co-the',part:'5-cau-hom-nay',score:D.right*10,max:50,day:D.key})}
+  const streak=(()=>{let n=0,d=new Date();for(;;){const k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(k in st.daily){n++;d.setDate(d.getDate()-1)}else break}return n})();
+  S.done();
+  $('panel').innerHTML=`<span class="kick">5 câu hôm nay · hoàn thành</span><h2>${D.right}/5 câu đúng</h2>
+   <div class="big">${D.right*10}<span style="font-size:22px;color:var(--soft)"> điểm</span></div>
+   <p class="sub">${first?'Điểm hôm nay đã được ghi lại.':'Hôm nay mẹ đã làm rồi; điểm chính thức là lần làm đầu tiên ('+st.daily[D.key]+' điểm).'} Chuỗi ngày học liên tiếp: <b>${streak} ngày</b>. Ngày mai sẽ có 5 câu mới.</p>
+   <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="dRe">Làm lại để ôn</button><button class="btn out" id="toEx">Khám phá cơ quan</button></div>`;
+  $('dRe').onclick=()=>dlStart();$('toEx').onclick=()=>setTab('ex');
+}
+
+/* ---------- tabs & events ---------- */
+let mode='ex';
+function setTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  $('figAll').classList.toggle('hide',t!=='ex');
+  if(t==='ex')exView(cur&&cur.id);else if(t==='tt')ttView(null);else if(t==='pl')plStart();else dlStart();
+}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){S.tap();setTab(b.dataset.t)}};
+$('toDaily').onclick=e=>{e.preventDefault();setTab('dl');scrollTo({top:$('lock').offsetTop-80,behavior:reduce?'auto':'smooth'})};
+$('figAll').onclick=()=>{S.tap();exView(null)};
+$('map').addEventListener('click',e=>{
+  const d=e.target.closest('[data-o]'),z=e.target.closest('[data-z]'),s=e.target.closest('[data-s]');
+  if(d&&mode==='ex'){S.tap();exView(d.dataset.o);scrollPanel()}
+  else if(z&&mode==='tt'){S.tap();ttView(z.dataset.z);scrollPanel()}
+  else if(s&&mode==='pl'){plPick(s.dataset.s,s)}
+});
+$('panel').addEventListener('click',e=>{
+  const c=e.target.closest('.chips [data-o]'),z=e.target.closest('.chips [data-z]'),g=e.target.closest('[data-go]'),cd=e.target.closest('[data-c]');
+  if(c){S.tap();exView(c.dataset.o)}
+  else if(z){S.tap();ttView(z.dataset.z)}
+  else if(g){e.preventDefault();setTab('ex');exView(g.dataset.go)}
+  else if(cd&&!cd.disabled){S.tap();P.sel=cd.dataset.c;plView()}
+});
+paintProg(); exView(null); gate();
+}
+</script>
+</body>
+</html>
