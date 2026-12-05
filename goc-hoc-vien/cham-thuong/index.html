@@ -182,6 +182,7 @@ document.getElementById('days').addEventListener('click',e=>{
   const att=HV.att(), k=b.dataset.k;
   if(att[k]) delete att[k]; else att[k]=new Date().toISOString();
   HV.set('att',att); paint();
+  HV.send('att',{buoi:+k,on:!!att[k]});
 });
 HV.onChange=paint; paint();
 function paintBoard(){

@@ -51,6 +51,7 @@ h1,h2,h3{color:#3A0F0C}
 .pin{position:absolute;transform:translate(-50%,-50%);z-index:3;border:0;cursor:pointer;background:none;padding:0}
 .pin i{display:block;width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(255,248,236,.85),0 0 0 7px rgba(155,27,27,.35);animation:pp 2.2s infinite}
 .pin span{position:absolute;left:50%;top:-10px;transform:translate(-50%,-100%);white-space:nowrap;background:#3A0F0C;color:#F6E3CC;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.pin.r span{left:auto;right:-6px;transform:translateY(-100%)}
 .pin.on i{background:#F3CC94;box-shadow:0 0 0 6px var(--red)}
 @keyframes pp{50%{box-shadow:0 0 0 10px rgba(255,248,236,.6),0 0 0 14px rgba(155,27,27,.18)}}
 .rlist{display:grid;gap:10px}
@@ -176,6 +177,56 @@ h1,h2,h3{color:#3A0F0C}
 .fx i{position:absolute;width:9px;height:9px;border-radius:2px}
 .fxt{position:fixed;z-index:81;pointer-events:none;font:700 26px var(--f-d);color:#2E7D4F;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9);transform:translate(-50%,-50%)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fb.good::after{display:none}}
+
+/* ===== Bảng màu dịu: kem ngà + xanh mint loang + hồng phấn, đổi màu chậm như hơi thở ===== */
+:root{--mint:#9ED9C6;--mint2:#CDEFE3;--mint-d:#2F7A68;--blush:#F4D3C8;--champ:#F1E2C4}
+body{background:#F7F1E8}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(38vmax 30vmax at 12% 18%,rgba(158,217,198,.75),transparent 70%),
+   radial-gradient(34vmax 28vmax at 88% 12%,rgba(244,211,200,.6),transparent 70%),
+   radial-gradient(40vmax 32vmax at 78% 78%,rgba(158,217,198,.65),transparent 70%),
+   radial-gradient(30vmax 26vmax at 22% 86%,rgba(241,226,196,.7),transparent 70%),
+   radial-gradient(26vmax 22vmax at 50% 50%,rgba(205,239,227,.5),transparent 70%);
+  filter:blur(30px) saturate(1.05);animation:drift 38s ease-in-out infinite alternate,hue 24s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3vmax,-2vmax) scale(1.06)}100%{transform:translate(-2vmax,2vmax) scale(1.02)}}
+@keyframes hue{0%{filter:blur(30px) hue-rotate(0deg)}100%{filter:blur(30px) hue-rotate(-18deg)}}
+main,header,footer,.bar{position:relative}
+.top{background:rgba(250,246,240,.72)}
+.bar{background:linear-gradient(90deg,#3A0F0C,#5A1F1C 55%,#2F5F55)}
+.hero h1 i{background:linear-gradient(100deg,#9B1B1B,#C2566A 35%,#3E9C85 65%,#9B1B1B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.kick{background:linear-gradient(90deg,var(--red),var(--mint-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{color:var(--mint-d)}
+.sec-h .num{display:block}
+.sec-h h2{position:relative;display:inline-block}
+.sec-h h2::after{content:"";position:absolute;left:-6px;right:-10px;bottom:2px;height:.42em;z-index:-1;border-radius:40% 60% 55% 45%;background:linear-gradient(90deg,rgba(158,217,198,.75),rgba(244,211,200,.55));filter:blur(1px)}
+.vit{box-shadow:0 30px 60px -30px rgba(47,122,104,.45),0 0 0 1px rgba(158,217,198,.6);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 34px 70px -28px rgba(47,122,104,.55),0 0 0 6px rgba(158,217,198,.28)}}
+.layers3 li,.rc,.steps div,.slider,.pc,.card2,.vtabs button,.chip,.tg,.opt{background:rgba(255,253,249,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(158,217,198,.55)}
+.layers3 li:nth-child(1) b,.steps div:nth-child(1) span{background:linear-gradient(160deg,#9ED9C6,#5FB39C)}
+.layers3 li:nth-child(2) b,.steps div:nth-child(2) span{background:linear-gradient(160deg,#E3A08C,#B9583F)}
+.layers3 li:nth-child(3) b,.steps div:nth-child(3) span{background:linear-gradient(160deg,#C0394A,#8E1A1A)}
+.card2::before{background:linear-gradient(90deg,var(--red),#D08A8A,var(--mint),#F1E2C4,var(--red));background-size:300% 100%;animation:shimmer 10s ease-in-out infinite}
+.rc.on{border-color:var(--mint-d);box-shadow:0 0 0 4px rgba(158,217,198,.35)}
+.rc:hover,.pc:hover{box-shadow:0 16px 30px -18px rgba(47,122,104,.45)}
+.vtabs button.on,.chip.on,.tg[aria-pressed=true]{background:linear-gradient(135deg,#2F7A68,#3A0F0C 140%);border-color:#2F7A68;color:#F3FBF7}
+.oi2 div{background:linear-gradient(160deg,rgba(205,239,227,.6),rgba(247,241,232,.9))}
+.oi2 .ar{background:none}
+.pain{background:rgba(251,237,234,.8)}
+.slider input{accent-color:var(--mint-d)}
+.stage{box-shadow:0 30px 60px -32px rgba(47,122,104,.45),0 0 0 1px rgba(158,217,198,.55)}
+.pin i{box-shadow:0 0 0 6px rgba(255,250,244,.85),0 0 0 7px rgba(47,122,104,.4)}
+@keyframes pp{50%{box-shadow:0 0 0 10px rgba(205,239,227,.7),0 0 0 15px rgba(158,217,198,.25)}}
+.pin span{background:linear-gradient(135deg,#2F7A68,#3A0F0C)}
+.qcase{border-left-color:var(--mint-d);background:rgba(205,239,227,.45)}
+.opt:hover:not(:disabled){border-color:var(--mint-d)}
+.meter i{background:linear-gradient(90deg,#9ED9C6,#2F7A68)}
+.warn{background:linear-gradient(135deg,#3A0F0C,#4A1C1A)}
+footer{background:rgba(250,246,240,.6)}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
@@ -298,7 +349,7 @@ const layerOf=()=>(+$('sl').value>=50?'b':'a');
 let reg=R[0], vk=reg.views[0], sel=null;
 function paintPick(){
   $('pickStage').querySelectorAll('.pin').forEach(p=>p.remove());
-  R.forEach(r=>{const b=document.createElement('button');b.className='pin'+(r===reg?' on':'');b.style.left=r.pin[0]+'%';b.style.top=r.pin[1]+'%';b.innerHTML=`<i></i><span>${esc(r.n)}</span>`;b.setAttribute('aria-label','Vùng '+r.n);b.onclick=()=>goRegion(r,true);$('pickStage').appendChild(b)});
+  R.forEach(r=>{const b=document.createElement('button');b.className='pin'+(r===reg?' on':'')+(r.pin[0]>75?' r':'');b.style.left=r.pin[0]+'%';b.style.top=r.pin[1]+'%';b.innerHTML=`<i></i><span>${esc(r.n)}</span>`;b.setAttribute('aria-label','Vùng '+r.n);b.onclick=()=>goRegion(r,true);$('pickStage').appendChild(b)});
   $('rlist').innerHTML=R.map((r,i)=>`<button class="rc ${r===reg?'on':''}" data-r="${i}"><b>${esc(r.n)}</b><small>${esc(r.buoi)}${r.also?' · '+esc(r.also):''}</small><em>${r.m.length} cơ</em></button>`).join('');
   $('rlist').querySelectorAll('.rc').forEach(b=>b.onclick=()=>goRegion(R[+b.dataset.r],true));
 }
@@ -413,7 +464,7 @@ function quizStart(){
   $('quiz').innerHTML=`<div class="card2 qstart"><span class="kick">8 câu · tên cơ được giấu</span><h3 class="mname" style="margin:0">Chọn vùng để thử thách</h3>
    <p style="margin:0;color:var(--soft)">4 kiểu câu: nhìn chấm đoán tên · tìm đúng chấm · đầu bám → cuối bám · tình huống người đau.</p>
    <div class="chips">${R.map(r=>`<button class="chip" data-q="${r.id}">${esc(r.n)}${best[r.id]!=null?` <small>· ${best[r.id]}/${N}</small>`:''}</button>`).join('')}<button class="chip" data-q="all">Tất cả các vùng${best.all!=null?` <small>· ${best.all}/${N}</small>`:''}</button></div></div>`;
-  $('quiz').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.tap();Q={rid:b.dataset.q,list:makeQ(b.dataset.q),i:0,ok:0};STK=0;paintQ()});
+  $('quiz').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.tap();Q={rid:b.dataset.q,list:makeQ(b.dataset.q),i:0,ok:0,sai:[]};STK=0;paintQ()});
 }
 function paintQ(){
   const q=Q.list[Q.i],m=M[q.id],v=V[q.key];
@@ -440,20 +491,20 @@ function answer(id,el){
   $('opts').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.m===q.id)b.classList.add('good');else if(b===el)b.classList.add('bad')});
   if(q.t==='find'){const sp=spots(q.id,q.key).find(s=>visible(s,q.L));if(sp&&sp.o)arrowSvg($('qst').querySelector('svg'),q.key,sp.o,sp.i,true);setShade($('qst'),sp.h)}
   if(q.t!=='attach'&&q.t!=='find'&&q.sp.o)arrowSvg($('qst').querySelector('svg'),q.key,q.sp.o,q.sp.i,true);
-  if(good){Q.ok++;STK++;S.ok();burst();floatTxt('+100')}else{STK=0;S.no()}
+  if(good){Q.ok++;STK++;S.ok();burst();floatTxt('+100')}else{STK=0;S.no();if(!Q.sai.includes(m.vi))Q.sai.push(m.vi)}
   $('qfb').innerHTML=fb(good,`${m.vi} (${m.en}): ${m.o} → ${m.i}.`)+`<div style="margin-top:12px;text-align:right"><button class="btn" id="qn">${Q.i<N-1?'Câu tiếp →':'Xem kết quả'}</button></div>`;
   $('qn').onclick=()=>{Q.i++;Q.i<N?paintQ():quizEnd()};$('qn').focus({preventScroll:true});
 }
 function quizEnd(){
   const sc=Q.ok,rid=Q.rid,prev=st.best[rid];if(prev==null||sc>prev){st.best[rid]=sc;save()}
   const name=rid==='all'?'Tất cả các vùng':R.find(r=>r.id===rid).n;
-  HV.send('score',{game:'cham-tung-lop',part:rid,score:sc*100,max:N*100});
+  HV.send('score',{game:'cham-tung-lop',part:rid,score:sc*100,max:N*100,sai:Q.sai.join('; ')});
   S.done();if(sc>=6)rain();
   const msg=sc===N?'Tuyệt đối! Mắt và tay đã nhớ từng lớp cơ.':sc>=6?'Rất vững. Xem lại vài cơ còn nhầm là hoàn hảo.':sc>=4?'Đã nắm được nửa chặng. Vào phòng trưng bày xem lại rồi thử lần nữa nhé.':'Mới bắt đầu thôi. Dạo phòng trưng bày, bấm từng cơ rồi quay lại nhé.';
   $('quiz').innerHTML=`<div class="card2 pop" style="text-align:center"><span class="kick">${esc(name)}</span><div class="big">${sc}/${N}</div><p class="qq" style="margin:4px 0">${esc(msg)}</p>
    <p style="color:var(--soft);margin:0 0 14px">Điểm cao nhất vùng này: ${st.best[rid]}/${N}</p>
    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button class="btn" id="qa">Chơi lại (câu mới)</button><button class="btn out" id="qb">Chọn vùng khác</button></div></div>`;
-  $('qa').onclick=()=>{Q={rid,list:makeQ(rid),i:0,ok:0};STK=0;paintQ()};$('qb').onclick=quizStart;
+  $('qa').onclick=()=>{Q={rid,list:makeQ(rid),i:0,ok:0,sai:[]};STK=0;paintQ()};$('qb').onclick=quizStart;
 }
 
 /* nguồn */
