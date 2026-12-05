@@ -145,6 +145,7 @@ const B=[
  {t:'Dưỡng mẹ',take:'5 phút tự chăm mình mỗi tối, 30 phút cho mình mỗi tuần.'},
  {t:'Tự thiết kế và Lễ Trao Chạm',take:'Cách tự thiết kế một lần chạm cho bất kỳ ai, trong bất kỳ hoàn cảnh nào.'}
 ];
+const VUNG={1:'coVai',2:'tay',3:'chan',4:'lung',5:'coVai',7:'bung'},VUNG_N={1:'cổ – vai',2:'tay',3:'chân',4:'lưng – mông – háng',5:'cổ – vai',7:'bụng – sàn chậu'};
 const fmt=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
 function paint(){
   const att=HV.att(), best=HV.get('best',null), plays=HV.get('plays',0), n=HV.name();
@@ -163,6 +164,7 @@ function paint(){
           <button class="btn att ${on?'on':'out'}" data-k="${k}">${on?'✓ Đã điểm danh':'Điểm danh buổi '+k}</button>
           ${b.open?`<a class="btn" href="../dau-truong/">Vào đấu trường ⚔️</a>`:''}
           ${b.open?`<a class="btn out" href="../ban-do-co-the/">Bản đồ cơ thể ↗</a>`:''}
+          ${VUNG[k]?`<a class="btn out" href="../cham-tung-lop/?vung=${VUNG[k]}#trung-bay">Chạm Từng Lớp · cơ ${VUNG_N[k]} ↗</a>`:''}
           ${b.open&&best!==null?`<span class="note">Kỷ lục: ${best} điểm · ${plays} trận</span>`:''}
         </div>
       </div></article>`;
