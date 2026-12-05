@@ -3,7 +3,7 @@
 (function(){
   var HV = window.HV = {};
   /* Dán đường dẫn Web App của Google Apps Script vào đây để nhận danh sách học viên về Google Sheet */
-  HV.API = '';
+  HV.API = 'https://script.google.com/macros/s/AKfycbzdXomkxUJ4iZArSX5LjrVr-oVReCHVXHsljyhIYVqdLDgvtXli__AoPa4_P3Q-pssQ/exec';
 
   HV.get = function(k,d){try{var v=localStorage.getItem('ct2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
   HV.set = function(k,v){try{localStorage.setItem('ct2_'+k,JSON.stringify(v))}catch(e){}};
