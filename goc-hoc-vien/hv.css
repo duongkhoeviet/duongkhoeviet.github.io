@@ -98,3 +98,32 @@ footer a{color:var(--wine);text-decoration:none}
 .modal .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .note{font-size:13.5px;color:var(--soft)}
 @media(max-width:520px){.nav{gap:10px}.brand small{display:none}.brand img{width:34px;height:38px}.brand span{padding-left:10px}.nav>.btn{padding:0 12px;font-size:14px;min-height:42px}}
+
+/* ===== HÀO QUANG DỊU: nền kem ngà loang xanh mint – hồng phấn, đổi màu chậm như hơi thở (dùng chung mọi góc) ===== */
+:root{--mint:#9ED9C6;--mint2:#CDEFE3;--mint-d:#2F7A68}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(38vmax 30vmax at 12% 18%,rgba(158,217,198,.7),transparent 70%),
+   radial-gradient(34vmax 28vmax at 88% 12%,rgba(244,211,200,.6),transparent 70%),
+   radial-gradient(40vmax 32vmax at 78% 78%,rgba(158,217,198,.6),transparent 70%),
+   radial-gradient(30vmax 26vmax at 22% 86%,rgba(241,226,196,.7),transparent 70%),
+   radial-gradient(26vmax 22vmax at 50% 50%,rgba(205,239,227,.5),transparent 70%);
+  filter:blur(30px);animation:hvDrift 38s ease-in-out infinite alternate,hvHue 24s ease-in-out infinite alternate}
+@keyframes hvDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3vmax,-2vmax) scale(1.06)}100%{transform:translate(-2vmax,2vmax) scale(1.02)}}
+@keyframes hvHue{0%{filter:blur(30px) hue-rotate(0deg)}100%{filter:blur(30px) hue-rotate(-18deg)}}
+@keyframes hvShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.top{background:rgba(250,246,240,.74)}
+h1 i,h1 em{background:linear-gradient(100deg,#9B1B1B,#C2566A 35%,#3E9C85 65%,#9B1B1B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:hvShimmer 9s ease-in-out infinite;padding-right:.08em}
+.card{background:rgba(255,253,249,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(158,217,198,.55);box-shadow:0 22px 44px -30px rgba(47,122,104,.45)}
+.card:hover{box-shadow:0 26px 50px -28px rgba(47,122,104,.55)}
+.sec-h h2{position:relative;display:inline-block;isolation:isolate}
+.sec-h h2::after{content:"";position:absolute;left:-6px;right:-10px;bottom:2px;height:.42em;z-index:-1;border-radius:40% 60% 55% 45%;background:linear-gradient(90deg,rgba(158,217,198,.75),rgba(244,211,200,.55))}
+.meter i{background:linear-gradient(90deg,#9ED9C6,#2F7A68,#B07A3E);background-size:200% 100%;animation:hvShimmer 6s ease-in-out infinite}
+footer{background:rgba(250,246,240,.6)}
+/* hiện dần khi cuộn */
+.hv-rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.hv-rv.in{opacity:1;transform:none}
+/* gợn sáng khi chạm */
+.hv-rip{position:fixed;z-index:90;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(62,156,133,.75);box-shadow:0 0 18px rgba(158,217,198,.9);animation:hvRip .7s ease-out forwards}
+@keyframes hvRip{to{transform:scale(5);opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,h1 i,h1 em,.meter i{animation:none}.hv-rv{opacity:1;transform:none;transition:none}.hv-rip{display:none}}

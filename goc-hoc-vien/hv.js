@@ -26,6 +26,13 @@
     try{ fetch(HV.API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); }catch(e){}
   };
 
+  /* báo "đã vào học" tối đa 1 lần / trang / ngày, để cập nhật cột Lần học gần nhất */
+  HV.visit = function(){
+    if(!HV.profile()) return;
+    var k='v_'+location.pathname+'_'+new Date().toISOString().slice(0,10);
+    if(HV.get(k,false)) return; HV.set(k,true); HV.send('visit',{});
+  };
+
   /* modal ghi danh, tự chèn vào trang */
   var css = '.hvm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(36,16,11,.6);overflow:auto}'+
     '.hvm.hide{display:none}.hvm .bx{width:min(480px,100%);background:#FFFDF8;border:1px solid #EADBC6;border-radius:20px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:#24100B}'+
@@ -89,7 +96,8 @@
     var c=HV.get('paid',null), fresh=c&&c.phone===p.phone&&(Date.now()-c.at<12*3600e3);
     if(fresh&&!force) return Promise.resolve({ok:c.ok,reason:c.ok?'':'notpaid'});
     if(!HV.API) return Promise.resolve({ok:false,reason:'noapi'});
-    return fetch(HV.API+'?check='+encodeURIComponent(p.phone)).then(function(r){return r.json()}).then(function(d){
+    var tm=new Promise(function(_,rej){setTimeout(function(){rej('timeout')},15000)});
+    return Promise.race([fetch(HV.API+'?check='+encodeURIComponent(p.phone)),tm]).then(function(r){return r.json()}).then(function(d){
       HV.set('paid',{phone:p.phone,ok:!!d.paid,at:Date.now()}); return {ok:!!d.paid,reason:d.paid?'':'notpaid'};
     }).catch(function(){ return c&&c.phone===p.phone ? {ok:c.ok,reason:c.ok?'':'notpaid'} : {ok:false,reason:'offline'}; });
   };
@@ -107,7 +115,7 @@
     document.head.appendChild(st2);
     var g=document.createElement('div'); g.className='hvg'; document.body.appendChild(g); document.documentElement.style.overflow='hidden';
     var title=(opts&&opts.title)||'Khóa Chạm Thương';
-    function open(){ g.remove(); document.documentElement.style.overflow=''; if(opts&&opts.onOpen) opts.onOpen(); }
+    function open(){ g.remove(); document.documentElement.style.overflow=''; HV.visit(); if(opts&&opts.onOpen) opts.onOpen(); }
     function show(state){
       var p=HV.profile()||{};
       var body = state==='wait' ? '<p>Đang kiểm tra số Zalo của mẹ…</p>'
@@ -127,4 +135,21 @@
     }
     run(false);
   };
+
+  /* hiệu ứng chung: hiện dần khi cuộn, gợn sáng khi chạm */
+  (function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || !document.querySelector('link[href$="hv.css"]')) return;
+    function scan(){
+      if(!('IntersectionObserver' in window)) return;
+      var io=HV._io||(HV._io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');HV._io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}));
+      document.querySelectorAll('main section, .card, .rc, .pc, .steps > div, .layers3 li').forEach(function(el,i){
+        if(el.dataset.rv) return; el.dataset.rv=1;
+        var r=el.getBoundingClientRect(); if(r.top<innerHeight*0.9) { return; }
+        el.classList.add('hv-rv'); el.style.transitionDelay=((i%4)*70)+'ms'; io.observe(el);
+      });
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else setTimeout(scan,0);
+    setTimeout(scan,800);
+    document.addEventListener('pointerdown',function(e){var d=document.createElement('i');d.className='hv-rip';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},750);},true);
+  })();
 })();

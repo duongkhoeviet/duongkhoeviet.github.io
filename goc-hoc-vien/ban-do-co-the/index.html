@@ -281,7 +281,7 @@ function paintProg(){const n=st.seen.length;$('progT').textContent=`Đã khám p
 /* gate */
 function gate(){const locked=!HV.profile();$('gate').classList.toggle('hide',!locked);return locked}
 $('gateGo').onclick=()=>HV.openProfile();
-HV.onChange=()=>{gate()};
+HV.onChange=()=>{gate();HV.visit()};
 
 /* spotlight */
 function spot(o){$('spot').style.background=o?`radial-gradient(circle at ${(o.pts[0][0]/B.W*100).toFixed(1)}% ${(o.pts[0][1]/B.H*100).toFixed(1)}%, transparent 0, transparent 70px, rgba(246,240,232,.62) 130px)`:'none'}
@@ -607,7 +607,7 @@ $('panel').addEventListener('click',e=>{
   else if(g){e.preventDefault();setTab('ex');exView(g.dataset.go)}
   else if(cd&&!cd.disabled){S.tap();P.sel=cd.dataset.c;plView()}
 });
-paintProg(); exView(null); gate();
+paintProg(); exView(null); gate(); HV.visit();
 }
 </script>
 </body>

@@ -493,7 +493,7 @@ function choose(k){
 function next(){if(!S.locked)return;S.i++;if(S.i<S.qs.length){render();$('qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else finish()}
 function finish(){
   const tot=S.qs.length,pct=S.right/tot,name=$('nm').value.trim();
-  if(S.full&&window.HV)HV.send('score',{game:'dau-truong',part:'buoi-1',score:S.pts,max:2600});
+  if(S.full&&window.HV)HV.send('score',{game:'dau-truong',part:'buoi-1',score:S.pts,max:2600,sai:S.wrong.map(q=>q.question.slice(0,70)).join('; ')});
   if(S.full){const b=store.get('best',null);if(b===null||S.pts>b)store.set('best',S.pts);store.set('plays',store.get('plays',0)+1);paintBest()}
   $('rh').textContent=(name?name+' ơi, ':'')+(S.full?'trận đấu kết thúc!':'đã ôn xong các câu sai!');
   $('rs').innerHTML=`${S.right}<small> / ${tot} câu đúng</small>`;

@@ -40,7 +40,7 @@ REGIONS: [
   lop:['Áp hai tay dọc hai bên cột sống, ấm từ gáy xuống xương cùng.',
        'Miết hai dải cơ dựng sống từ trên xuống; xoa vòng quanh cơ mông lớn.',
        'Ấn lặng mông nhỡ dưới mào chậu, vùng cơ hình lê giữa xương cùng và mấu chuyển. Tê lan xuống chân: dừng.']},
- {id:'bung', n:'Bụng – sàn chậu', buoi:'Buổi 7 · Dưỡng mẹ', pin:[85.5,35], views:['bung','thai'],
+ {id:'bung', n:'Bụng – sàn chậu', buoi:'Buổi 7 · Dưỡng mẹ', pin:[64.5,34], views:['bung','thai'],
   m:['thangbung','cheongoai','ngangbung','hoanh','sanchau'],
   lop:['Đặt tay dưới bờ sườn, cùng thở chậm để cơ hoành hạ xuống.',
        'Xoa vòng theo chiều kim đồng hồ quanh rốn, rất nhẹ; không đè sâu.',
