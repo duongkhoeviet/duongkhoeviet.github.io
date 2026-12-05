@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chạm Thương · Góc học viên · Dưỡng Khỏe Việt</title>
+<meta name="description" content="Cổng khóa học Chạm Thương: lộ trình 8 buổi, điểm danh, đấu trường ôn bài và bảng điểm của học viên.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/favicon-192.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:title" content="Chạm Thương · Góc học viên">
+<meta property="og:image" content="https://duongkhoeviet.com/img/og-cover.jpg">
+<meta property="og:url" content="https://duongkhoeviet.com/goc-hoc-vien/cham-thuong/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hv.css">
+<style>
+.c-hero{background:radial-gradient(900px 500px at 80% 0%,rgba(243,204,148,.22),transparent 60%),linear-gradient(120deg,#3A0E09,#5E140D 45%,#8E2318);color:#FBE6C8;overflow:hidden}
+.c-hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+.c-hero .kick{color:var(--gold-l)}
+.c-hero h1{color:#fff;font-size:clamp(44px,7vw,76px)}
+.c-hero p{color:#F3DCC4;font-size:18px;margin:12px 0 26px;max-width:42ch}
+.c-hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.c-ph{position:relative;aspect-ratio:1/1;max-width:440px;justify-self:end;width:100%}
+.c-ph img{width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.c-ph span{position:absolute;right:-8px;top:18px;background:rgba(36,16,11,.72);border:1px solid rgba(243,204,148,.4);color:#FBE6C8;padding:10px 14px;border-radius:12px;font:italic 500 15px/1.35 var(--f-d);backdrop-filter:blur(6px)}
+.c-ph span b{display:block;font:700 11px var(--f-b);letter-spacing:.14em;color:var(--gold-l);font-style:normal}
+@media(max-width:760px){.c-hero .wrap{grid-template-columns:minmax(0,1fr)}.c-ph{justify-self:start;max-width:360px;order:-1}.c-ph span{right:10px}}
+.band{background:#4A0F09;color:#F3CC94;border-top:1px solid rgba(243,204,148,.25)}
+.band ul{list-style:none;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;font-size:14.5px;font-weight:600}
+.band li::before{content:"✦ "}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three .card{padding:24px}
+.three b{font:600 34px/1 var(--f-d);color:var(--gold)}
+.three h3{font-size:22px;margin:10px 0 6px}
+.three p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.days{display:grid;gap:16px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0;overflow:hidden}
+.day .no{background:linear-gradient(180deg,var(--gold-p),#F6DDB7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 8px;border-right:1px solid var(--line)}
+.day .no small{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.day .no b{font:600 48px/1 var(--f-d);color:var(--deep)}
+.day.off .no{background:#F1ECE4}
+.day.off .no b{color:#B9A99B}
+.day .bd{padding:20px clamp(16px,3vw,28px)}
+.day .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.day h3{font-size:24px}
+.day .take{margin:4px 0 10px;color:var(--soft)}
+.day .quote{font:italic 500 16.5px/1.5 var(--f-d);color:var(--wine);margin:0 0 12px}
+.acts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.acts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#FFF8EE;border:1px solid #F1E0C6;font-size:15.5px}
+.acts li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#fff;font-weight:700;font-size:13.5px}
+.day .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.att.on{background:#E6F3EA;color:var(--ok);border:1.5px solid #BFDDC8;box-shadow:none}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.day .no{flex-direction:row;gap:10px;justify-content:flex-start;padding:12px 18px;border-right:0;border-bottom:1px solid var(--line)}.day .no b{font-size:30px}}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
+.sc{overflow-x:auto}
+.rules{padding:18px 22px;margin-top:14px;font-size:14.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="../"><img src="../../img/logo.png" alt="Logo Dưỡng Khỏe Việt"><span><b>GÓC HỌC VIÊN</b><small>HỌC HIỂU · THỰC HÀNH · CHĂM CẢ NHÀ</small></span></a>
+  <ul class="menu">
+    <li><a href="../">← Các khóa học</a></li>
+    <li><a href="#lo-trinh">Lộ trình</a></li>
+    <li><a href="#bang-diem">Bảng điểm</a></li>
+    <li><a href="/">Trang chủ</a></li>
+  </ul>
+  <button class="btn" id="profBtn" data-profile>Ghi danh học viên</button>
+</div></header>
+
+<main>
+<section class="c-hero" style="padding:0"><div class="wrap">
+  <div>
+    <span class="kick">8 buổi · 8 bài chạm mang về</span>
+    <h1>Chạm Thương</h1>
+    <p>Khóa dưỡng khỏe gia đình cho mẹ: tự chăm chồng, ông bà, con và chính mình mỗi tối tại nhà.</p>
+    <div class="row"><a class="btn gold" href="#lo-trinh">Bắt đầu học ngay ↓</a><a class="btn ghost-l" href="#bang-diem">Xem bảng điểm</a></div>
+  </div>
+  <div class="c-ph"><img src="../../img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già"><span><b>CÙNG THẢO</b>Học hiểu, chạm thương.</span></div>
+</div></section>
+<div class="band"><ul><li>Điểm danh mỗi buổi</li><li>Đấu trường ôn bài</li><li>Hỏi đáp cùng Thảo qua Zalo</li></ul></div>
+
+<section><div class="wrap">
+  <div class="three">
+    <div class="card"><b>01</b><h3>Điểm danh</h3><p>Xác nhận mẹ đã tham gia từng buổi học trong khóa.</p></div>
+    <div class="card"><b>02</b><h3>Bài tập &amp; đấu trường</h3><p>Ôn bài bằng trắc nghiệm, thực hành bài chạm cho người thân mỗi tối.</p></div>
+    <div class="card"><b>03</b><h3>Bảng điểm</h3><p>Theo dõi điểm danh và điểm đấu trường của mẹ qua 8 buổi.</p></div>
+  </div>
+</div></section>
+
+<section id="lo-trinh" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="kick">Lộ trình của bạn</span><h2>Điểm danh, học và thực hành.</h2></div>
+    <p id="who"></p>
+  </div>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section id="bang-diem" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="kick">Chỉ trong khóa này</span><h2>Bảng điểm của tôi</h2></div>
+    <p>Mỗi buổi điểm danh được 10 điểm. Đấu trường tính điểm cao nhất mẹ đạt được.</p>
+  </div>
+  <div class="card sc"><table>
+    <thead><tr><th>Buổi</th><th>Điểm danh</th><th class="n">Đấu trường</th><th class="n">Tổng</th></tr></thead>
+    <tbody id="tb"></tbody><tfoot><tr><td colspan="3">Tổng điểm khóa</td><td class="n" id="tot"></td></tr></tfoot>
+  </table></div>
+  <div class="card rules">Điểm danh: +10 điểm mỗi buổi. Đấu trường: mỗi câu đúng 100 điểm, đúng liên tiếp được thưởng thêm; bảng điểm ghi trận cao nhất. Bảng điểm lưu trên điện thoại hoặc máy tính mẹ đang dùng.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© Dưỡng Khỏe Việt · Bích Thảo · Chạm Thương giúp thư giãn, giảm căng mỏi; không thay cho việc khám và chữa bệnh.</span>
+  <span><a href="../">← Góc học viên</a> · Zalo Thảo 0967 678 787</span>
+</div></footer>
+
+
+<script src="../hv.js"></script>
+<script>
+{
+const B=[
+ {t:'Ba lớp chạm',take:'15 phút cổ vai gáy, làm được cho bất kỳ ai trong nhà.',q:'“Chạm từng lớp không phải là dùng sức thật mạnh, mà là chạm bằng sự lắng nghe để cơ thể tự an tâm thả lỏng.”',open:true,
+  acts:['Đọc lưu ý an toàn: khi nào cần tránh, khi nào tạm hoãn','<b>Kiến thức mỗi ngày:</b> Bản đồ cơ thể, 12 cơ quan theo Tây y, Đông y và dinh dưỡng, kèm 5 câu hỏi mới mỗi ngày','<b>Đấu trường dưỡng khỏe:</b> 20 câu mỗi trận, mỗi trận một bộ câu mới, biết ngay đúng sai','Về nhà: làm bài 15 phút cổ vai gáy cho một người trong nhà, ghi mức căng mỏi trước và sau']},
+ {t:'Đôi tay không mỏi',take:'15 phút bàn tay và cánh tay, hợp cả người lớn tuổi lẫn trẻ nhỏ.'},
+ {t:'Bàn chân ấm, ngủ ngon',take:'20 phút bàn chân và bắp chân trước giờ ngủ.'},
+ {t:'Lưng người gánh việc',take:'30 phút cho chồng, hoặc bất kỳ ai ngồi nhiều, làm nhiều.'},
+ {t:'Ông bà',take:'30 phút cho người lớn tuổi, chậm, nhẹ và ấm.'},
+ {t:'Con ngủ sâu',take:'Giờ vỗ về con mỗi tối, 15–30 phút.'},
+ {t:'Dưỡng mẹ',take:'5 phút tự chăm mình mỗi tối, 30 phút cho mình mỗi tuần.'},
+ {t:'Tự thiết kế và Lễ Trao Chạm',take:'Cách tự thiết kế một lần chạm cho bất kỳ ai, trong bất kỳ hoàn cảnh nào.'}
+];
+const fmt=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+function paint(){
+  const att=HV.att(), best=HV.get('best',null), plays=HV.get('plays',0), n=HV.name();
+  document.getElementById('who').textContent = n ? `Chào ${n}. Mẹ đã điểm danh ${Object.keys(att).length}/8 buổi.` : 'Ghi danh để lưu điểm danh và điểm đấu trường của mẹ.';
+  document.getElementById('days').innerHTML=B.map((b,i)=>{
+    const k=i+1, on=!!att[k];
+    return `<article class="card day ${b.open?'':'off'}">
+      <div class="no"><small>BUỔI</small><b>${k}</b></div>
+      <div class="bd">
+        <div class="hd"><span class="pill ${b.open?'live':'wait'}">${b.open?'Đã mở bài ôn':'Chờ nội dung'}</span>${on?`<span class="pill live">✓ Đã điểm danh ${fmt(att[k])}</span>`:''}</div>
+        <h3>${b.t}</h3>
+        <p class="take"><b>Bài mang về:</b> ${b.take}</p>
+        ${b.q?`<p class="quote">${b.q}</p>`:''}
+        ${b.acts?`<p class="note" style="margin:0 0 8px">Buổi này có ${b.acts.length} hoạt động:</p><ol class="acts">${b.acts.map((a,j)=>`<li><i>${j+1}</i><span>${a}</span></li>`).join('')}</ol>`:`<p class="note">Bài ôn và đấu trường của buổi này sẽ mở sau khi lớp học xong buổi.</p>`}
+        <div class="row">
+          <button class="btn att ${on?'on':'out'}" data-k="${k}">${on?'✓ Đã điểm danh':'Điểm danh buổi '+k}</button>
+          ${b.open?`<a class="btn" href="../dau-truong/">Vào đấu trường ⚔️</a>`:''}
+          ${b.open?`<a class="btn out" href="../ban-do-co-the/">Bản đồ cơ thể ↗</a>`:''}
+          ${b.open&&best!==null?`<span class="note">Kỷ lục: ${best} điểm · ${plays} trận</span>`:''}
+        </div>
+      </div></article>`;
+  }).join('');
+  let tot=0;
+  document.getElementById('tb').innerHTML=B.map((b,i)=>{
+    const k=i+1, a=att[k]?10:0, g=(k===1&&best!==null)?best:0; tot+=a+g;
+    return `<tr><td>Buổi ${k} · ${b.t}</td><td>${att[k]?'✓ '+fmt(att[k]):'–'}</td><td class="n">${k===1?(best===null?'Chưa thi':g.toLocaleString('vi-VN')):'–'}</td><td class="n">${(a+g).toLocaleString('vi-VN')}</td></tr>`;
+  }).join('');
+  document.getElementById('tot').textContent=tot.toLocaleString('vi-VN')+' điểm';
+}
+document.getElementById('days').addEventListener('click',e=>{
+  const b=e.target.closest('.att'); if(!b) return;
+  if(!HV.name()){HV.openProfile();return}
+  const att=HV.att(), k=b.dataset.k;
+  if(att[k]) delete att[k]; else att[k]=new Date().toISOString();
+  HV.set('att',att); paint();
+});
+HV.onChange=paint; paint();
+}
+</script>
+</body>
+</html>
