@@ -47,7 +47,7 @@
     '<label for="hvPhone">Số điện thoại Zalo</label><input id="hvPhone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="Ví dụ: 0912345678">'+
     '<label for="hvArea">Khu vực sinh sống</label><select id="hvArea"><option value="">Chọn tỉnh, thành phố</option>'+HV.AREAS.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select>'+
     '<label for="hvRole">Bạn là</label><select id="hvRole">'+HV.ROLES.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select>'+
-    '<label class="ck"><input type="checkbox" id="hvOk"><span>Tôi đồng ý để Dưỡng Khỏe Việt lưu họ tên, số Zalo, khu vực và kết quả học tập để theo dõi tiến bộ và liên hệ hỗ trợ việc học. Tôi có thể yêu cầu xóa thông tin bất cứ lúc nào qua Zalo 0967 678 787.</span></label>'+
+    '<label class="ck"><input type="checkbox" id="hvOk"><span>Tôi đồng ý để Dưỡng Khỏe Việt lưu họ tên, số Zalo, khu vực và kết quả học tập để theo dõi tiến bộ, liên hệ hỗ trợ việc học và hiển thị tên trên bảng xếp hạng lớp. Tôi có thể yêu cầu xóa thông tin bất cứ lúc nào qua Zalo 0967 678 787.</span></label>'+
     '<p class="er" id="hvErr" aria-live="polite"></p>'+
     '<div class="rw"><button class="b" id="hvSave">Lưu và bắt đầu →</button><button class="b o" id="hvCancel">Để sau</button></div></div>';
   document.body.appendChild(m);
@@ -82,4 +82,49 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   document.querySelectorAll('[data-profile]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();HV.openProfile()})});
   paintBtn();
+
+  /* ===== Khóa học trả phí: chỉ mở cho số Zalo có trong trang "Đã đóng tiền Chạm Thương" của Google Sheet ===== */
+  HV.checkPaid = function(force){
+    var p=HV.profile(); if(!p) return Promise.resolve({ok:false,reason:'noprofile'});
+    var c=HV.get('paid',null), fresh=c&&c.phone===p.phone&&(Date.now()-c.at<12*3600e3);
+    if(fresh&&!force) return Promise.resolve({ok:c.ok,reason:c.ok?'':'notpaid'});
+    if(!HV.API) return Promise.resolve({ok:false,reason:'noapi'});
+    return fetch(HV.API+'?check='+encodeURIComponent(p.phone)).then(function(r){return r.json()}).then(function(d){
+      HV.set('paid',{phone:p.phone,ok:!!d.paid,at:Date.now()}); return {ok:!!d.paid,reason:d.paid?'':'notpaid'};
+    }).catch(function(){ return c&&c.phone===p.phone ? {ok:c.ok,reason:c.ok?'':'notpaid'} : {ok:false,reason:'offline'}; });
+  };
+  HV.guard = function(opts){
+    var st2=document.createElement('style');
+    st2.textContent='.hvg{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:radial-gradient(800px 500px at 50% 0%,rgba(243,204,148,.35),transparent 60%),linear-gradient(160deg,#3A0E09,#5E140D 55%,#8E2318);overflow:auto;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}'+
+      '.hvg .bx{width:min(500px,100%);background:#FFFDF8;border-radius:24px;padding:30px 26px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);color:#24100B;animation:hvgIn .5s cubic-bezier(.2,1.3,.4,1) both}'+
+      '.hvg .lk{width:76px;height:76px;margin:-68px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(180deg,#F3CC94,#D9A35C);box-shadow:0 0 0 6px #FFFDF8,0 12px 30px -8px rgba(176,122,62,.8)}'+
+      '.hvg .k{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B07A3E;margin-bottom:6px}'+
+      '.hvg h2{font:600 28px/1.2 "Playfair Display",Georgia,serif;color:#5E140D;margin:0 0 8px}'+
+      '.hvg p{color:#6B5A52;margin:8px 0}.hvg .rw{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}'+
+      '.hvg a,.hvg button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;font:600 15.5px "Be Vietnam Pro",sans-serif;text-decoration:none;background:linear-gradient(180deg,#B83426,#A3271C);color:#fff}'+
+      '.hvg .o{background:transparent;color:#5E140D;border:1.5px solid #EADBC6}.hvg .z{background:linear-gradient(180deg,#1E88FF,#0068FF)}'+
+      '@keyframes hvgIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}';
+    document.head.appendChild(st2);
+    var g=document.createElement('div'); g.className='hvg'; document.body.appendChild(g); document.documentElement.style.overflow='hidden';
+    var title=(opts&&opts.title)||'Khóa Chạm Thương';
+    function open(){ g.remove(); document.documentElement.style.overflow=''; if(opts&&opts.onOpen) opts.onOpen(); }
+    function show(state){
+      var p=HV.profile()||{};
+      var body = state==='wait' ? '<p>Đang kiểm tra số Zalo của mẹ…</p>'
+        : state==='noprofile' ? '<p>'+title+' dành riêng cho học viên đã đăng ký. Mẹ ghi danh bằng số Zalo đã dùng khi đăng ký khóa học để vào học nhé.</p><div class="rw"><button id="hvgReg">Ghi danh để vào học →</button><a class="o" href="'+((opts&&opts.back)||'../')+'">← Góc học viên</a></div>'
+        : state==='offline' ? '<p>Chưa kiểm tra được vì mạng đang chập chờn. Mẹ kiểm tra kết nối rồi thử lại nhé.</p><div class="rw"><button id="hvgRe">Thử lại</button><a class="o" href="'+((opts&&opts.back)||'../')+'">← Góc học viên</a></div>'
+        : '<p>Số Zalo <b>'+HV.esc(p.phone||'')+'</b> chưa có trong danh sách học viên '+title+'.</p><p>Nếu mẹ đã đóng học phí, nhắn Thảo để được mở ngay. Nếu chưa, Thảo sẽ tư vấn lớp gần nhất cho mẹ.</p>'+
+          '<div class="rw"><a class="z" href="https://zalo.me/0967678787">Nhắn Zalo Thảo 0967 678 787</a><button class="o" id="hvgRe">Kiểm tra lại</button></div><div class="rw" style="margin-top:8px"><button class="o" id="hvgReg">Đổi số Zalo</button><a class="o" href="'+((opts&&opts.back)||'../')+'">← Góc học viên</a></div>';
+      g.innerHTML='<div class="bx" role="dialog" aria-modal="true"><div class="lk">🔒</div><span class="k">Dành cho học viên đã đăng ký</span><h2>'+title+'</h2>'+body+'</div>';
+      var r=document.getElementById('hvgRe'), rg=document.getElementById('hvgReg');
+      if(r) r.onclick=function(){ run(true); };
+      if(rg) rg.onclick=function(){ HV.openProfile(function(){ run(true); }); };
+    }
+    function run(force){
+      if(!HV.profile()){ show('noprofile'); return; }
+      show('wait');
+      HV.checkPaid(force).then(function(res){ res.ok ? open() : show(res.reason||'notpaid'); });
+    }
+    run(false);
+  };
 })();

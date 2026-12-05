@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Góc học viên · Đấu trường dưỡng khỏe | Bích Thảo</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Góc học viên Chạm Thương: đấu trường trắc nghiệm ôn Buổi 1, lưu ý an toàn và dưỡng khỏe cho cả gia đình. Mỗi trận một bộ câu mới.">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../img/favicon-192.png">
@@ -65,6 +66,23 @@ background:linear-gradient(180deg,#ffd96e,var(--gold) 55%,#f5a623);box-shadow:0 
 .mt{margin-top:16px}
 /* safety */
 .sgrid{display:grid;gap:12px}
+
+.lights{display:grid;gap:14px;margin-top:6px}
+.light{border-radius:22px;padding:16px 18px 10px;border:1.5px solid var(--lc);background:linear-gradient(160deg,var(--lb),rgba(255,255,255,.03));box-shadow:0 0 30px -12px var(--lc);animation:lightIn .5s ease both}
+.light.red{--lc:#ff5a6e;--lb:rgba(255,90,110,.16)}.light.yellow{--lc:#ffc94d;--lb:rgba(255,201,77,.13);animation-delay:.12s}.light.green{--lc:#36e59a;--lb:rgba(54,229,154,.12);animation-delay:.24s}
+.lh{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.lh b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif;color:var(--lc);letter-spacing:.5px}
+.lh small{color:var(--soft);font-size:15px}
+.bulb{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lc) 45%,rgba(0,0,0,.3));box-shadow:0 0 18px 4px var(--lc);animation:glow 2s ease-in-out infinite}
+.light ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.light li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-top:1px solid rgba(255,255,255,.08);font-size:16.5px;line-height:1.4}
+.light li i{font-style:normal;font-size:22px;text-align:center;font-weight:800;color:var(--lc)}
+.light li b{color:#fff}
+.mem{margin:16px 0 6px;padding:12px 16px;border-radius:16px;background:rgba(255,201,77,.1);border:1px dashed rgba(255,201,77,.5);font-size:16.5px}
+.more{margin-top:10px}.more summary{cursor:pointer;color:var(--soft);font-weight:700;padding:10px 0;font-size:15px}.more .sgrid{margin-top:8px}
+@keyframes lightIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes glow{50%{box-shadow:0 0 30px 10px var(--lc)}}
+@media (prefers-reduced-motion:reduce){.light,.bulb{animation:none}}
 .scard{border-radius:20px;padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-left:6px solid var(--c,var(--pink))}
 .scard h3{margin:0 0 6px;font:800 20px/1.2 "Baloo 2",sans-serif}
 .scard p{margin:6px 0;font-size:16px}
@@ -168,17 +186,37 @@ footer a{color:var(--gold)}
 
 <section id="safe" class="hide">
   <span class="qtag">BƯỚC 1 · ĐỌC TRƯỚC KHI THI ĐẤU</span>
-  <h1>Lưu ý an toàn: <span class="g">khi nào cần tránh</span></h1>
-  <p class="lead">“Không dùng sức ép, chỉ mở từng lớp” đã giúp hạn chế rủi ro từ thao tác thô bạo. Nhưng chạm bằng sự lắng nghe bắt đầu ngay từ lúc hỏi thăm: nhận ra thể trạng để biết khi nào chỉ chạm lướt giữ ấm, khi nào cần tạm hoãn để bảo vệ sức khỏe cho người thân.</p>
-  <div class="sgrid" id="slist"></div>
+  <h1>Đèn an toàn: <span class="g">nhìn là nhớ</span></h1>
+  <p class="lead">Trước khi chạm, mẹ nhớ ba màu đèn: <b style="color:#ff6b7d">đỏ dừng</b>, <b style="color:#ffc94d">vàng nhẹ tay</b>, <b style="color:#36e59a">xanh hỏi trước</b>.</p>
+  <div class="lights">
+    <div class="light red"><div class="lh"><span class="bulb"></span><div><b>ĐỎ · DỪNG LẠI</b><small>Không chạm vùng đó, đưa đi khám</small></div></div>
+      <ul>
+        <li><i>🌡️</i><span><b>Sốt từ 38°C</b>, cảm cúm nặng</span></li>
+        <li><i>🔥</i><span><b>Sưng nóng</b>, vừa té ngã, bong gân (48–72 giờ)</span></li>
+        <li><i>🦵</i><span><b>Bắp chân sưng đỏ 1 bên</b> → đi khám ngay, không xoa</span></li>
+        <li><i>🩹</i><span><b>Da tổn thương</b>: vết thương hở, phát ban, nấm</span></li>
+        <li><i>🤱</i><span><b>Mẹ sau sinh</b>: vết mổ chưa lành, sản dịch lạ, ngực sưng nóng kèm sốt</span></li>
+        <li><i>🎗️</i><span><b>Khối u, đang điều trị ung thư</b> → chỉ chạm khi bác sĩ đồng ý</span></li>
+      </ul></div>
+    <div class="light yellow"><div class="lh"><span class="bulb"></span><div><b>VÀNG · NHẸ TAY</b><small>Chỉ chạm lướt, giữ ấm, không ấn sâu</small></div></div>
+      <ul>
+        <li><i>💓</i><span><b>Huyết áp cao hoặc tụt</b> → không day ấn huyệt mạnh</span></li>
+        <li><i>💊</i><span><b>Uống thuốc chống đông</b>, dễ bầm → hỏi bác sĩ, chỉ lướt nhẹ</span></li>
+        <li><i>🦶</i><span><b>Giãn tĩnh mạch</b> → không miết, không ấn lên búi</span></li>
+        <li><i>🫘</i><span><b>Gan, thận yếu</b> → 15–20 phút, tránh hạ sườn phải và thắt lưng</span></li>
+        <li><i>🍬</i><span><b>Tiểu đường</b> → thử kỹ độ ấm túi chườm</span></li>
+        <li><i>🦴</i><span><b>Ông bà loãng xương</b> → không bẻ, không ấn lên cột sống</span></li>
+      </ul></div>
+    <div class="light green"><div class="lh"><span class="bulb"></span><div><b>XANH · HỎI TRƯỚC</b><small>Xoa ấm tay, hỏi nhẹ 3 câu</small></div></div>
+      <ul>
+        <li><i>1</i><span>Có chỗ nào <b>đau cấp, sưng nóng</b>, mới va chạm không?</span></li>
+        <li><i>2</i><span>Có đang <b>theo dõi bệnh</b> hay <b>uống thuốc</b> gì không?</span></li>
+        <li><i>3</i><span>Mẹ sau sinh: <b>vết mổ, sản dịch</b> mấy hôm nay ổn chứ?</span></li>
+      </ul></div>
+  </div>
+  <p class="mem">💡 Mẹo nhớ: <b>Nóng – Sưng – Sốt – Hở</b> thì <b>dừng</b>. <b>Thuốc – Tuổi – Bệnh nền</b> thì <b>nhẹ</b>. Không chắc thì <b>hỏi</b>.</p>
+  <details class="more"><summary>Xem bảng chi tiết 5 nhóm tình trạng</summary><div class="sgrid" id="slist"></div></details>
   <div class="glass mt">
-    <h2>Ba câu hỏi “lắng nghe” trước mỗi lần chạm</h2>
-    <p class="note" style="margin:0">Không hỏi dồn dập như đi khám bệnh. Trò chuyện nhẹ nhàng trong lúc xoa ấm tay:</p>
-    <ol class="ask">
-      <li>“Hôm nay có chỗ nào đang đau nhức cấp, sưng nóng hay mới bị va chạm không?”</li>
-      <li>“Mình có đang theo dõi huyết áp, tim mạch, gan thận hay đang dùng thuốc gì không, để con điều chỉnh độ ấm và nhịp tay cho hợp?”</li>
-      <li>Với mẹ sau sinh: “Vết mổ, vết khâu và sản dịch mấy hôm nay ổn chứ, có chỗ nào thấy mệt hay căng tức không?”</li>
-    </ol>
     <label class="chk"><input type="checkbox" id="readOk"> Tôi đã đọc kỹ các lưu ý an toàn</label>
     <button class="btn pink wide" id="fight" disabled>BẮT ĐẦU TRẬN ĐẤU →</button>
   </div>
@@ -455,6 +493,7 @@ function choose(k){
 function next(){if(!S.locked)return;S.i++;if(S.i<S.qs.length){render();$('qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else finish()}
 function finish(){
   const tot=S.qs.length,pct=S.right/tot,name=$('nm').value.trim();
+  if(S.full&&window.HV)HV.send('score',{game:'dau-truong',part:'buoi-1',score:S.pts,max:2600});
   if(S.full){const b=store.get('best',null);if(b===null||S.pts>b)store.set('best',S.pts);store.set('plays',store.get('plays',0)+1);paintBest()}
   $('rh').textContent=(name?name+' ơi, ':'')+(S.full?'trận đấu kết thúc!':'đã ôn xong các câu sai!');
   $('rs').innerHTML=`${S.right}<small> / ${tot} câu đúng</small>`;
@@ -496,5 +535,7 @@ document.addEventListener('keydown',e=>{
 });
 }
 </script>
+<script src="../hv.js"></script>
+<script>HV.guard({title:"Đấu trường Chạm Thương",back:"../cham-thuong/"});</script>
 </body>
 </html>
