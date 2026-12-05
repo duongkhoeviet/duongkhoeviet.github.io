@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chạm Thương · Góc học viên · Dưỡng Khỏe Việt</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Cổng khóa học Chạm Thương: lộ trình 8 buổi, điểm danh, đấu trường ôn bài và bảng điểm của học viên.">
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../../img/favicon-192.png">
@@ -102,6 +103,14 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
   <div class="days" id="days"></div>
 </div></section>
 
+<section id="xep-hang" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <div><span class="kick">Cả lớp Chạm Thương</span><h2>Bảng xếp hạng</h2></div>
+    <p>Tổng điểm = điểm cao nhất của từng phần game. Đồng điểm, đồng hạng.</p>
+  </div>
+  <div class="card" id="board"><div class="empty"><p>Đang tải bảng xếp hạng…</p></div></div>
+</div></section>
+
 <section id="bang-diem" style="padding-top:0"><div class="wrap">
   <div class="sec-h">
     <div><span class="kick">Chỉ trong khóa này</span><h2>Bảng điểm của tôi</h2></div>
@@ -122,6 +131,7 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
 
 
 <script src="../hv.js"></script>
+<script>HV.guard({title:"Khóa Chạm Thương",back:"../"});</script>
 <script>
 {
 const B=[
@@ -172,6 +182,17 @@ document.getElementById('days').addEventListener('click',e=>{
   HV.set('att',att); paint();
 });
 HV.onChange=paint; paint();
+function paintBoard(){
+  const box=document.getElementById('board');
+  if(!HV.API){box.innerHTML='<div class="empty"><p>Bảng xếp hạng sẽ mở sớm.</p></div>';return}
+  fetch(HV.API+'?board=all').then(r=>r.json()).then(d=>{
+    if(d.hidden){const n=d.count||0,need=d.need||20;
+      box.innerHTML=`<div class="empty"><h3>🏆 Bảng xếp hạng mở khi đủ ${need} người chơi</h3><p>Hiện có <b>${n}/${need}</b> học viên đã chơi. Rủ bạn cùng lớp vào chơi để mở bảng nhé!</p><div class="meter" style="max-width:360px;margin:0 auto"><i style="width:${Math.min(100,n/need*100)}%"></i></div></div>`;return}
+    const me=HV.name();
+    box.innerHTML=`<div class="sc"><table><thead><tr><th>Hạng</th><th>Học viên</th><th class="n">Tổng điểm</th></tr></thead><tbody>${d.top.map(x=>`<tr${x.name===me?' style="background:#FFF6E8;font-weight:700"':''}><td>${x.rank<=3?['🥇','🥈','🥉'][x.rank-1]:x.rank}</td><td>${HV.esc(x.name||'Học viên')}</td><td class="n">${Number(x.total).toLocaleString('vi-VN')}</td></tr>`).join('')}</tbody></table></div>`;
+  }).catch(()=>{box.innerHTML='<div class="empty"><p>Chưa tải được bảng xếp hạng, mẹ thử lại sau nhé.</p></div>'});
+}
+paintBoard();
 }
 </script>
 </body>
