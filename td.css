@@ -42,3 +42,5 @@ html body{background:transparent!important}
 
 #td-sky::after{content:"";position:absolute;left:0;right:0;bottom:10vh;height:45vh;background:radial-gradient(60% 100% at 50% 100%,rgba(240,120,50,.28),rgba(245,170,80,.12) 45%,transparent 75%);animation:td-hearth 3.2s ease-in-out infinite alternate}
 @keyframes td-hearth{0%{opacity:.7;transform:scaleY(.96)}50%{opacity:1}100%{opacity:.8;transform:scaleY(1.04)}}
+
+.td-rays{display:none!important}
