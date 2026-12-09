@@ -11,7 +11,7 @@ html body{background:transparent!important}
 #td-fire{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 
 /* Các đoạn nền sáng thành trong suốt để màu loang hiện qua */
-.hero-mf,.eg-sec,.vk-soft,.fk,.aff2,.lt2-sec,.sec:not(.dark):not(.quiz-band):not(.vision){background:rgba(255,251,245,.16)!important}
+.hero-mf,.eg-sec,.vk-soft,.fk,.aff2,.lt2-sec{background:rgba(255,251,245,.16)!important}
 .hero-mf .fx-loang,.eg-sec .fx-loang{opacity:.6}
 
 /* Thẻ kính */
@@ -24,7 +24,7 @@ html body{background:transparent!important}
 /* Chữ nhấn ánh vàng chạy */
 .vk-h1 em,.vk-h2 em,.nt-voices-h em,.sp-h em{background:linear-gradient(100deg,#A3271C 0%,#A3271C 35%,#E8B65E 48%,#FFF1C9 52%,#E8B65E 56%,#A3271C 70%,#A3271C 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:td-shine 6s ease-in-out infinite}
 @keyframes td-shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
-.dark .vk-h2 em,.quiz-band em,.vision em,.mv2-dark em{-webkit-text-fill-color:initial;background:none;animation:none}
+.dark .vk-h2 em,.ai-sec em,.quiz-band em,.vision em,.mv2-dark em,footer em{-webkit-text-fill-color:initial;background:none;animation:none}
 
 /* Nút: vệt sáng lướt qua */
 .btn{position:relative;overflow:hidden;isolation:isolate}
