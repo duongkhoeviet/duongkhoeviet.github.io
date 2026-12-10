@@ -1,5 +1,5 @@
 /* Thiên đường lấp lánh: lớp hiệu ứng phủ thêm, không đổi cấu trúc trang */
-html{background:#FBF3E8}
+html{background:#FBF7EF}
 html body{background:transparent!important}
 #td-sky{position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;background:var(--td-base,#FBF3E8);transition:background 1.2s linear}
 #td-sky i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.85;will-change:transform;animation:td-drift 28s ease-in-out infinite alternate}
@@ -11,7 +11,7 @@ html body{background:transparent!important}
 #td-fire{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 
 /* Các đoạn nền sáng thành trong suốt để màu loang hiện qua */
-.hero-mf,.eg-sec,.vk-soft,.fk,.aff2,.lt2-sec{background:rgba(255,251,245,.16)!important}
+.hero-mf,.eg-sec,.vk-soft,.fk,.aff2,.lt2-sec{background:rgba(255,253,248,.22)!important}
 .hero-mf .fx-loang,.eg-sec .fx-loang{opacity:.6}
 
 /* Thẻ kính */
@@ -40,7 +40,11 @@ html body{background:transparent!important}
 @media (prefers-reduced-motion:reduce){#td-sky i,.td-rays,.btn::before,.vk-h1 em,.vk-h2 em{animation:none!important}#td-fire{display:none}}
 @media (max-width:760px){.eg,.gkfb-card,.vk-stat,.hv-card,.mf-who,.vq-q,.qz-nudge,.gd-box{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 
-#td-sky::after{content:"";position:absolute;left:0;right:0;bottom:10vh;height:45vh;background:radial-gradient(60% 100% at 50% 100%,rgba(240,120,50,.28),rgba(245,170,80,.12) 45%,transparent 75%);animation:td-hearth 3.2s ease-in-out infinite alternate}
+#td-sky::after{content:"";position:absolute;left:0;right:0;bottom:10vh;height:45vh;background:radial-gradient(60% 100% at 50% 100%,rgba(214,182,128,.16),rgba(230,206,160,.08) 45%,transparent 75%);animation:td-hearth 3.2s ease-in-out infinite alternate}
 @keyframes td-hearth{0%{opacity:.7;transform:scaleY(.96)}50%{opacity:1}100%{opacity:.8;transform:scaleY(1.04)}}
 
 .td-rays{display:none!important}
+
+/* Giấy kem sang: hạt giấy mịn và viền vàng mảnh */
+#td-sky:before{content:"";position:absolute;inset:0;z-index:2;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.eg,.gkfb-card,.vk-stat,.hv-card,.mf-who,.vq-q,.qz-nudge,.gd-box{border-color:rgba(214,186,140,.45)!important}
