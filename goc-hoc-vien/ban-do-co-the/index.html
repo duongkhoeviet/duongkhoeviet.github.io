@@ -229,6 +229,18 @@ body{background:#F6F0E8}
 .map .dot,.map .slot,.map .rip{scale:calc(1/var(--zs))}
 .cut .ol{vector-effect:non-scaling-stroke}
 .map .zone span{scale:calc(1/var(--zs));transform-origin:left center}
+
+/* chế độ khám phá: không hiện chấm đỏ, chạm thẳng vào cơ quan (giống trang mẫu) */
+.hit{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hit path{fill:rgba(255,255,255,0);stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,stroke .25s}
+.hit path:hover{fill:rgba(255,236,190,.22);stroke:rgba(246,223,160,.95)}
+.map.ex .dot{pointer-events:none}
+.map.ex .dot::before{opacity:0}
+.map.ex .dot.pulse::before{animation:none}
+.map.ex .dot.hov .lb{opacity:1}
+.map.ex .dot .lb{background:rgba(58,15,12,.82);font-size:12.5px;padding:2px 9px;box-shadow:0 4px 12px -4px rgba(58,15,12,.5)}
+.map.ex .dot.on .lb{background:linear-gradient(135deg,#2F7A68,#1F5A4C)}
+.map.ex .rip{display:none}
 </style>
 </head>
 <body>
@@ -392,10 +404,12 @@ function fbBox(good,e){return good?`<div class="fb good" role="status"><b>${PRAI
 /* ---------- 01 explore ---------- */
 let cur=null;
 function dots(sel){return O.map(o=>o.pts.map(([x,y])=>`<button class="dot ${o.id===sel?'on':''} ${!st.seen.includes(o.id)&&!reduce?'pulse':''}" style="${pct(x,y)}" data-o="${o.id}" aria-label="${o.name}"><span class="lb">${o.name}</span></button>`).join('')).join('')}
+const HIT=['phoi','gan','daday','ruotgia','ruotnon','tuy','than','ty','mat','tim','tucung','bangquang'];
+function hitSvg(sel){return `<svg class="hit" viewBox="0 0 ${B.W} ${B.H}" preserveAspectRatio="none" aria-hidden="true">${HIT.filter(i=>SHAPE[i]).map(i=>`<path d="${SHAPE[i]}" data-o="${i}" fill-rule="evenodd" class="${i===sel?'on':''}"/>`).join('')}</svg>`}
 function exView(id){
   mode='ex'; cur=id?byId[id]:null;
   $('figT').textContent='Minh họa 3D · góc nhìn phía trước'; $('figN').textContent=cur?cur.name:'';
-  $('layer').innerHTML=dots(id); spot(null); lens(cur);
+  $('layer').innerHTML=hitSvg(id)+dots(id); spot(null); lens(cur);
   $('figHint').textContent=cur?cur.name:'Chạm một cơ quan để khám phá';
   if(id && !st.seen.includes(id)){st.seen.push(id);save();paintProg(); if(st.seen.length===O.length){S.done();HV.send('score',{game:'ban-do-co-the',part:'kham-pha',score:O.length})}}
   const chips=`<div class="chips">${O.map(o=>`<button data-o="${o.id}" class="${o.id===id?'on':st.seen.includes(o.id)?'seen':''}">${o.name}${st.seen.includes(o.id)?' ✓':''}</button>`).join('')}</div>`;
@@ -631,9 +645,12 @@ function dlEnd(){
 
 /* ---------- tabs & events ---------- */
 let mode='ex';
+$('map').classList.add('ex');
+$('map').addEventListener('mouseover',e=>{const h=e.target.closest('.hit [data-o]');$('layer').querySelectorAll('.dot.hov').forEach(d=>d.classList.remove('hov'));if(h)$('layer').querySelectorAll(`.dot[data-o=${h.dataset.o}]`).forEach(d=>d.classList.add('hov'))});
 let SUB=HV.get('bm_sub','pl');
 function setTab(t){
   if(t==='bt')t=SUB;
+  $('map').classList.toggle('ex',t==='ex');
   const g=['mm','pl','dl'].includes(t)?'bt':t; if(g==='bt'){SUB=t;HV.set('bm_sub',t)}
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===g));
   $('btnav').hidden=g!=='bt'; $('btnav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sub===t));
