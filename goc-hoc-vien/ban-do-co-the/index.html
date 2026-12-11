@@ -207,6 +207,19 @@ body{background:#F6F0E8}
 .btnav button.on small{color:#CDEFE3}
 @keyframes btIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.btnav{grid-template-columns:minmax(0,1fr)}.btnav button{min-height:50px}}
+
+/* khung trắc nghiệm: nhìn là biết đây là câu hỏi, không phải bài đọc */
+.qz.quiz{margin-top:24px;padding:0 18px 18px;border-radius:20px;border:2px dashed rgba(47,122,104,.55);background:linear-gradient(170deg,rgba(205,239,227,.55),rgba(255,253,249,.9) 45%);position:relative}
+.qzh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 -18px 14px;padding:10px 18px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#2F7A68,#1F5A4C);color:#fff}
+.qzh span{font:700 14px var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+.qzh em{font-style:normal;font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+.qz.quiz h3 small{display:block;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--mint-d,#2F7A68);margin-bottom:4px}
+.ops{counter-reset:op}
+.op{display:flex;align-items:center;gap:12px}
+.op::before{counter-increment:op;content:counter(op,upper-alpha);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--f-b);background:#F3ECE2;color:var(--deep);border:1.5px solid rgba(176,122,62,.45);transition:background .2s,color .2s}
+.op:hover:not(:disabled)::before{background:var(--wine);color:#fff;border-color:var(--wine)}
+.op.ok::before{background:#2E9D5F;color:#fff;border-color:#2E9D5F}
+.op.no::before{background:#C0392B;color:#fff;border-color:#C0392B}
 </style>
 </head>
 <body>
@@ -398,7 +411,7 @@ function exView(id){
     <div class="rw"><b>Dưỡng tại nhà</b><span>${o.home}${o.warn?`<div class="warn"><b>Lưu ý:</b> ${o.warn}</div>`:''}</span></div>
     <div class="rw"><b>Đi khám khi</b><span>${o.doc}</span></div>
    </div></details>
-   <div class="qz"><h3>${esc(q.t)}</h3><div class="ops" id="qOps">${shuffleIdx(q.o.length).map(i=>`<button class="op" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="qFb"></div></div>
+   <div class="qz quiz"><div class="qzh"><span>🎯 Trắc nghiệm nhanh</span><em>Chọn 1 đáp án đúng</em></div><h3><small>Câu hỏi</small>${esc(q.t)}</h3><div class="ops" id="qOps">${shuffleIdx(q.o.length).map(i=>`<button class="op" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="qFb"></div></div>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn out" id="prev">← ${O[(O.indexOf(o)+O.length-1)%O.length].name}</button><button class="btn" id="next">${O[(O.indexOf(o)+1)%O.length].name} →</button></div>`;
   $('qOps').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.i;
     $('qOps').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
