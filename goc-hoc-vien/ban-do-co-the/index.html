@@ -24,13 +24,13 @@ body{background:#F6F0E8}
 .prog{font-weight:600;color:var(--deep)}
 .prog .meter{margin:8px 0 4px}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:18px;background:#EFE3D6;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:18px;background:#EFE3D6;margin-bottom:18px}
 .tab{min-height:56px;border:0;border-radius:14px;background:transparent;cursor:pointer;text-align:left;padding:8px 14px;font-weight:600;font-size:15px;color:var(--deep);display:flex;gap:10px;align-items:center;line-height:1.25}
 .tab b{font:600 14px var(--f-d);color:var(--gold)}
 .tab small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
 .tab[aria-selected=true]{background:linear-gradient(180deg,#B83426,var(--wine));color:#fff;box-shadow:0 10px 20px -12px rgba(126,30,18,.8)}
 .tab[aria-selected=true] b,.tab[aria-selected=true] small{color:#F3CC94}
-@media(max-width:960px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs .tab:first-child{grid-column:1/-1}}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs .tab:last-child{grid-column:1/-1}}
 .gold{background:linear-gradient(90deg,#B07A3E,#E2B271);-webkit-background-clip:text;background-clip:text;color:transparent}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}@media(max-width:520px){.games{grid-template-columns:minmax(0,1fr)}}
 .gm{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px;cursor:pointer}
@@ -196,6 +196,17 @@ body{background:#F6F0E8}
 .cta-pl{width:100%;margin-top:18px;min-height:52px;font-size:16.5px;border-radius:14px;background:linear-gradient(135deg,#A3271C,#5E140D);color:#fff}
 .figh{gap:10px}#figN{color:var(--wine);white-space:nowrap}@media(max-width:1180px){#figN{display:none}}
 .cta-pl:hover{filter:brightness(1.08)}
+
+.btnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-6px 0 18px;animation:btIn .45s cubic-bezier(.2,1.3,.4,1) both}
+.btnav[hidden]{display:none}
+.btnav button{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:58px;padding:8px 14px;border-radius:16px;border:1.5px solid rgba(158,217,198,.7);background:rgba(255,253,249,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 15px var(--f-b);color:var(--deep);transition:transform .15s,box-shadow .2s}
+.btnav button:hover{transform:translateY(-2px);box-shadow:0 12px 22px -16px rgba(47,122,104,.6)}
+.btnav i{font-style:normal;font-size:22px}
+.btnav small{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.btnav button.on{background:linear-gradient(135deg,#2F7A68,#1F5A4C);border-color:#2F7A68;color:#fff;box-shadow:0 12px 24px -14px rgba(31,90,76,.8)}
+.btnav button.on small{color:#CDEFE3}
+@keyframes btIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.btnav{grid-template-columns:minmax(0,1fr)}.btnav button{min-height:50px}}
 </style>
 </head>
 <body>
@@ -221,9 +232,12 @@ body{background:#F6F0E8}
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-t="ex" aria-selected="true"><b>01</b><span>Khám phá cơ quan</span></button>
     <button class="tab" role="tab" data-t="tt" aria-selected="false"><b>02</b><span>Ba vùng Tam Tiêu</span></button>
-    <button class="tab" role="tab" data-t="mm" aria-selected="false"><b>03</b><span>Trí nhớ vàng<small>lật thẻ &amp; xếp nhà</small></span></button>
-    <button class="tab" role="tab" data-t="pl" aria-selected="false"><b>04</b><span>Thử thách vị trí<small>tính điểm</small></span></button>
-    <button class="tab" role="tab" data-t="dl" aria-selected="false"><b>05</b><span>5 câu hôm nay<small>đổi mới mỗi ngày</small></span></button>
+    <button class="tab" role="tab" data-t="bt" aria-selected="false"><b>03</b><span>Bài tập bản đồ cơ thể<small>tính điểm thi đua</small></span></button>
+  </div>
+  <div class="btnav" id="btnav" hidden role="tablist" aria-label="Chọn bài tập">
+    <button data-sub="mm"><i>🧠</i><span>Trí nhớ vàng<small>lật thẻ &amp; xếp nhà</small></span></button>
+    <button data-sub="pl"><i>🎯</i><span>Thử thách vị trí<small>đặt cơ quan đúng chỗ</small></span></button>
+    <button data-sub="dl"><i>☀️</i><span>5 câu hôm nay<small>đổi mới mỗi ngày</small></span></button>
   </div>
 
   <div class="lock" id="lock">
@@ -596,12 +610,17 @@ function dlEnd(){
 
 /* ---------- tabs & events ---------- */
 let mode='ex';
+let SUB=HV.get('bm_sub','pl');
 function setTab(t){
-  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  if(t==='bt')t=SUB;
+  const g=['mm','pl','dl'].includes(t)?'bt':t; if(g==='bt'){SUB=t;HV.set('bm_sub',t)}
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===g));
+  $('btnav').hidden=g!=='bt'; $('btnav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sub===t));
   $('figAll').classList.toggle('hide',t!=='ex');
   if(t==='ex')exView(cur&&cur.id);else if(t==='tt')ttView(null);else if(t==='mm')mmMenu();else if(t==='pl')plStart();else dlStart();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tabgo]');if(t){S.tap();setTab(t.dataset.tabgo);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('btnav').onclick=e=>{const b=e.target.closest('[data-sub]');if(b){S.tap();setTab(b.dataset.sub)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){S.tap();setTab(b.dataset.t)}};
 $('toDaily').onclick=e=>{e.preventDefault();setTab('dl');scrollTo({top:$('lock').offsetTop-80,behavior:reduce?'auto':'smooth'})};
 $('figAll').onclick=()=>{S.tap();$('zoom').value='all';$('map').dataset.z='all';exView(null)};
