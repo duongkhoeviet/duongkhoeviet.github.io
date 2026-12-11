@@ -56,7 +56,7 @@ body{background:#F6F0E8}
 .figc{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 @media(max-width:860px){.figc{position:relative;top:0}}
 .figh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
-.map{position:relative;max-width:440px;margin:0 auto;aspect-ratio:520/1014;touch-action:manipulation}
+.map{position:relative;max-width:440px;margin:0 auto;aspect-ratio:720/1279;touch-action:manipulation}
 @media(max-width:860px){.map{max-width:340px}}
 .map img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .side{position:absolute;top:10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,253,248,.85);padding:3px 9px;border-radius:999px;color:var(--soft);font-weight:600}
@@ -142,9 +142,9 @@ body{background:#F6F0E8}
 .mapbox{overflow:hidden}
 @media(max-width:600px){#figN{display:none}.figh{letter-spacing:.06em;gap:8px}}
 .map{transition:transform .6s cubic-bezier(.3,.1,.2,1)}
-.map[data-z=nguc]{transform:scale(1.75);transform-origin:50% 18%}
-.map[data-z=bung]{transform:scale(1.6);transform-origin:50% 52%}
-.map[data-z=chau]{transform:scale(1.8);transform-origin:50% 86%}
+.map[data-z=nguc]{transform:scale(1.9);transform-origin:50% 6%}
+.map[data-z=bung]{transform:scale(1.7);transform-origin:50% 65%}
+.map[data-z=chau]{transform:scale(1.9);transform-origin:50% 100%}
 #zoom{min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:0 8px;font:600 13.5px var(--f-b);color:var(--deep);text-transform:none;letter-spacing:0}
 .cut.soft .ol{stroke-width:2}
 .map img{transition:opacity .45s,filter .45s}
@@ -181,6 +181,21 @@ body{background:#F6F0E8}
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.lens,.rip,.dot.on::before,#panel.in>*,.org img,.op.ok,.fc.ok .fr,.head h1{animation:none!important}.rip{display:none}}
 
+
+/* học theo bố cục HK, tông Dưỡng Khỏe Việt */
+.figc{background:rgba(255,253,249,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(158,217,198,.6)}
+.figh{background:linear-gradient(90deg,rgba(205,239,227,.45),rgba(250,246,240,.6))}
+#zoom{min-height:40px;border:2px solid #B07A3E;box-shadow:0 0 0 3px rgba(243,204,148,.45);border-radius:10px;padding:0 10px;font-size:14px;cursor:pointer}
+#zoom{flex-shrink:0;min-width:124px}
+#zoom:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(158,217,198,.8)}
+.tabs{background:rgba(234,224,212,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(158,217,198,.5)}
+.map img{filter:saturate(1.02) contrast(1.02)}
+.cut .ol{stroke:#F6DFA0;stroke-width:5;filter:drop-shadow(0 0 6px rgba(255,226,160,.95))}
+.cut.soft .ol{stroke-width:3}
+.side{background:rgba(255,253,249,.9);box-shadow:0 4px 10px -6px rgba(58,15,12,.4)}
+.cta-pl{width:100%;margin-top:18px;min-height:52px;font-size:16.5px;border-radius:14px;background:linear-gradient(135deg,#A3271C,#5E140D);color:#fff}
+.figh{gap:10px}#figN{color:var(--wine);white-space:nowrap}@media(max-width:1180px){#figN{display:none}}
+.cta-pl:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -214,9 +229,9 @@ body{background:#F6F0E8}
   <div class="lock" id="lock">
     <div class="stage">
       <div class="figc">
-        <div class="figh"><span id="figT">Minh họa · góc nhìn phía trước</span><span id="figN"></span><select id="zoom" aria-label="Chọn vùng xem"><option value="all">Toàn cảnh</option><option value="nguc">Vùng ngực</option><option value="bung">Vùng bụng</option><option value="chau">Vùng chậu</option></select></div>
+        <div class="figh"><span id="figT">Minh họa 3D · góc nhìn phía trước</span><span id="figN"></span><select id="zoom" aria-label="Chọn vùng xem"><option value="all">Toàn cảnh</option><option value="nguc">Vùng ngực</option><option value="bung">Vùng bụng</option><option value="chau">Vùng chậu</option></select></div>
         <div class="mapbox"><div class="map" id="map">
-          <img src="img/co-the.jpg" alt="Minh họa các cơ quan trong lồng ngực và ổ bụng, nhìn từ phía trước" width="520" height="1014">
+          <img src="img/co-the-3d.jpg" alt="Minh họa 3D các cơ quan trong lồng ngực, ổ bụng và vùng chậu, nhìn từ phía trước" width="720" height="1279">
           <div class="spot" id="spot"></div>
           <span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span>
           <div id="layer"></div>
@@ -304,27 +319,27 @@ function rain(){if(reduce)return;const box=document.createElement('div');box.cla
 {const ok0=S.ok,done0=S.done;S.ok=(txt)=>{ok0();burst();floatTxt(typeof txt==='string'?txt:'✓')};S.done=()=>{done0();rain()}}
 new MutationObserver(()=>{const p=$('panel');if(reduce||p._busy)return;p._busy=true;p.classList.remove('in');void p.offsetWidth;p.classList.add('in');setTimeout(()=>p._busy=false,0)}).observe($('panel'),{childList:true});
 
-/* Viền từng cơ quan trên ảnh (tọa độ ảnh 520×1014, ước lượng) */
+/* Viền từng cơ quan trên ảnh (tọa độ ảnh 720×1279, ước lượng) */
 const SHAPE={
- phoi:'M150 85C112 110 96 200 100 300L106 345C150 356 200 350 238 336L246 230C246 170 230 120 200 90Z M330 90C300 112 295 170 295 230L300 330C340 346 400 346 430 336L433 260C430 180 410 110 372 86Z',
- tim:'M285 235C320 232 340 262 338 296C336 330 306 350 280 348C250 346 232 322 234 292C236 258 256 237 285 235Z',
- gan:'M130 365C142 342 165 330 220 321L292 322C306 330 308 352 296 392C282 404 262 412 236 438C214 458 190 472 160 471C138 468 124 446 122 420Z',
- mat:'M186 410C200 410 207 425 206 444C205 462 196 472 185 472C172 471 166 458 167 441C168 424 174 410 186 410Z',
- daday:'M290 330L322 325C345 345 372 385 385 430C386 455 375 478 348 487L300 491C268 487 240 476 225 461C230 444 254 440 282 445C304 442 316 430 318 405C314 380 300 360 285 345Z',
- ty:'M395 366C410 372 415 398 413 420C410 444 400 456 390 452C379 447 376 424 377 403C378 384 384 364 395 366Z',
- tuy:'M222 486C236 472 262 468 292 471C316 474 334 482 336 491C328 503 300 510 262 512C238 512 222 502 222 486Z',
- ruotnon:'M176 560C210 546 300 542 360 556C378 590 380 650 376 690C362 730 330 765 296 776C256 774 214 742 196 710C176 670 166 610 176 560Z',
- ruotgia:'M120 522C150 498 230 496 300 503C350 498 392 500 408 520L413 700C408 740 392 762 332 786L298 816L240 816C228 790 222 770 212 760C170 748 132 730 122 700Z M176 562C230 550 320 550 362 562C372 610 372 680 364 718C340 748 300 762 262 760C224 744 196 718 186 680C176 640 172 600 176 562Z',
- than:'M176 455C196 458 202 480 200 500C198 522 188 536 174 534C158 532 152 512 154 492C156 470 162 454 176 455Z M370 440C386 442 393 462 392 484C391 506 382 520 368 518C352 516 346 496 348 476C350 456 356 438 370 440Z',
- bangquang:'M265 832C290 832 302 846 300 862C298 878 284 886 265 886C246 886 232 878 230 862C228 846 240 832 265 832Z',
- tucung:'M265 772C286 772 298 786 296 802C294 818 280 826 265 826C250 826 236 818 234 802C232 786 244 772 265 772Z'
+ phoi:'M240 232C200 245 172 300 166 360C162 410 168 455 178 478C220 470 270 462 302 455C306 410 300 330 290 270C282 245 262 230 240 232Z M468 232C510 242 542 300 550 360C556 420 552 460 546 482C500 472 450 462 420 455C428 420 430 330 432 280C440 250 452 232 468 232Z',
+ tim:'M345 310C380 300 420 320 435 360C448 400 430 440 395 458C370 468 340 455 325 425C312 395 312 340 345 310Z',
+ gan:'M160 505C200 478 300 470 400 478C410 500 400 520 380 530C340 540 300 560 270 590C245 620 215 645 180 650C160 620 150 560 160 505Z',
+ mat:'M262 565C280 567 288 585 284 605C280 622 266 630 254 626C240 620 240 600 245 585C249 572 254 565 262 565Z',
+ daday:'M400 478C430 470 470 480 495 505C515 530 515 570 490 595C460 618 400 622 350 612C325 606 312 592 320 578C340 574 370 580 400 575C430 568 440 545 432 520C425 505 408 498 400 478Z',
+ ty:'M532 520C548 528 555 560 550 585C545 605 530 610 520 600C510 585 510 545 518 528C522 520 528 518 532 520Z',
+ tuy:'M290 650C320 630 380 625 440 625C470 622 500 612 515 620C512 640 480 650 440 655C390 665 340 670 300 668C288 664 284 656 290 650Z',
+ ruotnon:'M285 740C340 730 450 730 510 745C525 800 525 880 505 930C470 955 400 960 340 950C300 935 280 880 280 820C280 790 280 760 285 740Z',
+ ruotgia:'M200 700C260 680 480 680 560 700L575 960C560 985 520 980 500 960L470 965C420 975 370 990 335 975L270 970C230 965 205 950 200 920Z M285 740C340 730 450 730 510 745C525 800 525 880 505 930C470 955 400 960 340 950C300 935 280 880 280 820C280 790 280 760 285 740Z',
+ than:'M232 627C250 627 258 648 257 668C256 690 246 704 232 704C216 704 207 688 207 666C207 645 216 627 232 627Z M490 626C507 626 515 646 514 666C513 688 503 702 490 702C474 702 465 686 465 664C465 643 474 626 490 626Z',
+ bangquang:'M380 1004C408 1004 428 1018 428 1034C428 1052 408 1064 380 1064C352 1064 332 1052 332 1034C332 1018 352 1004 380 1004Z',
+ tucung:'M380 925C405 925 422 945 420 970C418 992 400 1005 380 1005C360 1005 342 992 340 970C338 945 355 925 380 925Z'
 };
 function cutSvg(ids,glow){
   const ds=ids.map(i=>SHAPE[i]).filter(Boolean); if(!ds.length)return null;
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','cut'+(glow?'':' soft')); s.setAttribute('viewBox',`0 0 ${B.W} ${B.H}`);
   const uid='c'+Math.random().toString(36).slice(2,7);
   s.innerHTML=`<defs><clipPath id="${uid}">${ds.map(d=>`<path d="${d}" clip-rule="evenodd"/>`).join('')}</clipPath><filter id="${uid}g" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="${glow?7:4}" flood-color="#F6C77E" flood-opacity=".95"/></filter></defs>
-   <g filter="url(#${uid}g)"><image href="img/co-the.jpg" width="${B.W}" height="${B.H}" clip-path="url(#${uid})" preserveAspectRatio="none"/></g>
+   <g filter="url(#${uid}g)"><image href="img/co-the-3d.jpg" width="${B.W}" height="${B.H}" clip-path="url(#${uid})" preserveAspectRatio="none"/></g>
    ${ds.map(d=>`<path class="ol" d="${d}" fill="none" pathLength="100"/>`).join('')}`;
   return s;
 }
@@ -344,7 +359,7 @@ let cur=null;
 function dots(sel){return O.map(o=>o.pts.map(([x,y])=>`<button class="dot ${o.id===sel?'on':''} ${!st.seen.includes(o.id)&&!reduce?'pulse':''}" style="${pct(x,y)}" data-o="${o.id}" aria-label="${o.name}"><span class="lb">${o.name}</span></button>`).join('')).join('')}
 function exView(id){
   mode='ex'; cur=id?byId[id]:null;
-  $('figT').textContent='Minh họa · góc nhìn phía trước'; $('figN').textContent=cur?cur.name:'';
+  $('figT').textContent='Minh họa 3D · góc nhìn phía trước'; $('figN').textContent=cur?cur.name:'';
   $('layer').innerHTML=dots(id); spot(null); lens(cur);
   $('figHint').textContent=cur?cur.name:'Chạm một cơ quan để khám phá';
   if(id && !st.seen.includes(id)){st.seen.push(id);save();paintProg(); if(st.seen.length===O.length){S.done();HV.send('score',{game:'ban-do-co-the',part:'kham-pha',score:O.length})}}
@@ -352,7 +367,8 @@ function exView(id){
   if(!cur){
     $('panel').innerHTML=`<span class="kick">Khám phá · ${O.length} cơ quan</span><h2>Cơ thể có gì bên trong?</h2>
     <p class="sub">Chạm trực tiếp vào chấm trên hình hoặc chọn tên bên dưới. Mỗi cơ quan có vị trí, chức năng, góc nhìn Đông y, dinh dưỡng, cách dưỡng tại nhà và một câu hỏi ngắn để mẹ ghi nhớ.</p>${chips}
-    <div class="msg2">Trên hình nhìn từ phía trước, <b>bên phải của cơ thể nằm ở bên trái màn hình</b>. Vì vậy gan (hạ sườn phải) nằm phía trái hình.</div>`;
+    <div class="msg2">Trên hình nhìn từ phía trước, <b>bên phải của cơ thể nằm ở bên trái màn hình</b>. Vì vậy gan (hạ sườn phải) nằm phía trái hình.</div>
+    <button class="btn cta-pl" data-tabgo="pl">Thử đặt cơ quan vào vị trí →</button>`;
     return;
   }
   const o=cur, q=o.q[0];
@@ -585,6 +601,7 @@ function setTab(t){
   $('figAll').classList.toggle('hide',t!=='ex');
   if(t==='ex')exView(cur&&cur.id);else if(t==='tt')ttView(null);else if(t==='mm')mmMenu();else if(t==='pl')plStart();else dlStart();
 }
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tabgo]');if(t){S.tap();setTab(t.dataset.tabgo);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){S.tap();setTab(b.dataset.t)}};
 $('toDaily').onclick=e=>{e.preventDefault();setTab('dl');scrollTo({top:$('lock').offsetTop-80,behavior:reduce?'auto':'smooth'})};
 $('figAll').onclick=()=>{S.tap();$('zoom').value='all';$('map').dataset.z='all';exView(null)};
