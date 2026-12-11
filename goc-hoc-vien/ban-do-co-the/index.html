@@ -241,6 +241,13 @@ body{background:#F6F0E8}
 .map.ex .dot .lb{background:rgba(58,15,12,.82);font-size:12.5px;padding:2px 9px;box-shadow:0 4px 12px -4px rgba(58,15,12,.5)}
 .map.ex .dot.on .lb{background:linear-gradient(135deg,#2F7A68,#1F5A4C)}
 .map.ex .rip{display:none}
+
+/* thử thách vị trí: vòng tròn trống trên ảnh, số thứ tự nằm ở thẻ bên phải */
+.slot{width:28px;height:28px;margin:-14px 0 0 -14px;border:2.5px solid rgba(255,253,249,.95);background:rgba(163,39,28,.18);box-shadow:0 0 0 2px rgba(163,39,28,.55),0 4px 10px -4px rgba(58,15,12,.5);transition:transform .2s,background .2s}
+.slot:hover{transform:scale(1.2);background:rgba(243,204,148,.6)}
+.slot.ok{background:#2E9D5F;box-shadow:0 0 0 2px #fff,0 0 14px rgba(46,157,95,.7);font-size:13px}
+.cd{position:relative}
+.cdn{position:absolute;top:8px;left:10px;font:700 12px var(--f-b);color:var(--gold);letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -573,7 +580,7 @@ function plStart(){
 }
 function plView(){
   mode='pl'; spot(null); $('figT').textContent='Thử thách · vị trí'; $('figN').textContent='';
-  $('layer').innerHTML=P.slots.map(s=>{const o=byId[s.id],[x,y]=o.pts[0];return `<button class="slot ${P.done[s.id]?'ok':''}" style="${pct(x,y)}" data-s="${s.id}" aria-label="Vị trí số ${s.n}">${P.done[s.id]?'✓':s.n}</button>`}).join('');
+  $('layer').innerHTML=P.slots.map(s=>{const o=byId[s.id],[x,y]=o.pts[0];return `<button class="slot ${P.done[s.id]?'ok':''}" style="${pct(x,y)}" data-s="${s.id}" aria-label="Vị trí ${s.n}">${P.done[s.id]?'✓':''}</button>`}).join('');
   $('figHint').textContent='Chọn thẻ → chạm vòng tròn vị trí';
   {const ids=Object.keys(P.done);$('map').classList.toggle('focus',true);const s=cutSvg(ids,false);if(s)$('layer').prepend(s)}
   const n=Object.keys(P.done).length;
@@ -581,7 +588,7 @@ function plView(){
   $('panel').innerHTML=`<span class="kick">Thử thách · vị trí</span><h2>Đặt đúng, nhớ lâu.</h2>
    <p class="sub">Chọn một thẻ cơ quan, rồi chạm vào vòng tròn đúng vị trí trên hình. Đúng ngay lần đầu được 10 điểm, lần hai 5 điểm, sau đó 2 điểm.</p>
    <div class="prog"><span>${n} / ${O.length} · ${P.score} điểm</span><div class="meter"><i style="width:${n/O.length*100}%"></i></div></div>
-   <div class="cards">${O.map(o=>`<button class="cd ${P.done[o.id]?'done':''} ${P.sel===o.id?'on':''}" data-c="${o.id}" ${P.done[o.id]?'disabled':''}><img src="img/${o.id}.jpg" alt="">${o.name}</button>`).join('')}</div>
+   <div class="cards">${O.map((o,k)=>`<button class="cd ${P.done[o.id]?'done':''} ${P.sel===o.id?'on':''}" data-c="${o.id}" ${P.done[o.id]?'disabled':''}><img src="img/${o.id}.jpg" alt=""><span class="cdn">${String(k+1).padStart(2,'0')}</span>${o.name}</button>`).join('')}</div>
    <div class="msg2" id="plMsg">${P.sel?`Đã chọn <b>${byId[P.sel].name}</b>. Giờ chạm vào vòng tròn vị trí của nó.`:'Chọn một thẻ cơ quan để bắt đầu.'}</div>
    <div class="row" style="display:flex;gap:10px;margin-top:14px"><button class="btn out" id="plRe">Chơi lại phần vị trí</button><button class="btn out" id="plLearn">Xem kiến thức</button></div>`;
   $('plRe').onclick=()=>{S.tap();plStart()};$('plLearn').onclick=()=>setTab('ex');
@@ -628,7 +635,7 @@ function dlView(){
   $('dOps').onclick=e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;const i=+b.dataset.i,good=i===it.q.a;
     $('dOps').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
     if(good){D.right++;STK++;S.ok('+10')}else{STK=0;S.no()}
-    $('layer').innerHTML=o.pts.map(([px,py])=>`<span class="dot on" style="${pct(px,py)};pointer-events:none"><span class="lb">${o.name}</span></span>`).join('');lens(o);
+    $('layer').innerHTML='';lens(o);
     $('dFb').innerHTML=fbBox(good,it.q.e)+`<button class="btn" style="margin-top:12px" id="dNext">${D.i<4?'Câu tiếp →':'Xem kết quả'}</button>`;
     $('dNext').onclick=()=>{D.i++;dlView()}};
 }
