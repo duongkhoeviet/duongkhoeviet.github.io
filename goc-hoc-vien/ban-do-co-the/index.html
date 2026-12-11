@@ -207,6 +207,40 @@ body{background:#F6F0E8}
 .btnav button.on small{color:#CDEFE3}
 @keyframes btIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.btnav{grid-template-columns:minmax(0,1fr)}.btnav button{min-height:50px}}
+
+/* khung trắc nghiệm: nhìn là biết đây là câu hỏi, không phải bài đọc */
+.qz.quiz{margin-top:24px;padding:0 18px 18px;border-radius:20px;border:2px dashed rgba(47,122,104,.55);background:linear-gradient(170deg,rgba(205,239,227,.55),rgba(255,253,249,.9) 45%);position:relative}
+.qzh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 -18px 14px;padding:10px 18px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#2F7A68,#1F5A4C);color:#fff}
+.qzh span{font:700 14px var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+.qzh em{font-style:normal;font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+.qz.quiz h3 small{display:block;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--mint-d,#2F7A68);margin-bottom:4px}
+.ops{counter-reset:op}
+.op{display:flex;align-items:center;gap:12px}
+.op::before{counter-increment:op;content:counter(op,upper-alpha);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--f-b);background:#F3ECE2;color:var(--deep);border:1.5px solid rgba(176,122,62,.45);transition:background .2s,color .2s}
+.op:hover:not(:disabled)::before{background:var(--wine);color:#fff;border-color:var(--wine)}
+.op.ok::before{background:#2E9D5F;color:#fff;border-color:#2E9D5F}
+.op.no::before{background:#C0392B;color:#fff;border-color:#C0392B}
+
+/* phóng vùng: ảnh to ra nhưng chấm, nhãn giữ nguyên cỡ nhỏ gọn (như trang mẫu) */
+.mapbox{position:relative}
+.mapbox>.side{z-index:4}
+.map{--zs:1}
+.map[data-z=nguc]{--zs:1.9}.map[data-z=bung]{--zs:1.7}.map[data-z=chau]{--zs:1.9}
+.map .dot,.map .slot,.map .rip{scale:calc(1/var(--zs))}
+.cut .ol{vector-effect:non-scaling-stroke}
+.map .zone span{scale:calc(1/var(--zs));transform-origin:left center}
+
+/* chế độ khám phá: không hiện chấm đỏ, chạm thẳng vào cơ quan (giống trang mẫu) */
+.hit{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hit path{fill:rgba(255,255,255,0);stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,stroke .25s}
+.hit path:hover{fill:rgba(255,236,190,.22);stroke:rgba(246,223,160,.95)}
+.map.ex .dot{pointer-events:none}
+.map.ex .dot::before{opacity:0}
+.map.ex .dot.pulse::before{animation:none}
+.map.ex .dot.hov .lb{opacity:1}
+.map.ex .dot .lb{background:rgba(58,15,12,.82);font-size:12.5px;padding:2px 9px;box-shadow:0 4px 12px -4px rgba(58,15,12,.5)}
+.map.ex .dot.on .lb{background:linear-gradient(135deg,#2F7A68,#1F5A4C)}
+.map.ex .rip{display:none}
 </style>
 </head>
 <body>
@@ -244,10 +278,9 @@ body{background:#F6F0E8}
     <div class="stage">
       <div class="figc">
         <div class="figh"><span id="figT">Minh họa 3D · góc nhìn phía trước</span><span id="figN"></span><select id="zoom" aria-label="Chọn vùng xem"><option value="all">Toàn cảnh</option><option value="nguc">Vùng ngực</option><option value="bung">Vùng bụng</option><option value="chau">Vùng chậu</option></select></div>
-        <div class="mapbox"><div class="map" id="map">
+        <div class="mapbox"><span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span><div class="map" id="map">
           <img src="img/co-the-3d.jpg" alt="Minh họa 3D các cơ quan trong lồng ngực, ổ bụng và vùng chậu, nhìn từ phía trước" width="720" height="1279">
           <div class="spot" id="spot"></div>
-          <span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span>
           <div id="layer"></div>
         </div></div>
         <div class="figf"><span id="figHint">Chạm một cơ quan để khám phá</span><button class="chip" id="figAll">Xem toàn bộ</button></div>
@@ -371,10 +404,12 @@ function fbBox(good,e){return good?`<div class="fb good" role="status"><b>${PRAI
 /* ---------- 01 explore ---------- */
 let cur=null;
 function dots(sel){return O.map(o=>o.pts.map(([x,y])=>`<button class="dot ${o.id===sel?'on':''} ${!st.seen.includes(o.id)&&!reduce?'pulse':''}" style="${pct(x,y)}" data-o="${o.id}" aria-label="${o.name}"><span class="lb">${o.name}</span></button>`).join('')).join('')}
+const HIT=['phoi','gan','daday','ruotgia','ruotnon','tuy','than','ty','mat','tim','tucung','bangquang'];
+function hitSvg(sel){return `<svg class="hit" viewBox="0 0 ${B.W} ${B.H}" preserveAspectRatio="none" aria-hidden="true">${HIT.filter(i=>SHAPE[i]).map(i=>`<path d="${SHAPE[i]}" data-o="${i}" fill-rule="evenodd" class="${i===sel?'on':''}"/>`).join('')}</svg>`}
 function exView(id){
   mode='ex'; cur=id?byId[id]:null;
   $('figT').textContent='Minh họa 3D · góc nhìn phía trước'; $('figN').textContent=cur?cur.name:'';
-  $('layer').innerHTML=dots(id); spot(null); lens(cur);
+  $('layer').innerHTML=hitSvg(id)+dots(id); spot(null); lens(cur);
   $('figHint').textContent=cur?cur.name:'Chạm một cơ quan để khám phá';
   if(id && !st.seen.includes(id)){st.seen.push(id);save();paintProg(); if(st.seen.length===O.length){S.done();HV.send('score',{game:'ban-do-co-the',part:'kham-pha',score:O.length})}}
   const chips=`<div class="chips">${O.map(o=>`<button data-o="${o.id}" class="${o.id===id?'on':st.seen.includes(o.id)?'seen':''}">${o.name}${st.seen.includes(o.id)?' ✓':''}</button>`).join('')}</div>`;
@@ -398,7 +433,7 @@ function exView(id){
     <div class="rw"><b>Dưỡng tại nhà</b><span>${o.home}${o.warn?`<div class="warn"><b>Lưu ý:</b> ${o.warn}</div>`:''}</span></div>
     <div class="rw"><b>Đi khám khi</b><span>${o.doc}</span></div>
    </div></details>
-   <div class="qz"><h3>${esc(q.t)}</h3><div class="ops" id="qOps">${shuffleIdx(q.o.length).map(i=>`<button class="op" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="qFb"></div></div>
+   <div class="qz quiz"><div class="qzh"><span>🎯 Trắc nghiệm nhanh</span><em>Chọn 1 đáp án đúng</em></div><h3><small>Câu hỏi</small>${esc(q.t)}</h3><div class="ops" id="qOps">${shuffleIdx(q.o.length).map(i=>`<button class="op" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="qFb"></div></div>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn out" id="prev">← ${O[(O.indexOf(o)+O.length-1)%O.length].name}</button><button class="btn" id="next">${O[(O.indexOf(o)+1)%O.length].name} →</button></div>`;
   $('qOps').onclick=e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.i;
     $('qOps').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
@@ -610,9 +645,12 @@ function dlEnd(){
 
 /* ---------- tabs & events ---------- */
 let mode='ex';
+$('map').classList.add('ex');
+$('map').addEventListener('mouseover',e=>{const h=e.target.closest('.hit [data-o]');$('layer').querySelectorAll('.dot.hov').forEach(d=>d.classList.remove('hov'));if(h)$('layer').querySelectorAll(`.dot[data-o=${h.dataset.o}]`).forEach(d=>d.classList.add('hov'))});
 let SUB=HV.get('bm_sub','pl');
 function setTab(t){
   if(t==='bt')t=SUB;
+  $('map').classList.toggle('ex',t==='ex');
   const g=['mm','pl','dl'].includes(t)?'bt':t; if(g==='bt'){SUB=t;HV.set('bm_sub',t)}
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===g));
   $('btnav').hidden=g!=='bt'; $('btnav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sub===t));
