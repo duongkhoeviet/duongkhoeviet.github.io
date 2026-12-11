@@ -220,6 +220,15 @@ body{background:#F6F0E8}
 .op:hover:not(:disabled)::before{background:var(--wine);color:#fff;border-color:var(--wine)}
 .op.ok::before{background:#2E9D5F;color:#fff;border-color:#2E9D5F}
 .op.no::before{background:#C0392B;color:#fff;border-color:#C0392B}
+
+/* phóng vùng: ảnh to ra nhưng chấm, nhãn giữ nguyên cỡ nhỏ gọn (như trang mẫu) */
+.mapbox{position:relative}
+.mapbox>.side{z-index:4}
+.map{--zs:1}
+.map[data-z=nguc]{--zs:1.9}.map[data-z=bung]{--zs:1.7}.map[data-z=chau]{--zs:1.9}
+.map .dot,.map .slot,.map .rip{scale:calc(1/var(--zs))}
+.cut .ol{vector-effect:non-scaling-stroke}
+.map .zone span{scale:calc(1/var(--zs));transform-origin:left center}
 </style>
 </head>
 <body>
@@ -257,10 +266,9 @@ body{background:#F6F0E8}
     <div class="stage">
       <div class="figc">
         <div class="figh"><span id="figT">Minh họa 3D · góc nhìn phía trước</span><span id="figN"></span><select id="zoom" aria-label="Chọn vùng xem"><option value="all">Toàn cảnh</option><option value="nguc">Vùng ngực</option><option value="bung">Vùng bụng</option><option value="chau">Vùng chậu</option></select></div>
-        <div class="mapbox"><div class="map" id="map">
+        <div class="mapbox"><span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span><div class="map" id="map">
           <img src="img/co-the-3d.jpg" alt="Minh họa 3D các cơ quan trong lồng ngực, ổ bụng và vùng chậu, nhìn từ phía trước" width="720" height="1279">
           <div class="spot" id="spot"></div>
-          <span class="side" style="left:10px">Phải cơ thể</span><span class="side" style="right:10px">Trái cơ thể</span>
           <div id="layer"></div>
         </div></div>
         <div class="figf"><span id="figHint">Chạm một cơ quan để khám phá</span><button class="chip" id="figAll">Xem toàn bộ</button></div>
