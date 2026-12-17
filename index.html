@@ -3012,7 +3012,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     <h2 class="fb-h">Sáu Tuần Đầu Sau Sinh</h2>
     <div class="fb-stage"><div class="fb-book"></div>
       <button class="fb-nav fb-prev" type="button" aria-label="Trang trước">‹</button><button class="fb-nav fb-next" type="button" aria-label="Trang sau">›</button></div>
-    <div class="fb-bar"><span class="fb-num">1 / 26</span><button class="fb-zoom" type="button" aria-label="Phóng to trang">🔍 Phóng to</button><input class="fb-range" type="range" min="1" max="26" value="1" aria-label="Chọn trang"><a class="fb-dl" href="files/sau-tuan-dau-sau-sinh.pdf" download data-dl="Sau-tuan-dau-sau-sinh-Duong-Khoe-Viet.pdf">Tải PDF ↓</a></div>
+    <div class="fb-bar"><span class="fb-num">1 / 36</span><button class="fb-zoom" type="button" aria-label="Phóng to trang">🔍 Phóng to</button><input class="fb-range" type="range" min="1" max="36" value="1" aria-label="Chọn trang"><a class="fb-dl" href="files/sau-tuan-dau-sau-sinh.pdf" download data-dl="Sau-tuan-dau-sau-sinh-Duong-Khoe-Viet.pdf">Tải PDF ↓</a></div>
     <p class="fb-tip">Vuốt để lật · Chạm 2 lần hoặc bấm 🔍 để phóng to · Đọc ngay trên web, không cần tải về</p>
   </div>
 </div>
@@ -3879,7 +3879,7 @@ function init(w){
  function render(){book.innerHTML='';
   if(spread){var L=left(cur);book.appendChild(pageEl(L,'l'+(L<1?'':'')));book.appendChild(pageEl(L+1,'r'))}
   else book.appendChild(pageEl(cur,'solo'));
-  var shown=spread?Math.min(Math.max(left(cur),1),N):cur;num.textContent=shown+' / '+N;w.dataset.cur=shown;w.dataset.N=N;rng.value=shown;
+  var shown=spread?Math.min(Math.max(left(cur),1),N):cur;num.textContent=shown+' / '+N;rng.max=N;w.dataset.cur=shown;w.dataset.N=N;rng.value=shown;
   prev.disabled=spread?left(cur)<=0:cur<=1;next.disabled=spread?left(cur)+1>=N:cur>=N;
   for(var k=1;k<=3;k++){var p=cur+k;if(p<=n){var im=new Image();im.src=src(id,p)}}}
  function go(dir){if(busy)return;var step=spread?2:1,tgt=spread?left(cur)+dir*2:cur+dir;
