@@ -37,8 +37,15 @@ h1,h2,h3{margin:0;line-height:1.15}
 /* body stage */
 .stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:900/1125;max-height:76vh;margin:0 auto;width:100%;max-width:520px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px var(--line);background:#191226}
 @media(max-width:820px){.stage{max-height:none;max-width:280px;transition:max-width .4s}.app.big .stage{max-width:400px}}
-.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .6s}
-.stage.dim>img{filter:brightness(.72) saturate(.9)}
+.stage{perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.spin.drag{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:28px}
+.face.ff{transform:rotateY(180deg)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .6s;pointer-events:none}
+.stage.dim .face img{filter:brightness(.72) saturate(.9)}
+.stage.noback .face.fb{display:none}.stage.noback .face.ff{transform:none}
+.rot{position:absolute;right:12px;bottom:12px;z-index:6;border:1px solid var(--gold);background:rgba(18,12,26,.78);color:var(--gold2);border-radius:99px;padding:7px 13px;font:700 12.5px/1 var(--f)}
 .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(18,12,26,.65));pointer-events:none}
 .hs{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;z-index:3;-webkit-tap-highlight-color:transparent}
 .hs i{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,168,.9),rgba(255,138,61,.55) 45%,rgba(255,138,61,0) 72%);opacity:.35;transition:opacity .3s,transform .3s;animation:breathe 2.6s ease-in-out infinite}
@@ -147,23 +154,43 @@ h1,h2,h3{margin:0;line-height:1.15}
 
 <main class="app" id="app">
   <div class="stage" id="stage">
-    <img src="img/bdm/than.jpg" alt="Hình cơ thể người mẹ, các chỗ hay mỏi phát sáng" width="900" height="1125">
-    <button class="hs" data-a="ngu" style="left:50%;top:10.5%" aria-label="Khó ngủ"><i></i></button>
-    <button class="hs" data-a="vai" style="left:43.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
-    <button class="hs" data-a="vai" style="left:56.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
-    <button class="hs" data-a="lung" style="left:44.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
-    <button class="hs" data-a="lung" style="left:55.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
-    <button class="hs" data-a="tay" style="left:35.4%;top:56%" aria-label="Cổ tay"><i></i></button>
-    <button class="hs" data-a="tay" style="left:64.4%;top:56%" aria-label="Cổ tay"><i></i></button>
-    <button class="hs" data-a="chan" style="left:44.6%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
-    <button class="hs" data-a="chan" style="left:55.4%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
-    <span class="chip" data-c="ngu" style="left:50%;top:2.5%">Giấc ngủ</span>
-    <span class="chip" data-c="vai" style="left:76%;top:20%">Cổ vai</span>
-    <span class="chip" data-c="lung" style="left:50%;top:50.5%">Thắt lưng</span>
-    <span class="chip" data-c="tay" style="left:80%;top:60%">Cổ tay</span>
-    <span class="chip" data-c="chan" style="left:50%;top:83%">Bàn chân</span>
+    <div class="spin" id="spin">
+      <div class="face fb"><img src="img/bdm/than-sau.jpg" alt="Hình cơ thể người mẹ nhìn từ phía sau, các chỗ hay mỏi phát sáng" width="900" height="1125" draggable="false">
+        <button class="hs" data-a="ngu" style="left:50%;top:9%" aria-label="Khó ngủ"><i></i></button>
+        <button class="hs" data-a="vai" style="left:43.5%;top:22.5%" aria-label="Cổ vai"><i></i></button>
+        <button class="hs" data-a="vai" style="left:56.5%;top:22.5%" aria-label="Cổ vai"><i></i></button>
+        <button class="hs" data-a="lung" style="left:46%;top:45%" aria-label="Lưng, thắt lưng"><i></i></button>
+        <button class="hs" data-a="lung" style="left:54%;top:45%" aria-label="Lưng, thắt lưng"><i></i></button>
+        <button class="hs" data-a="tay" style="left:35.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+        <button class="hs" data-a="tay" style="left:64.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+        <button class="hs" data-a="chan" style="left:44.6%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+        <button class="hs" data-a="chan" style="left:55.4%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+        <span class="chip" data-c="ngu" style="left:50%;top:1.8%">Giấc ngủ</span>
+        <span class="chip" data-c="vai" style="left:76%;top:20%">Cổ vai</span>
+        <span class="chip" data-c="lung" style="left:50%;top:50.5%">Thắt lưng</span>
+        <span class="chip" data-c="tay" style="left:80%;top:60%">Cổ tay</span>
+        <span class="chip" data-c="chan" style="left:50%;top:83%">Bàn chân</span>
+      </div>
+      <div class="face ff"><img src="img/bdm/than.jpg" alt="Hình cơ thể người mẹ nhìn từ phía trước" width="900" height="1125" draggable="false">
+        <button class="hs" data-a="ngu" style="left:50%;top:10.5%" aria-label="Khó ngủ"><i></i></button>
+        <button class="hs" data-a="vai" style="left:43.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
+        <button class="hs" data-a="vai" style="left:56.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
+        <button class="hs" data-a="lung" style="left:44.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
+        <button class="hs" data-a="lung" style="left:55.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
+        <button class="hs" data-a="tay" style="left:35.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+        <button class="hs" data-a="tay" style="left:64.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+        <button class="hs" data-a="chan" style="left:44.6%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+        <button class="hs" data-a="chan" style="left:55.4%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+        <span class="chip" data-c="ngu" style="left:50%;top:1.8%">Giấc ngủ</span>
+        <span class="chip" data-c="vai" style="left:76%;top:20%">Cổ vai</span>
+        <span class="chip" data-c="lung" style="left:50%;top:50.5%">Thắt lưng</span>
+        <span class="chip" data-c="tay" style="left:80%;top:60%">Cổ tay</span>
+        <span class="chip" data-c="chan" style="left:50%;top:83%">Bàn chân</span>
+      </div>
+    </div>
     <div class="scan"></div>
     <div class="st-who" id="who"></div>
+    <button class="rot" id="rot" type="button" hidden>↻ Xoay</button>
   </div>
   <section class="panel" id="panel" aria-live="polite"></section>
 </main>
@@ -255,7 +282,7 @@ var WHEN={sang:'Mỏi ngay từ sáng: cơ thể cần được nghỉ trọn h�
 var HAB={bop:'Bóp mạnh thường đã lúc đó, nhưng rồi mỏi lại nhanh. Thử 30 giây bên dưới, bạn sẽ thấy khác.',nho:'Được người nhà bóp là quý lắm. Những bài dưới đây cả nhà làm cho nhau được.',chiu:'Bạn đã gồng đủ lâu rồi. Vài phút mỗi tối là đủ để bắt đầu.',chua:'Không sao cả, bắt đầu từ 30 giây bên dưới nha.'};
 var Q=[
  {k:'stage',q:'Bạn đang ở giai đoạn nào?',o:[['bau','Đang mang bầu'],['moi','Mới sinh','dưới 6 tuần'],['nho','Con nhỏ','6 tuần đến 3 tuổi'],['lon','Con đã lớn']]},
- {k:'areas',q:'Chỗ nào bạn hay mỏi nhất?',n:'Chạm vào chỗ phát sáng trên cơ thể, hoặc chọn bên dưới. Tối đa 2 chỗ.',multi:2,o:[['vai','Cổ vai'],['tay','Cổ tay, bàn tay'],['lung','Lưng, thắt lưng'],['chan','Bàn chân, cổ chân'],['ngu','Khó ngủ, ngủ không sâu']]},
+ {k:'areas',q:'Chỗ nào bạn hay mỏi nhất?',n:'Chạm vào chỗ phát sáng trên cơ thể (vuốt ngang để xoay), hoặc chọn bên dưới. Tối đa 2 chỗ.',multi:2,o:[['vai','Cổ vai'],['tay','Cổ tay, bàn tay'],['lung','Lưng, thắt lưng'],['chan','Bàn chân, cổ chân'],['ngu','Khó ngủ, ngủ không sâu']]},
  {k:'work',q:'Việc nào bạn làm nhiều nhất trong ngày?',o:[['be','Bế, ẵm con'],['bu','Cho con bú'],['nau','Đứng nấu ăn, dọn nhà'],['ngoi','Ngồi máy tính, điện thoại'],['di','Đi lại, chạy việc cả ngày']]},
  {k:'when',q:'Mỏi thường đến lúc nào?',o:[['sang','Sáng ngủ dậy'],['cuoi','Cuối ngày'],['sau','Sau khi bế con lâu'],['luon','Gần như lúc nào cũng có']]},
  {k:'habit',q:'Khi mỏi, bạn thường làm gì?',o:[['bop','Bóp mạnh cho đã'],['nho','Nhờ người nhà bóp'],['chiu','Cố chịu, để tự hết'],['chua','Chưa biết làm gì']]}
@@ -321,6 +348,17 @@ document.querySelectorAll('.hs').forEach(function(b){b.addEventListener('click',
 $('again').onclick=function(){S={step:0,stage:null,areas:[],work:null,when:null,habit:null,name:S.name};$('cardimg').hidden=true;$('savehint').hidden=true;$('share').hidden=true;resetT();show();window.scrollTo({top:0,behavior:'smooth'})};
 $('nm').oninput=function(e){S.name=e.target.value.trim();if(S.step>Q.length)$('mapk').textContent='Bản đồ mỏi của '+(S.name||'bạn')+' · '+STAGE[S.stage].t};
 
+/* rotate */
+var spin=$('spin'),ang=0,drag=null,moved=false;
+function setA(a,anim){spin.classList.toggle('drag',!anim);spin.style.transform='rotateY('+a+'deg)'}
+function backOK(){return !stage.classList.contains('noback')}
+var tb=new Image();tb.onload=function(){$('rot').hidden=false};tb.onerror=function(){stage.classList.add('noback')};tb.src='img/bdm/than-sau.jpg';
+stage.addEventListener('pointerdown',function(e){if(!backOK())return;drag={x:e.clientX,a:ang};moved=false});
+window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>8)moved=true;if(moved)setA(drag.a+dx*0.6,false)});
+window.addEventListener('pointerup',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(moved){ang=Math.round((drag.a+dx*0.6)/180)*180;setA(ang,true)}drag=null});
+stage.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+$('rot').onclick=function(e){e.stopPropagation();ang+=180;setA(ang,true)};
+
 /* 30s try */
 var tt=null;
 function resetT(){clearInterval(tt);tt=null;$('dial').style.setProperty('--p',0);$('dialn').textContent='15';$('tstep').innerHTML='Lần 1: <b>ấn bằng sức tay</b>, như cách bạn vẫn bóp.<small>Bấm bắt đầu khi đã đặt tay vào chỗ.</small>';$('trow').hidden=false;$('tfb').hidden=true;$('tsay').hidden=true}
@@ -343,11 +381,11 @@ $('mk').onclick=async function(){
  var cv=$('cv'),c=cv.getContext('2d'),st=STAGE[S.stage];
  try{await document.fonts.ready}catch(e){}
  var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2A1020');g.addColorStop(1,'#120C1A');c.fillStyle=g;c.fillRect(0,0,1080,1350);
- var body=await loadImg('img/bdm/than.jpg');
+ var showBack=backOK()&&(((Math.round(ang/180)%2)+2)%2===0);var body=await loadImg(showBack?'img/bdm/than-sau.jpg':'img/bdm/than.jpg');var face=document.querySelector(showBack?'.face.fb':'.face.ff');
  function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
  if(body){c.save();rr(48,150,460,575,32);c.clip();c.drawImage(body,48,150,460,575);c.restore()}
  var zx=48;for(var zi=0;zi<S.areas.length;zi++){var m=IMG[S.areas[zi]];if(m[2])continue;var zim=await loadImg(m[0]);if(!zim)continue;var sz=Math.min(zim.width,zim.height);c.save();rr(zx,750,220,220,24);c.clip();c.drawImage(zim,(zim.width-sz)/2,(zim.height-sz)/2,sz,sz,zx,750,220,220);c.restore();c.fillStyle='rgba(12,8,18,.75)';c.fillRect(zx,925,220,45);c.fillStyle='#FFE2A8';c.font='700 22px "Be Vietnam Pro"';c.fillText(AREA[S.areas[zi]],zx+14,956);zx+=240}
- document.querySelectorAll('.hs').forEach(function(b){if(S.areas.indexOf(b.dataset.a)<0)return;var x=48+460*parseFloat(b.style.left)/100,y=150+575*parseFloat(b.style.top)/100;var rg=c.createRadialGradient(x,y,0,x,y,46);rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.3,'rgba(255,170,80,.9)');rg.addColorStop(1,'rgba(255,110,40,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,46,0,7);c.fill()});
+ face.querySelectorAll('.hs').forEach(function(b){if(S.areas.indexOf(b.dataset.a)<0)return;var x=48+460*parseFloat(b.style.left)/100,y=150+575*parseFloat(b.style.top)/100;var rg=c.createRadialGradient(x,y,0,x,y,46);rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.3,'rgba(255,170,80,.9)');rg.addColorStop(1,'rgba(255,110,40,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,46,0,7);c.fill()});
  c.fillStyle='#F7C06A';c.font='700 26px "Be Vietnam Pro"';c.fillText('BÍCH THẢO · DƯỠNG KHỎE VIỆT',48,92);
  c.fillStyle='#FFF3E6';c.font='700 64px "Playfair Display"';c.fillText('Bản đồ mỏi',548,220);
  c.fillStyle='#F7C06A';c.font='600 30px "Be Vietnam Pro"';c.fillText('của '+(S.name||'bạn'),548,268);
