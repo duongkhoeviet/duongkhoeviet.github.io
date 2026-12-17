@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bạn đang mỏi ở đâu? · Bản đồ mỏi · Bích Thảo · Dưỡng Khỏe Việt</title>
+<meta name="description" content="Trắc nghiệm 1 phút: chạm vào chỗ hay mỏi trên cơ thể, nhận Bản đồ mỏi của riêng bạn và thử ngay bài chạm 30 giây. Quà tặng từ Bích Thảo · Dưỡng Khỏe Việt.">
+<meta property="og:title" content="Bạn đang mỏi ở đâu? Nhận Bản đồ mỏi của riêng bạn">
+<meta property="og:description" content="5 câu, 1 phút. Dành cho mẹ đang bầu, mới sinh, con nhỏ hay con đã lớn. Quà tặng từ Bích Thảo.">
+<meta property="og:image" content="https://duongkhoeviet.com/img/bdm/og-ban-do-moi.jpg">
+<meta property="og:url" content="https://duongkhoeviet.com/ban-do-moi.html">
+<meta name="theme-color" content="#120C1A">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{--bg:#120C1A;--bg2:#1C1222;--ink:#FFF3E6;--soft:#CDB8B0;--dim:#9C8790;--gold:#F7C06A;--gold2:#FFE2A8;--ember:#FF8A3D;--wine:#8E2416;--line:rgba(247,192,106,.22);--card:rgba(255,240,225,.05);--f:"Be Vietnam Pro",system-ui,sans-serif;--d:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 85% 5%,rgba(255,138,61,.18),transparent 70%),radial-gradient(50% 40% at 0% 60%,rgba(142,36,22,.35),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(247,192,106,.10),transparent 70%),var(--bg)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.15}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:rgba(18,12,26,.7);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:34px;height:34px;filter:brightness(0) saturate(100%) invert(80%) sepia(41%) saturate(640%) hue-rotate(338deg) brightness(101%)}
+.brand b{display:block;font:700 15px/1.1 var(--f);letter-spacing:.14em}
+.brand span{display:block;font:600 10.5px/1.2 var(--f);letter-spacing:.22em;color:var(--gold);margin-top:3px}
+.top .pill{font-size:12.5px;font-weight:700;color:#2A0F08;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:7px 13px;border-radius:99px;white-space:nowrap}
+
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,60px);max-width:1200px;margin:0 auto;padding:clamp(18px,4vw,46px) max(5vw,16px) 30px;align-items:center}
+@media(max-width:820px){.app{grid-template-columns:1fr;padding-top:14px}}
+
+/* body stage */
+.stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:900/1125;max-height:76vh;margin:0 auto;width:100%;max-width:520px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px var(--line);background:#191226}
+@media(max-width:820px){.stage{max-height:none;max-width:280px;transition:max-width .4s}.app.big .stage{max-width:400px}}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .6s}
+.stage.dim>img{filter:brightness(.72) saturate(.9)}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(18,12,26,.65));pointer-events:none}
+.hs{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;z-index:3;-webkit-tap-highlight-color:transparent}
+.hs i{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,168,.9),rgba(255,138,61,.55) 45%,rgba(255,138,61,0) 72%);opacity:.35;transition:opacity .3s,transform .3s;animation:breathe 2.6s ease-in-out infinite}
+.hs:before{content:"";position:absolute;inset:30%;border-radius:50%;border:1.5px solid rgba(255,226,168,.55);opacity:.6;animation:ring 2.6s ease-out infinite}
+.hs.on i{opacity:1;inset:-6%;background:radial-gradient(circle,#FFF4D6 0%,rgba(255,170,80,.95) 22%,rgba(255,110,40,.55) 48%,rgba(255,110,40,0) 72%);animation:burn 1.6s ease-in-out infinite}
+.hs.on:before{border-color:var(--gold2);opacity:1}
+.hs.quiet i,.hs.quiet:before{opacity:.12;animation:none}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.6}}
+@keyframes burn{50%{transform:scale(1.12);filter:brightness(1.2)}}
+@keyframes ring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.chip{position:absolute;z-index:4;transform:translate(-50%,0);padding:4px 10px;border-radius:99px;background:rgba(18,12,26,.82);border:1px solid var(--gold);color:var(--gold2);font:700 11.5px/1.3 var(--f);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.chip.on{opacity:1}
+.scan{position:absolute;left:0;right:0;height:2px;top:0;z-index:5;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 24px 8px rgba(255,170,80,.45);opacity:0}
+.scanning .scan{opacity:1;animation:scan 2.2s ease-in-out}
+@keyframes scan{from{top:3%}to{top:97%}}
+.st-who{position:absolute;left:16px;bottom:14px;z-index:4;font:600 13px/1.3 var(--f);color:var(--gold2)}
+
+/* panel */
+.panel{display:flex;flex-direction:column;gap:16px}
+.view{display:flex;flex-direction:column;gap:16px;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.kick{font:700 12.5px/1.3 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.panel h1{font:700 clamp(38px,6vw,64px)/1.05 var(--d);background:linear-gradient(100deg,#FFF3E0 15%,var(--gold) 45%,#FFF6E6 60%,#F0A94C 85%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 7s ease-in-out infinite}
+@keyframes shine{50%{background-position:100% 0}}
+.panel h2{font:700 clamp(25px,3.6vw,36px)/1.2 var(--d);color:var(--ink)}
+.lead{font-size:17.5px;color:var(--soft);margin:0;max-width:56ch}
+.trio{display:flex;gap:10px;flex-wrap:wrap}
+.trio span{padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.trio b{color:var(--gold2);font-size:18px;margin-right:4px}
+.go{align-self:flex-start;border:0;border-radius:99px;padding:15px 30px;min-height:52px;font:800 17px/1 var(--f);color:#2A0F08;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,#E99A3E);box-shadow:0 14px 34px -12px rgba(247,160,70,.8);position:relative;overflow:hidden}
+.go:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.go:disabled{opacity:.35;cursor:default}.go:disabled:after{display:none}
+.note{font-size:14px;color:var(--dim);margin:0}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--gold));transition:width .45s}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);transition:all .2s;font-size:16px}
+.opt:hover{border-color:rgba(247,192,106,.55)}
+.opt:active{transform:scale(.985)}
+.opt b{width:22px;height:22px;border-radius:50%;border:2px solid rgba(247,192,106,.5);flex:none;transition:all .2s}
+.opt[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,138,61,.20),rgba(247,192,106,.10));box-shadow:0 0 0 1px var(--gold) inset}
+.opt[aria-pressed=true] b{background:radial-gradient(circle,#FFF4D6 25%,var(--gold) 30%);border-color:var(--gold)}
+.opt small{display:block;color:var(--dim);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;color:var(--dim);min-height:44px;padding:0 6px}
+
+/* results */
+.res{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px) 50px;display:grid;gap:18px}
+.res[hidden]{display:none}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.box{border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(255,240,225,.07),rgba(255,240,225,.02));border:1px solid var(--line);position:relative;overflow:hidden}
+.box h3{font:700 22px/1.25 var(--d);margin-bottom:10px;color:var(--gold2)}
+.box p{margin:0 0 10px;color:var(--soft)}
+.box .k{font:700 11.5px/1.3 var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--ember);margin-bottom:6px}
+.zoom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:6px}
+.zoom figure{margin:0;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:1;background:#191226 center/cover no-repeat;box-shadow:0 0 0 1px var(--line)}
+.zoom figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(12,8,18,.92));font:700 15px/1.3 var(--f);color:var(--gold2)}
+.zoom figcaption span{display:block;font:400 13px/1.45 var(--f);color:var(--soft);margin-top:3px}
+.hero-res{background:radial-gradient(70% 80% at 100% 0%,rgba(255,138,61,.25),transparent 60%),linear-gradient(150deg,#3A1210,#1C1222)}
+.hero-res h2{font:700 clamp(26px,4vw,40px)/1.15 var(--d);margin:4px 0 8px}
+.hero-res h2 em{font-style:normal;color:var(--gold)}
+.tryb{background:radial-gradient(80% 90% at 0% 0%,rgba(247,192,106,.18),transparent 60%),linear-gradient(160deg,#2B1620,#1A1220)}
+.timer{display:flex;align-items:center;gap:18px;margin:12px 0}
+.dial{--p:0;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative}
+.dial:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#1E1424}
+.dial b{position:relative;font:700 28px/1 var(--d);color:var(--gold2)}
+.tstep{font-size:16.5px;color:var(--ink)}
+.tstep small{display:block;color:var(--dim);font-size:13.5px;margin-top:4px}
+.fb3{display:flex;gap:8px;flex-wrap:wrap}
+.fb3 button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px}
+.fb3 button:hover{border-color:var(--gold)}
+.say{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(247,192,106,.08);color:var(--ink)}
+.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#191226 url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
+.clip:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,12,26,.25),rgba(18,12,26,.75))}
+.clip div{position:relative;padding:14px}
+.clip b{display:block;font:700 20px/1.3 var(--d);color:var(--gold2)}
+.clip span{font-size:13.5px;color:var(--soft)}
+.play{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;background:rgba(247,192,106,.92);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(247,192,106,.18)}
+.play:after{content:"";border-left:16px solid #2A0F08;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(247,192,106,.14)}
+.tips li b{display:block;color:var(--gold2);margin-bottom:3px}
+.tips li span{color:var(--soft);font-size:15px}
+.warn{border-color:rgba(255,120,90,.55);background:linear-gradient(160deg,rgba(255,90,60,.10),rgba(255,240,225,.02))}
+.warn h3{color:#FFB199}
+.warn ul{margin:0;padding-left:20px;color:var(--ink)}.warn li{margin:5px 0}
+.name{width:100%;min-height:50px;font:16px var(--f);border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);padding:10px 14px}
+.cardimg{width:100%;border-radius:16px;display:block;margin-top:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.zalo{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 22px;border-radius:99px;background:linear-gradient(135deg,#1E88FF,#0A5ED7);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 30px -12px rgba(30,136,255,.8)}
+.seats{display:flex;gap:4px;margin:10px 0 4px}
+.seats i{width:12px;height:12px;border-radius:3px;background:var(--gold);opacity:.9}
+.seats i.off{background:rgba(255,255,255,.12)}
+.who-t{display:flex;gap:12px;align-items:center;margin-top:12px}
+.who-t img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.who-t p{margin:0;font-size:14px;color:var(--soft)}.who-t b{color:var(--ink);display:block}
+.gift6{background:linear-gradient(135deg,rgba(247,192,106,.16),rgba(142,36,22,.25))}
+.ghost{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-weight:700;background:none}
+.foot{text-align:center;font-size:13px;color:var(--dim);padding:26px 16px 44px;border-top:1px solid var(--line);line-height:1.7}
+.foot a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="img/logo.png" alt=""><div><b>BÍCH THẢO</b><span>DƯỠNG KHỎE VIỆT</span></div></a><span class="pill">Quà tặng · 1 phút</span></header>
+
+<main class="app" id="app">
+  <div class="stage" id="stage">
+    <img src="img/bdm/than.jpg" alt="Hình cơ thể người mẹ, các chỗ hay mỏi phát sáng" width="900" height="1125">
+    <button class="hs" data-a="ngu" style="left:50%;top:10.5%" aria-label="Khó ngủ"><i></i></button>
+    <button class="hs" data-a="vai" style="left:43.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
+    <button class="hs" data-a="vai" style="left:56.5%;top:23.5%" aria-label="Cổ vai"><i></i></button>
+    <button class="hs" data-a="lung" style="left:44.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
+    <button class="hs" data-a="lung" style="left:55.5%;top:46%" aria-label="Lưng, thắt lưng"><i></i></button>
+    <button class="hs" data-a="tay" style="left:35.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+    <button class="hs" data-a="tay" style="left:64.4%;top:56%" aria-label="Cổ tay"><i></i></button>
+    <button class="hs" data-a="chan" style="left:44.6%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+    <button class="hs" data-a="chan" style="left:55.4%;top:92%" aria-label="Bàn chân, cổ chân"><i></i></button>
+    <span class="chip" data-c="ngu" style="left:50%;top:2.5%">Giấc ngủ</span>
+    <span class="chip" data-c="vai" style="left:76%;top:20%">Cổ vai</span>
+    <span class="chip" data-c="lung" style="left:50%;top:50.5%">Thắt lưng</span>
+    <span class="chip" data-c="tay" style="left:80%;top:60%">Cổ tay</span>
+    <span class="chip" data-c="chan" style="left:50%;top:83%">Bàn chân</span>
+    <div class="scan"></div>
+    <div class="st-who" id="who"></div>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="res" id="res" hidden>
+  <div class="box hero-res" id="mapbox">
+    <div class="k" id="mapk"></div>
+    <h2 id="maph"></h2>
+    <p id="why"></p>
+    <p id="extra" style="color:var(--gold2)"></p>
+    <div class="zoom" id="zoom"></div>
+  </div>
+
+  <div class="g2">
+    <div class="box tryb" id="try">
+      <div class="k">Thử ngay · 30 giây</div>
+      <h3>Sức tay hay trọng lượng?</h3>
+      <p>Đặt một bàn chân lên đùi bên kia, hoặc đặt tay lên vai đối diện. Làm theo đồng hồ, rồi cho mình biết bạn thấy gì.</p>
+      <div class="timer"><div class="dial" id="dial"><b id="dialn">15</b></div><div class="tstep" id="tstep">Lần 1: <b>ấn bằng sức tay</b>, như cách bạn vẫn bóp.<small>Bấm bắt đầu khi đã đặt tay vào chỗ.</small></div></div>
+      <div class="row" id="trow"><button class="go" id="tgo" type="button">Bắt đầu 30 giây</button></div>
+      <div id="tfb" hidden>
+        <p style="color:var(--ink);margin-top:6px"><b>Hai lần có khác nhau không?</b></p>
+        <div class="fb3"><button type="button" data-f="ro">Khác rõ luôn</button><button type="button" data-f="hoi">Hơi khác</button><button type="button" data-f="chua">Chưa thấy gì</button></div>
+        <div class="say" id="tsay" hidden></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="k">Làm trước · mỗi tối</div>
+      <h3>2 phút cho đôi chân gánh cả nhà</h3>
+      <div class="clip"><div><div class="play"></div><b>Clip Thảo hướng dẫn</b><span>Đang quay, sắp có tại đây</span></div></div>
+      <p>Bàn chân gánh cả cơ thể khi bạn bế con, đứng nấu ăn hay đi chợ. Đây là chỗ dễ tự với tới nhất, và bạn làm được cho chồng, cho ông bà.</p>
+      <p id="habit" style="color:var(--gold2)"></p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="box"><div class="k">Mẹo riêng cho chỗ bạn mỏi</div><h3 id="tiph">Làm ngay hôm nay</h3><ul class="tips" id="tips"></ul><p class="note" style="margin-top:12px">Làm nhẹ, thở chậm. Thấy đau thì dừng lại.</p></div>
+    <div class="box warn"><div class="k" style="color:#FFB199">Luôn nhớ</div><h3>Đi khám ngay khi</h3><ul id="warn"></ul><p class="note" style="margin-top:12px">Bản đồ mỏi để tham khảo, không thay cho khám bệnh. Dưỡng Khỏe Việt không phải cơ sở khám, chữa bệnh.</p></div>
+  </div>
+
+  <div class="box gift6" id="gift6" hidden><div class="k">Quà tặng thêm cho mẹ mới sinh</div><h3>Sổ tay Sáu Tuần Đầu Sau Sinh</h3><p>36 trang trả lời những câu mẹ hay hỏi nhất trong sáu tuần đầu, kèm dấu hiệu cần đi khám. Đọc lật trang ngay trên điện thoại.</p><a class="ghost" href="./#doc-6tuan">Đọc sổ tay →</a></div>
+
+  <div class="g2">
+    <div class="box">
+      <div class="k">Lưu lại</div>
+      <h3>Tấm bản đồ của riêng bạn</h3>
+      <label for="nm" class="note">Tên in lên bản đồ (không bắt buộc)</label>
+      <input id="nm" class="name" maxlength="22" placeholder="Ví dụ: Lan" autocomplete="off">
+      <div class="row" style="margin-top:12px"><button class="go" id="mk" type="button">Tạo ảnh bản đồ</button><button class="ghost" id="share" type="button" hidden>Gửi cho bạn</button></div>
+      <img id="cardimg" class="cardimg" alt="Ảnh Bản đồ mỏi của bạn" hidden>
+      <p class="note" id="savehint" hidden style="margin-top:8px">Nhấn giữ vào ảnh để lưu, hoặc gửi cho chồng xem nha.</p>
+    </div>
+    <div class="box" style="border-color:rgba(247,192,106,.5)">
+      <div class="k">Sửa riêng cho bạn</div>
+      <h3>Gửi Thảo clip 10 giây bạn làm thử</h3>
+      <p>Quay 10 giây lúc bạn làm, thấy rõ tay và chỗ chạm. Thảo xem và gửi lời nhắn thoại sửa riêng cho bạn trong 3 ngày.</p>
+      <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="note">Mỗi tuần Thảo nhận 20 mẹ, vì xem từng clip một.</p>
+      <div class="row" style="margin-top:10px"><a class="zalo" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Gửi clip qua Zalo</a></div>
+      <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
+      <div class="row" style="margin-top:12px"><button class="back" id="again" type="button">↺ Làm lại trắc nghiệm</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">Bích Thảo · Dưỡng Khỏe Việt · <a href="./">duongkhoeviet.com</a> · Zalo 0967 678 787<br>Nội dung để tham khảo, không thay cho khám và điều trị.</footer>
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+(function(){
+var AREA={vai:'Cổ vai',tay:'Cổ tay, bàn tay',lung:'Lưng, thắt lưng',chan:'Bàn chân, cổ chân',ngu:'Khó ngủ, ngủ không sâu'};
+var IMG={vai:['img/bdm/co-vai.jpg','center'],lung:['img/bdm/lung.jpg','center'],chan:['img/bdm/chan.jpg','center'],tay:['img/bdm/than.jpg','35% 56%','320%'],ngu:['img/bdm/co-vai.jpg','50% 20%']};
+var ZCAP={vai:'Cơ cổ vai gồng lên mỗi lần bạn bế, cúi, cho bú.',lung:'Nhóm cơ quanh thắt lưng giữ bạn đứng thẳng cả ngày.',chan:'Bàn chân, cổ chân gánh trọn sức nặng cơ thể.',tay:'Cổ tay chịu lực mỗi lần nâng, đỡ con.',ngu:'Cổ vai căng thì đầu khó thả lỏng để vào giấc.'};
+var TIP={
+ vai:[['Thả vai 3 nhịp','Hít vào, nhún nhẹ vai lên gần tai. Thở ra, thả vai rơi xuống. Làm 3 lần thật chậm.'],['Bàn tay ấm','Xoa hai bàn tay cho ấm, đặt lên vai bên kia, để yên 3 nhịp thở, không bóp.']],
+ tay:[['Xoay cổ tay','Xoay chậm 5 vòng mỗi chiều, biên độ nhỏ, không bẻ mạnh.'],['Ôm cổ tay','Lòng bàn tay này ôm quanh cổ tay kia, giữ ấm 3 nhịp thở rồi đổi bên.']],
+ lung:[['Kê gối sau lưng','Khi ngồi cho bú hay ngồi lâu, kê gối nhỏ sau thắt lưng để lưng được đỡ.'],['Úp tay ấm','Ngồi tựa lưng, úp hai bàn tay ấm lên thắt lưng, thở chậm 5 nhịp.']],
+ chan:[['Bài 2 phút mỗi tối','Làm theo clip của Thảo trước giờ ngủ.'],['Kê chân cao','Lúc ngồi nghỉ, kê chân cao hơn một chút vài phút.']],
+ ngu:[['Thở bụng 5 phút','Nằm, một tay đặt lên bụng. Hít vào bụng phồng nhẹ, thở ra dài hơn hít vào.'],['Tạm cất điện thoại','30 phút trước khi ngủ, để điện thoại xa giường.']]
+};
+var STAGE={
+ bau:{t:'Đang mang bầu',why:'Bụng lớn dần làm trọng tâm cơ thể thay đổi, lưng và bàn chân gánh nhiều hơn ngày thường.',habit:'Với mẹ bầu: chỉ chạm thật nhẹ, không ấn mạnh quanh mắt cá, tránh vùng bụng. Thai kỳ có vấn đề thì hỏi bác sĩ trước.',warn:['Sưng phù đột ngột ở mặt, tay','Nhức đầu dữ dội hoặc mờ mắt','Một bên bắp chân sưng, đỏ, đau','Ra máu','Thai máy ít hơn thường']},
+ moi:{t:'Mới sinh',why:'Cơ thể đang hồi lại sau sinh, trong khi bạn bế con và cho bú nhiều giờ mỗi ngày.',habit:'Mỗi lần cho bú, kê gối để tay và vai không phải gồng. Sinh mổ thì tránh vùng vết mổ.',warn:['Một bên chân sưng, đỏ, nóng hoặc đau','Sốt','Nhức đầu dữ dội','Khó thở hoặc đau ngực','Ra máu nhiều']},
+ nho:{t:'Con nhỏ',why:'Con nặng dần mà bạn vẫn bế, ẵm, cúi người cả ngày, lại ít khi được nghỉ trọn.',habit:'Đổi tay bế con mỗi lần, đừng bế mãi một bên.',warn:['Đau kéo dài hơn 2 tuần không đỡ','Tê bì hoặc đau lan xuống chân, xuống tay','Khớp sưng, nóng']},
+ lon:{t:'Con đã lớn',why:'Bạn chạy việc cả ngày và luôn để mình cuối cùng, mỏi dồn lại thành quen.',habit:'Dành 5 phút trước khi ngủ cho đôi chân của mình.',warn:['Đau kéo dài hơn 2 tuần không đỡ','Tê bì hoặc đau lan','Khớp sưng, nóng']}
+};
+var WORK={be:'Bế, ẵm con nhiều giờ dồn sức xuống vai, cổ tay và bàn chân.',bu:'Ngồi cho bú lâu dễ khiến vai và lưng phải gồng.',nau:'Đứng nấu ăn, dọn nhà lâu làm bàn chân và thắt lưng gánh nhiều.',ngoi:'Ngồi lâu với máy tính, điện thoại làm cổ vai và cổ tay ít được nghỉ.',di:'Đi lại cả ngày làm đôi chân gần như không có lúc nghỉ.'};
+var WHEN={sang:'Mỏi ngay từ sáng: cơ thể cần được nghỉ trọn hơn.',cuoi:'Mỏi dồn về cuối ngày: vài phút trước khi ngủ là lúc hợp nhất.',sau:'Mỏi sau khi bế lâu: đổi tay và nghỉ ngắn giữa chừng sẽ đỡ hơn.',luon:'Mỏi gần như lúc nào cũng có: nếu kéo dài hơn 2 tuần, bạn nên đi khám.'};
+var HAB={bop:'Bóp mạnh thường đã lúc đó, nhưng rồi mỏi lại nhanh. Thử 30 giây bên dưới, bạn sẽ thấy khác.',nho:'Được người nhà bóp là quý lắm. Những bài dưới đây cả nhà làm cho nhau được.',chiu:'Bạn đã gồng đủ lâu rồi. Vài phút mỗi tối là đủ để bắt đầu.',chua:'Không sao cả, bắt đầu từ 30 giây bên dưới nha.'};
+var Q=[
+ {k:'stage',q:'Bạn đang ở giai đoạn nào?',o:[['bau','Đang mang bầu'],['moi','Mới sinh','dưới 6 tuần'],['nho','Con nhỏ','6 tuần đến 3 tuổi'],['lon','Con đã lớn']]},
+ {k:'areas',q:'Chỗ nào bạn hay mỏi nhất?',n:'Chạm vào chỗ phát sáng trên cơ thể, hoặc chọn bên dưới. Tối đa 2 chỗ.',multi:2,o:[['vai','Cổ vai'],['tay','Cổ tay, bàn tay'],['lung','Lưng, thắt lưng'],['chan','Bàn chân, cổ chân'],['ngu','Khó ngủ, ngủ không sâu']]},
+ {k:'work',q:'Việc nào bạn làm nhiều nhất trong ngày?',o:[['be','Bế, ẵm con'],['bu','Cho con bú'],['nau','Đứng nấu ăn, dọn nhà'],['ngoi','Ngồi máy tính, điện thoại'],['di','Đi lại, chạy việc cả ngày']]},
+ {k:'when',q:'Mỏi thường đến lúc nào?',o:[['sang','Sáng ngủ dậy'],['cuoi','Cuối ngày'],['sau','Sau khi bế con lâu'],['luon','Gần như lúc nào cũng có']]},
+ {k:'habit',q:'Khi mỏi, bạn thường làm gì?',o:[['bop','Bóp mạnh cho đã'],['nho','Nhờ người nhà bóp'],['chiu','Cố chịu, để tự hết'],['chua','Chưa biết làm gì']]}
+];
+var S={step:-1,stage:null,areas:[],work:null,when:null,habit:null,name:''};
+function $(i){return document.getElementById(i)}
+var panel=$('panel'),stage=$('stage'),res=$('res'),app=$('app');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function paint(){
+ document.querySelectorAll('.hs').forEach(function(b){var on=S.areas.indexOf(b.dataset.a)>-1;b.classList.toggle('on',on);b.classList.toggle('quiet',!on&&S.step>1)});
+ document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',S.areas.indexOf(c.dataset.c)>-1)});
+ $('who').textContent=S.stage?STAGE[S.stage].t:'';
+ stage.classList.toggle('dim',S.step>=1);
+ app.classList.toggle('big',S.step===1||S.step>Q.length);
+}
+function intro(){
+ panel.innerHTML='<div class="view"><span class="kick">Quà tặng từ Bích Thảo</span><h1>Bạn đang mỏi ở đâu?</h1><p class="lead">Mỗi mẹ mỏi một kiểu. Chạm vào chỗ mỏi trên cơ thể, trả lời 5 câu, bạn nhận <b style="color:#FFE2A8">Bản đồ mỏi của riêng mình</b> và thử ngay bài chạm 30 giây.</p><div class="trio"><span><b>5</b>câu</span><span><b>1</b>phút</span><span><b>1</b>bản đồ riêng</span></div><button class="go" id="start" type="button">Vẽ bản đồ của tôi</button><p class="note">Dành cho mẹ đang bầu, mới sinh, con nhỏ hay con đã lớn. Không cần đăng nhập, không cần số điện thoại.</p></div>';
+ $('start').onclick=function(){S.step=0;show()};
+}
+function question(){
+ var q=Q[S.step],val=S[q.k];
+ function picked(k){return q.multi?val.indexOf(k)>-1:val===k}
+ panel.innerHTML='<div class="view"><div class="bar"><i style="width:'+((S.step+1)/Q.length*100)+'%"></i></div><span class="kick">Câu '+(S.step+1)+' / '+Q.length+'</span><h2>'+q.q+'</h2>'+(q.n?'<p class="note">'+q.n+'</p>':'')+'<div class="opts">'+q.o.map(function(o){return '<button class="opt" type="button" data-k="'+o[0]+'" aria-pressed="'+picked(o[0])+'"><b></b><span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('')+'</div><div class="row">'+(S.step>0?'<button class="back" id="prev" type="button">← Quay lại</button>':'')+(q.multi?'<button class="go" id="next" type="button" '+(val.length?'':'disabled')+'>Tiếp tục</button>':'')+'</div></div>';
+ panel.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(b.dataset.k)}});
+ if($('prev'))$('prev').onclick=function(){S.step--;show()};
+ if($('next'))$('next').onclick=function(){S.step++;show()};
+}
+function pick(k){
+ var q=Q[S.step];
+ if(q.multi){var a=S.areas,i=a.indexOf(k);if(i>-1)a.splice(i,1);else{a.push(k);if(a.length>q.multi)a.shift()}question();paint();return}
+ S[q.k]=k;question();paint();
+ setTimeout(function(){S.step++;show()},280);
+}
+function scan(){
+ panel.innerHTML='<div class="view"><span class="kick">Một chút thôi</span><h2>Đang vẽ bản đồ của bạn…</h2><p class="lead">Ghép giai đoạn, chỗ mỏi và nhịp sinh hoạt của bạn thành một tấm bản đồ riêng.</p></div>';
+ stage.classList.remove('scanning');void stage.offsetWidth;stage.classList.add('scanning');
+ setTimeout(function(){stage.classList.remove('scanning');S.step=Q.length+1;show();setTimeout(function(){$('mapbox').scrollIntoView({behavior:'smooth',block:'start'})},350)},2200);
+}
+function result(){
+ var st=STAGE[S.stage],names=S.areas.map(function(a){return AREA[a]});
+ panel.innerHTML='<div class="view"><span class="kick">Bản đồ đã sẵn sàng</span><h2>Chỗ đang mỏi:<br><span style="color:#F7C06A">'+names.join(' và ')+'</span></h2><p class="lead">Kéo xuống xem vì sao bạn mỏi, thử ngay 30 giây và lưu tấm bản đồ của bạn.</p><button class="go" id="seeres" type="button">Xem bản đồ ↓</button></div>';
+ $('seeres').onclick=function(){$('mapbox').scrollIntoView({behavior:'smooth'})};
+ $('mapk').textContent='Bản đồ mỏi của '+(S.name||'bạn')+' · '+st.t;
+ $('maph').innerHTML='Bạn đang mỏi ở <em>'+esc(names.join(' và ').toLowerCase())+'</em>';
+ $('why').textContent=st.why+' '+WORK[S.work]+' '+WHEN[S.when];
+ var other=S.areas.filter(function(a){return a!=='chan'});
+ $('extra').textContent=HAB[S.habit];
+ $('zoom').innerHTML=S.areas.map(function(a){var m=IMG[a];return '<figure style="background-image:url('+m[0]+');background-position:'+m[1]+(m[2]?';background-size:'+m[2]:'')+'"><figcaption>'+AREA[a]+'<span>'+ZCAP[a]+'</span></figcaption></figure>'}).join('');
+ $('habit').textContent=st.habit;
+ var tips=[];S.areas.forEach(function(a){TIP[a].forEach(function(t){tips.push(t)})});
+ $('tiph').textContent='Cho '+names.join(' và ').toLowerCase();
+ $('tips').innerHTML=tips.map(function(t){return '<li><b>'+t[0]+'</b><span>'+t[1]+'</span></li>'}).join('');
+ $('warn').innerHTML=st.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('');
+ $('gift6').hidden=S.stage!=='moi';
+ res.hidden=false;
+}
+function show(){
+ res.hidden=S.step<=Q.length;
+ if(S.step<0)intro();else if(S.step<Q.length)question();else if(S.step===Q.length)scan();else result();
+ paint();
+}
+document.querySelectorAll('.hs').forEach(function(b){b.addEventListener('click',function(){if(S.step<0){S.step=0;show();return}if(S.step===1)pick(b.dataset.a)})});
+$('again').onclick=function(){S={step:0,stage:null,areas:[],work:null,when:null,habit:null,name:S.name};$('cardimg').hidden=true;$('savehint').hidden=true;$('share').hidden=true;resetT();show();window.scrollTo({top:0,behavior:'smooth'})};
+$('nm').oninput=function(e){S.name=e.target.value.trim();if(S.step>Q.length)$('mapk').textContent='Bản đồ mỏi của '+(S.name||'bạn')+' · '+STAGE[S.stage].t};
+
+/* 30s try */
+var tt=null;
+function resetT(){clearInterval(tt);tt=null;$('dial').style.setProperty('--p',0);$('dialn').textContent='15';$('tstep').innerHTML='Lần 1: <b>ấn bằng sức tay</b>, như cách bạn vẫn bóp.<small>Bấm bắt đầu khi đã đặt tay vào chỗ.</small>';$('trow').hidden=false;$('tfb').hidden=true;$('tsay').hidden=true}
+$('tgo').onclick=function(){
+ $('trow').hidden=true;var t=0,total=30;
+ function tick(){var phase=t<15?1:2,left=phase===1?15-t:30-t;$('dialn').textContent=left;$('dial').style.setProperty('--p',(t%15)/15*100);
+  if(t===0)$('tstep').innerHTML='Lần 1: <b>ấn bằng sức tay</b>. Để ý cảm giác dưới tay.<small>Thở bình thường.</small>';
+  if(t===15)$('tstep').innerHTML='Lần 2: <b>đặt tay lên, chỉ thả nhẹ sức nặng cơ thể xuống</b>. Không gồng tay.<small>Hơi nghiêng người về phía tay, thở chậm.</small>';
+  if(t>=total){clearInterval(tt);$('dial').style.setProperty('--p',100);$('dialn').textContent='✓';$('tstep').innerHTML='Xong rồi. <b>Bạn thấy sao?</b>';$('tfb').hidden=false;return}
+  t++}
+ tick();tt=setInterval(tick,1000);
+};
+var SAY={ro:'Đó chính là "nhẹ mà sâu". Không cần mạnh, chỉ cần đúng cách đặt sức. Phương pháp Chạm Từng Lớp của Thảo bắt đầu từ cảm giác bạn vừa thấy.',hoi:'Vậy là cơ thể bạn đã bắt đầu nhận ra. Thử lại tối nay, thở chậm hơn ở lần 2, bạn sẽ thấy rõ hơn.',chua:'Không sao, lần đầu nhiều mẹ cũng vậy. Quay 10 giây gửi Thảo qua Zalo, Thảo xem bạn đặt tay và sửa riêng cho bạn.'};
+document.querySelectorAll('.fb3 button').forEach(function(b){b.onclick=function(){$('tsay').textContent=SAY[b.dataset.f];$('tsay').hidden=false}});
+
+/* card */
+function loadImg(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+function wrap(c,text,x,y,w,lh){var ws=text.split(' '),line='';for(var i=0;i<ws.length;i++){var t=line?line+' '+ws[i]:ws[i];if(c.measureText(t).width>w&&line){c.fillText(line,x,y);y+=lh;line=ws[i]}else line=t}if(line){c.fillText(line,x,y);y+=lh}return y}
+$('mk').onclick=async function(){
+ var cv=$('cv'),c=cv.getContext('2d'),st=STAGE[S.stage];
+ try{await document.fonts.ready}catch(e){}
+ var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2A1020');g.addColorStop(1,'#120C1A');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+ var body=await loadImg('img/bdm/than.jpg');
+ function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+ if(body){c.save();rr(48,150,460,575,32);c.clip();c.drawImage(body,48,150,460,575);c.restore()}
+ var zx=48;for(var zi=0;zi<S.areas.length;zi++){var m=IMG[S.areas[zi]];if(m[2])continue;var zim=await loadImg(m[0]);if(!zim)continue;var sz=Math.min(zim.width,zim.height);c.save();rr(zx,750,220,220,24);c.clip();c.drawImage(zim,(zim.width-sz)/2,(zim.height-sz)/2,sz,sz,zx,750,220,220);c.restore();c.fillStyle='rgba(12,8,18,.75)';c.fillRect(zx,925,220,45);c.fillStyle='#FFE2A8';c.font='700 22px "Be Vietnam Pro"';c.fillText(AREA[S.areas[zi]],zx+14,956);zx+=240}
+ document.querySelectorAll('.hs').forEach(function(b){if(S.areas.indexOf(b.dataset.a)<0)return;var x=48+460*parseFloat(b.style.left)/100,y=150+575*parseFloat(b.style.top)/100;var rg=c.createRadialGradient(x,y,0,x,y,46);rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.3,'rgba(255,170,80,.9)');rg.addColorStop(1,'rgba(255,110,40,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,46,0,7);c.fill()});
+ c.fillStyle='#F7C06A';c.font='700 26px "Be Vietnam Pro"';c.fillText('BÍCH THẢO · DƯỠNG KHỎE VIỆT',48,92);
+ c.fillStyle='#FFF3E6';c.font='700 64px "Playfair Display"';c.fillText('Bản đồ mỏi',548,220);
+ c.fillStyle='#F7C06A';c.font='600 30px "Be Vietnam Pro"';c.fillText('của '+(S.name||'bạn'),548,268);
+ c.fillStyle='#CDB8B0';c.font='500 26px "Be Vietnam Pro"';c.fillText(st.t,548,308);
+ var y=380;c.fillStyle='#FFE2A8';c.font='700 30px "Be Vietnam Pro"';c.fillText('Chỗ đang mỏi',548,y);y+=48;
+ c.font='600 32px "Be Vietnam Pro"';S.areas.forEach(function(a){c.fillStyle='#FF8A3D';c.beginPath();c.arc(562,y-11,9,0,7);c.fill();c.fillStyle='#FFF3E6';y=wrap(c,AREA[a],584,y,460,42)+8});
+ y+=26;c.fillStyle='#FFE2A8';c.font='700 30px "Be Vietnam Pro"';c.fillText('Làm trước mỗi tối',548,y);y+=46;
+ c.fillStyle='#FFF3E6';c.font='500 27px "Be Vietnam Pro"';y=wrap(c,'2 phút chạm nhẹ cho bàn chân, cổ chân.',548,y,480,38);
+ S.areas.forEach(function(a){if(a!=='chan'){TIP[a].forEach(function(t){c.fillStyle='#FF8A3D';c.fillText('✦',548,y+4);c.fillStyle='#FFF3E6';y=wrap(c,t[0],584,y+4,450,38)})}});
+ y+=20;c.fillStyle='#F7C06A';c.font='italic 600 30px "Playfair Display"';wrap(c,'Nhẹ mà sâu: thả sức nặng, không cần bóp mạnh.',548,Math.max(y,820),480,40);
+ var av=await loadImg('img/ava-thao.jpg');if(av){c.save();c.beginPath();c.arc(588,1110,40,0,7);c.clip();c.drawImage(av,548,1070,80,80);c.restore()}c.fillStyle='#FFF3E6';c.font='700 24px "Be Vietnam Pro"';c.fillText('Bích Thảo',644,1100);c.fillStyle='#CDB8B0';c.font='400 20px "Be Vietnam Pro"';c.fillText('Chạm Từng Lớp · Nhẹ mà sâu',644,1132);
+ c.fillStyle='rgba(247,192,106,.14)';c.fillRect(0,1190,1080,160);
+ c.fillStyle='#FFF3E6';c.font='700 30px "Be Vietnam Pro"';c.fillText('Bạn đang mỏi ở đâu? Thử 1 phút:',48,1262);
+ c.fillStyle='#F7C06A';c.font='800 34px "Be Vietnam Pro"';c.fillText('duongkhoeviet.com/ban-do-moi.html',48,1310);
+ try{var u=cv.toDataURL('image/jpeg',.9);$('cardimg').src=u;$('cardimg').hidden=false;$('savehint').hidden=false;if(navigator.canShare)$('share').hidden=false}catch(e){$('savehint').textContent='Chưa tạo được ảnh trên trình duyệt này, bạn chụp màn hình giúp mình nha.';$('savehint').hidden=false}
+};
+$('share').onclick=async function(){try{var b=await (await fetch($('cardimg').src)).blob();var f=new File([b],'ban-do-moi.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:'Mình vừa làm Bản đồ mỏi, bạn thử nha: https://duongkhoeviet.com/ban-do-moi.html'});else await navigator.share({url:'https://duongkhoeviet.com/ban-do-moi.html',text:'Bạn đang mỏi ở đâu? Thử 1 phút nha'})}catch(e){}};
+show();
+})();
+</script>
+</body>
+</html>
