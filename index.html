@@ -53,6 +53,33 @@ html body .vk-sticky a.btn,html body .ctas a.btn.td-qbtn{background:linear-gradi
 #fz button{border:0;background:rgba(247,192,106,.16);color:#F7C06A;font:700 18px Inter,sans-serif;min-width:44px;height:44px;border-radius:22px;cursor:pointer}
 #fz .fz-x{background:#F5C06E;color:#3E100A;font-size:14px;padding:0 16px}
 .fz-top span{white-space:nowrap}#fz .fz-x{white-space:nowrap}@media(max-width:520px){.fz-top span+span{display:none}}
+</style><style id="qz-wow">
+.q-try{margin:6px 0 16px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(150deg,#4A120C,#2A0B07);color:#FFF3E6;box-shadow:0 24px 50px -28px rgba(60,15,8,.75)}
+.q-try-k{margin:0 0 2px;font:700 12.5px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F7C06A}
+.q-try-h{margin:0 0 6px;font:700 21px/1.3 "Playfair Display",Georgia,serif;color:#FFF3E6}
+.q-try-p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#EBD3C0}
+.q-try-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.q-dial{--p:0;width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#F7C06A calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.q-dial:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#3A100A}
+.q-dial b{position:relative;font:700 22px/1 "Playfair Display",serif;color:#FFE2A8}
+.q-try-st{margin:0;font-size:15.5px;line-height:1.5;color:#FFF3E6}.q-try-st b{color:#FFE2A8}
+.q-try-fb p{margin:6px 0 8px;color:#FFF3E6}
+.q-try-fb div{display:flex;flex-wrap:wrap;gap:8px}
+.q-try-fb button{border:1px solid rgba(247,192,106,.5);background:rgba(255,240,215,.08);color:#FFF3E6;border-radius:99px;padding:9px 14px;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.q-try-say{margin-top:10px!important;padding:10px 12px;border-left:3px solid #F7C06A;border-radius:0 10px 10px 0;background:rgba(247,192,106,.1);font-size:15px;line-height:1.55}
+.r-map{margin:0 auto 26px;max-width:520px;text-align:center}
+.r-map-k{margin:0 0 10px;font:700 13px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A8742F}
+.r-map img{display:block;width:100%;border-radius:20px;box-shadow:0 34px 70px -34px rgba(60,15,8,.85);background:#2A0B07;aspect-ratio:1080/1350}
+.r-map-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.r-map-note{margin:8px 0 0;font-size:14px;color:#7a6a60}
+.r-voice{display:flex;gap:16px;align-items:flex-start;margin:26px 0 6px;padding:20px;border-radius:20px;background:linear-gradient(150deg,#FFF6EA,#FBE9D2);border:1px solid #EAD2AE;text-align:left}
+.r-voice>img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #D9A55B;flex:none}
+.r-voice-k{margin:0;font:700 12px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#A8742F}
+.r-voice h4{margin:4px 0 6px;font:700 19px/1.35 "Playfair Display",Georgia,serif;color:#4A120C}.r-voice h4 em{font-style:normal;color:#A8281C}
+.r-voice p{margin:0;font-size:15px;line-height:1.55;color:#5A463C}
+.r-seats{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 6px}.r-seats i{width:11px;height:11px;border-radius:3px;background:#D9A55B}
+.r-voice-n{font-size:13.5px!important;color:#8a6a55!important}
+@media(max-width:560px){.r-voice{flex-direction:column}}
 </style></head><body>
 
 
@@ -2549,7 +2576,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
           <label for="q-years">Số năm làm nghề<input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
         </div>
         <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu <span aria-hidden="true">→</span></button>
-        <p class="q-note">Kết quả chỉ hiện trên máy của bạn. Làm xong, bấm “Sao chép kết quả” để gửi cho Bích Thảo qua Zalo.</p>
+        <p class="q-note">Làm xong, bạn nhận <b>ảnh Bản đồ nghề 10 trụ cột</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ ra một việc nên sửa trước.</p>
       </div>
       <div class="q-run" id="q-run" hidden>
         <div class="q-top"><span class="q-part" id="q-part"></span><span class="q-count" id="q-count"></span></div>
@@ -3671,7 +3698,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
    {a:1,safe:1,hint:SH,q:'Bà ngoại của bé có một bên chân sưng, nóng, đau bất thường, nhờ bạn massage chân. Bạn làm gì?',o:[['Massage nhẹ thôi cho đỡ.',2],['Massage kỹ để máu lưu thông.',2],['Không massage chân; khuyên bà đi khám trong ngày; nếu đau ngực, khó thở, choáng thì gọi 115.',0]]},
    {a:1,safe:1,hint:SH,q:'Đang làm vùng cổ vai, khách báo tê lan xuống cánh tay và khó chịu tăng. Bạn làm gì?',o:[['Dừng tác động vùng đó, hỏi lại cảm giác, không tiếp tục và khuyên khách đi khám nếu chưa đỡ.',0],['Ấn thêm để “đả thông”.',2],['Giảm lực rồi làm tiếp.',2]]},
    {a:1,q:'Khách hỏi “Sao dạo này chị hay mỏi vai, khó ngủ vậy em?”. Bạn thường:',o:[['Giải thích theo mẹo dân gian truyền miệng.',1],['Giải thích đơn giản theo kiến thức nền, gợi ý thói quen trong phạm vi nghề, biết khi nào nên khuyên đi khám.',0],['Né hoặc trả lời qua loa vì không chắc.',2]]},
-   {a:2,q:'Khi cần ấn sâu, lực của bạn chủ yếu đến từ đâu?',o:[['Ngón cái và cổ tay, phải gồng tay mới đủ lực.',2],['Chân và hông: đứng chân trước – chân sau, chuyển trọng tâm, cổ tay thẳng và mềm.',0],['Vai và lưng, cúi người dồn sức xuống tay.',2],['Chưa bao giờ để ý.',1]]},
+   {a:2,test:1,q:'Khi cần ấn sâu, lực của bạn chủ yếu đến từ đâu?',o:[['Ngón cái và cổ tay, phải gồng tay mới đủ lực.',2],['Chân và hông: đứng chân trước – chân sau, chuyển trọng tâm, cổ tay thẳng và mềm.',0],['Vai và lưng, cúi người dồn sức xuống tay.',2],['Chưa bao giờ để ý.',1]]},
    {a:2,q:'Bạn nghĩ sao về câu “có đau mới có tác dụng”?',o:[['Đúng, khách phải hơi đau mới thấy khác.',2],['Không đúng. Lực vừa đủ, khách thả lỏng được mới dễ chịu thật sự.',0],['Không chắc.',1]]},
    {a:3,q:'Mẹ sau sinh than mỏi cổ vai gáy vì ngồi hút sữa, bế con nhiều. Bạn thường làm gì?',o:[['Làm toàn thân theo bài quen, tránh vùng mỏi vì sợ làm sai.',1],['Day ấn thật mạnh vào chỗ mỏi để mẹ thấy “đã”.',2],['Hỏi thói quen bế con, hút sữa; nhờ mẹ tự chấm mức khó chịu 0–10; làm lực vừa đủ theo phản hồi và hỏi lại sau ca.',0]]},
    {a:3,q:'Bạn có hỏi và ghi lại vùng khó chịu trước ca, rồi hỏi lại sau ca không?',o:[['Có hỏi miệng nhưng không ghi lại.',1],['Không.',2],['Có, thành thói quen mỗi ca.',0]]},
@@ -3708,7 +3735,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     if(x.multi&&(!ans[i]||!ans[i].length)) return;
     next();
   });
-  function next(){ if(i<Q.length-1){i++;show();} else finish(); }
+  function next(){ clearInterval(tryTimer); if(i<Q.length-1){i++;show();} else finish(); }
   function show(){
     var x=Q[i];
     $('q-part').textContent=x.p;
@@ -3718,6 +3745,8 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     $('q-hint').textContent=x.hint||'';
     $('q-back').disabled=i===0;
     var box=$('q-opts'); box.innerHTML='';
+    var oldT=document.getElementById('q-try'); if(oldT) oldT.remove();
+    if(x.test) box.parentNode.insertBefore(tryBox(), box);
     var nb=$('q-next'); nb.hidden=!(x.multi||x.free);
     nb.innerHTML=(i===Q.length-1?'Xem kết quả':'Tiếp tục')+' <span aria-hidden="true">→</span>';
     if(x.free){
@@ -3735,6 +3764,28 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       });
       box.appendChild(b);
     });
+  }
+  var tryTimer=null;
+  function tryBox(){
+    clearInterval(tryTimer);
+    var d=document.createElement('div'); d.className='q-try'; d.id='q-try';
+    d.innerHTML='<p class="q-try-k">✦ Thử ngay 30 giây, trước khi chọn</p><p class="q-try-h">Lực từ tay hay từ chân?</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái, gồng cổ tay</b> như khi bạn cần ấn sâu.</p></div><button type="button" class="btn btn-gold q-try-go" id="q-trygo">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><p><b>Cổ tay và ngón cái của bạn thấy sao?</b></p><div><button type="button" data-f="0">Lần 2 nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Không thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p></div>';
+    var SAY=['Đó là lực từ trọng tâm cơ thể. Tay bạn chỉ dẫn lực, không phải tạo lực. Làm cả ngày 4–5 ca mà cổ tay không mỏi bắt đầu từ đây.','Bạn đã cảm nhận được. Lần sau thử đứng chân trước chân sau và chuyển trọng tâm chậm hơn, sẽ thấy rõ hơn.','Không sao. Đổi thế đứng là kỹ năng cần người chỉnh trực tiếp. Gửi kết quả cho Thảo ở cuối bài, Thảo chỉ cho bạn.'];
+    setTimeout(function(){
+      var go=document.getElementById('q-trygo'); if(!go) return;
+      go.onclick=function(){
+        go.hidden=true; var t=0;
+        function tick(){
+          var left=t<15?15-t:30-t; document.getElementById('q-dialn').textContent=left; document.getElementById('q-dial').style.setProperty('--p',(t%15)/15*100);
+          if(t===15) document.getElementById('q-tryst').innerHTML='Lần 2: <b>cả bàn tay đặt lên, cổ tay thẳng và mềm</b>. Đẩy nhẹ từ chân và hông, nghiêng người về phía tay.';
+          if(t>=30){clearInterval(tryTimer);document.getElementById('q-dialn').textContent='✓';document.getElementById('q-dial').style.setProperty('--p',100);document.getElementById('q-tryst').innerHTML='Xong. Giờ chọn đáp án đúng với cách bạn vẫn làm hằng ngày nhé.';document.getElementById('q-tryfb').hidden=false;return;}
+          t++;
+        }
+        tick(); tryTimer=setInterval(tick,1000);
+      };
+      [].forEach.call(d.querySelectorAll('.q-try-fb button'),function(b){b.onclick=function(){var y=document.getElementById('q-trysay');y.textContent=SAY[+b.dataset.f];y.hidden=false;};});
+    },0);
+    return d;
   }
   var LV=['Vững','Cần cải thiện','Ưu tiên ngay'];
   function finish(){
@@ -3777,6 +3828,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     var ST=['<i class="st ok">✓</i>Vững','<i class="st mid">!</i>Cần cải thiện','<i class="st bad">✕</i>Ưu tiên ngay'];
     var nn=function(p){return (p<10?'0':'')+p};
     var h='';
+    h+='<div class="r-map"><p class="r-map-k">✦ Bản đồ nghề của bạn</p><img id="r-mapimg" alt="Bản đồ nghề 10 trụ cột của bạn"><div class="r-map-act"><button class="btn btn-gold" id="r-save" type="button">Lưu ảnh Bản đồ nghề</button><button class="q-back" id="r-share" type="button" hidden>Chia sẻ</button></div><p class="r-map-note" id="r-mapnote">Nhấn giữ vào ảnh để lưu, đăng trang cá nhân hoặc gửi nhóm nghề.</p></div>';
     h+='<p class="r-eyebrow">KẾT QUẢ CỦA BẠN'+(name?' · '+esc(name).toUpperCase():'')+'</p>';
     h+='<div class="r-verdict"><span class="r-vlabel">Vấn đề lớn nhất lúc này</span><h3 class="r-title">'+(wrong.length?'Cần nắm chắc dấu hiệu cần dừng tay trước khi chạm':STUCK[pk])+'</h3><p class="r-msg">'+(wrong.length?'Biết khi nào không chạm là dấu hiệu của người làm nghề vững. Hãy ôn lại phần an toàn bên dưới trước khi đi tiếp.':SMSG[pk])+(weakest&&!wrong.length?'<br><b>Trụ cột cần ưu tiên: '+nn(weakest)+' · '+PIL[weakest-1]+'.</b>':'')+'</p></div>';
     var TIP={1:'Ôn lại dấu hiệu cần dừng tay; không chắc thì dừng và khuyên mẹ đi khám.',2:'Đứng chân trước, chân sau; lấy lực từ chân và hông thay cho ngón cái.',3:'Đầu ca, nhờ mẹ tự chấm mức căng mỏi 0–10; cuối ca hỏi lại.',4:'Viết ra 7 chặng của một ca, từ lúc chào hỏi đến tin nhắn hỏi thăm sau ca.',5:'Tối nay nhắn hỏi thăm một mẹ đã chăm trong tuần, nhắc lại điều mẹ thấy dễ chịu.',6:'Ghi lại giá hiện tại và thử viết một gói cho cả gia đình khách.',7:'Ghi thu nhập từng tuần và để riêng một khoản cho tháng ít khách.',8:'Chặn một khung giờ cố định mỗi tuần cho gia đình và cho chính mình.',9:'Xin phép đăng một tin nhắn cảm ơn của mẹ, đã che tên, lên trang cá nhân.',10:'Ghi lại cách làm của mình thành checklist để người khác làm theo được.'};
@@ -3795,17 +3847,58 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       'An toàn: '+(wrong.length?'sai '+wrong.length+'/3':'đạt 3/3'),
       'Đang vướng ở: '+(wrong.length?'An toàn khi chạm':STUCK[pk]),'Trụ cột cần ưu tiên: '+(weakest?nn(weakest)+' '+PIL[weakest-1]:'–'),'Chương trình phù hợp: '+PG.n,
       'Lịch học: '+(sched.join('; ')||'–'),(ans[iF]?'Điều mình mong nhất lúc này: '+ans[iF]+'\n':'')+'Mình mong được Thảo tư vấn bước tiếp theo ạ. Cảm ơn Thảo!']).join('\n');
-    h+='<div class="r-actions"><button class="btn" id="r-copy" type="button">Sao chép kết quả gửi Bích Thảo qua Zalo</button><a class="ulink" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Mở Zalo Bích Thảo ↗</a><button class="q-back" id="r-again" type="button">Làm lại</button><p class="r-copy-status" id="r-status"></p><textarea class="q-free r-text" id="r-text" readonly hidden></textarea></div>';
+    h+='<div class="r-voice"><img src="img/ava-thao.jpg" alt="Bích Thảo"><div><p class="r-voice-k">Quà riêng cho bạn</p><h4>Gửi kết quả, Thảo nhắn thoại 1 phút chỉ ra <em>một việc nên sửa trước</em></h4><p>Không phải tư vấn bán khóa. Thảo đọc bản đồ của bạn và nói thật một điều nên đổi ngay trong tuần này.</p><div class="r-seats" aria-hidden="true">'+new Array(21).join('<i></i>')+'</div><p class="r-voice-n">Mỗi tuần Thảo nhận 20 người, vì nghe và trả lời từng người một.</p></div></div>';
+    h+='<div class="r-actions"><button class="btn" id="r-copy" type="button">Gửi kết quả cho Thảo qua Zalo</button><button class="q-back" id="r-again" type="button">Làm lại</button><p class="r-copy-status" id="r-status"></p><textarea class="q-free r-text" id="r-text" readonly hidden></textarea></div>';
     run.hidden=true; res.hidden=false; res.innerHTML=h;
     var tarea=$('r-text'); tarea.value=txt;
     $('r-copy').addEventListener('click',function(){
-      var done=function(){$('r-status').textContent='Đã sao chép. Bấm “Mở Zalo Bích Thảo” rồi dán gửi nhé.';};
+      var done=function(){$('r-status').innerHTML='Đã sao chép kết quả. Zalo đang mở, bạn dán vào khung chat gửi Thảo nhé. <a href="https://zalo.me/0967678787" target="_blank" rel="noopener">Mở lại Zalo ↗</a>';setTimeout(function(){window.open('https://zalo.me/0967678787','_blank');},350);};
       var fall=function(){tarea.hidden=false;tarea.focus();tarea.select();$('r-status').textContent='Máy chưa cho sao chép tự động. Bạn giữ tay vào ô dưới, chọn Sao chép rồi gửi qua Zalo.';};
       try{navigator.clipboard.writeText(txt).then(done,fall);}catch(e){fall();}
     });
     $('r-again').addEventListener('click',function(){ans=new Array(Q.length).fill(null);res.hidden=true;start.hidden=false;});
     document.getElementById('diem-nghen').scrollIntoView({behavior:'smooth',block:'start'});
     window.__qr={lv:lv,pk:pk,wrong:wrong.length};
+    drawMap(name,years,avg,lv,good,weakest,wrong.length);
+  }
+  function loadI(src){return new Promise(function(ok){var m=new Image();m.onload=function(){ok(m)};m.onerror=function(){ok(null)};m.src=src;});}
+  function drawMap(name,years,avg,lv,good,weakest,nWrong){
+    var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d');
+    var go=function(av){
+      var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#4A120C');g.addColorStop(.55,'#2A0B07');g.addColorStop(1,'#1A0705');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+      var rg=c.createRadialGradient(540,605,40,540,605,520);rg.addColorStop(0,'rgba(247,192,106,.20)');rg.addColorStop(1,'rgba(247,192,106,0)');c.fillStyle=rg;c.fillRect(0,0,1080,1350);
+      c.fillStyle='#F7C06A';c.font='700 24px "Be Vietnam Pro",sans-serif';c.fillText('BÍCH THẢO · DƯỠNG KHỎE VIỆT',64,80);
+      c.fillStyle='#FFF3E6';c.font='700 66px "Playfair Display",Georgia,serif';c.fillText('Bản đồ nghề',64,170);
+      c.fillStyle='#F7C06A';c.font='600 34px "Be Vietnam Pro",sans-serif';c.fillText((name?'của '+name:'của tôi')+(years?' · '+years+' năm làm nghề':''),64,222);
+      var cx=540,cy=605,R=285,N=10,k;
+      function pt(idx,rr){var a=-Math.PI/2+idx*2*Math.PI/N;return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)];}
+      c.lineWidth=1.5;
+      for(var ring=1;ring<=4;ring++){c.beginPath();for(k=0;k<N;k++){var q=pt(k,R*ring/4);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);}c.closePath();c.strokeStyle='rgba(247,192,106,'+(ring===4?.45:.18)+')';c.stroke();}
+      for(k=0;k<N;k++){var e=pt(k,R);c.beginPath();c.moveTo(cx,cy);c.lineTo(e[0],e[1]);c.strokeStyle='rgba(247,192,106,.16)';c.stroke();}
+      var vals=[];for(k=1;k<=10;k++){vals.push(Math.max(.14,1-(avg[k]||0)/2));}
+      c.beginPath();vals.forEach(function(v,idx){var q=pt(idx,R*v);idx?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.closePath();
+      var fg=c.createRadialGradient(cx,cy,10,cx,cy,R);fg.addColorStop(0,'rgba(255,226,168,.75)');fg.addColorStop(1,'rgba(255,138,61,.45)');c.fillStyle=fg;c.fill();c.lineWidth=4;c.strokeStyle='#F7C06A';c.stroke();
+      vals.forEach(function(v,idx){var q=pt(idx,R*v);var L2=lv[idx+1];c.beginPath();c.arc(q[0],q[1],10,0,7);c.fillStyle=L2===0?'#FFF1DC':(L2===1?'#F7C06A':'#FF8A3D');c.fill();c.lineWidth=3;c.strokeStyle='#2A0B07';c.stroke();});
+      c.font='600 23px "Be Vietnam Pro",sans-serif';
+      for(k=0;k<N;k++){var lp=pt(k,R+56),lab=PIL[k];c.fillStyle=lv[k+1]===0?'#FFF3E6':(lv[k+1]===1?'#F7C06A':'#FFB28A');c.textAlign=lp[0]<cx-20?'right':(lp[0]>cx+20?'left':'center');var words=lab.split(' '),l1=words.slice(0,Math.ceil(words.length/2)).join(' '),l2=words.slice(Math.ceil(words.length/2)).join(' ');c.fillText(l1,lp[0],lp[1]-4);c.fillText(l2,lp[0],lp[1]+24);}
+      c.textAlign='left';
+      var y=1050;c.fillStyle='rgba(255,243,230,.07)';c.fillRect(64,y-40,952,150);
+      c.fillStyle='#F7C06A';c.font='700 24px "Be Vietnam Pro",sans-serif';c.fillText('VỮNG NHẤT',92,y);c.fillText('ĐANG RÈN',560,y);
+      c.fillStyle='#FFF3E6';c.font='600 28px "Be Vietnam Pro",sans-serif';
+      var gs=good.slice(0,2).map(function(p){return PIL[p-1]});c.fillText(gs[0]||'Đang xây nền',92,y+44);if(gs[1])c.fillText(gs[1],92,y+82);
+      var wk=0;for(var pp=2;pp<=10;pp++){if(lv[pp]>0&&(!wk||avg[pp]>avg[wk]))wk=pp;}c.fillText(wk?PIL[wk-1]:'Giữ nhịp hiện tại',560,y+44);
+      c.fillStyle='#CDB8B0';c.font='400 22px "Be Vietnam Pro",sans-serif';c.fillText('Trắc nghiệm 10 trụ cột nghề chăm sóc tại nhà',560,y+82);
+      if(av){c.save();c.beginPath();c.arc(112,1262,40,0,7);c.clip();c.drawImage(av,72,1222,80,80);c.restore();}
+      c.fillStyle='#FFF3E6';c.font='700 26px "Be Vietnam Pro",sans-serif';c.fillText('Bạn đang vững ở đâu? Làm thử 5 phút',172,1252);
+      c.fillStyle='#F7C06A';c.font='800 30px "Be Vietnam Pro",sans-serif';c.fillText('duongkhoeviet.com',172,1292);
+      var img=document.getElementById('r-mapimg');
+      try{img.src=cv.toDataURL('image/jpeg',.9);}catch(err){document.getElementById('r-mapnote').textContent='Máy chưa tạo được ảnh, bạn chụp màn hình giúp mình nha.';}
+      var sv=document.getElementById('r-save'),sh=document.getElementById('r-share');
+      sv.onclick=function(){var a=document.createElement('a');a.href=img.src;a.download='ban-do-nghe.jpg';document.body.appendChild(a);a.click();a.remove();document.getElementById('r-mapnote').textContent='Nếu máy chưa tự lưu, bạn nhấn giữ vào ảnh rồi chọn Lưu ảnh nha.';};
+      if(navigator.canShare){sh.hidden=false;sh.onclick=function(){fetch(img.src).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'ban-do-nghe.jpg',{type:'image/jpeg'});var d={files:[f],text:'Bản đồ nghề của mình. Bạn đang vững ở đâu? Thử 5 phút: https://duongkhoeviet.com/#diem-nghen'};if(navigator.canShare(d))return navigator.share(d);return navigator.share({url:'https://duongkhoeviet.com/#diem-nghen',text:'Bạn đang vững ở đâu? Thử 5 phút'});}).catch(function(){});};}
+    };
+    var fr=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    fr.then(function(){return loadI('img/ava-thao.jpg')}).then(go);
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 })();
