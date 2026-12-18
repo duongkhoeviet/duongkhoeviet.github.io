@@ -80,6 +80,22 @@ html body .vk-sticky a.btn,html body .ctas a.btn.td-qbtn{background:linear-gradi
 .r-seats{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 6px}.r-seats i{width:11px;height:11px;border-radius:3px;background:#D9A55B}
 .r-voice-n{font-size:13.5px!important;color:#8a6a55!important}
 @media(max-width:560px){.r-voice{flex-direction:column}}
+</style><style id="qb-gold">
+.qb-gifts{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin:18px auto 22px;max-width:760px;text-align:left}
+.qb-g{position:relative;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,240,215,.12),rgba(255,240,215,.04));border:1px solid rgba(247,192,106,.45);color:#FFF3E6;overflow:hidden}
+.qb-g:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,200,.18) 50%,transparent 65%);transform:translateX(-120%);animation:qbShine 4.5s ease-in-out infinite}
+.qb-g:nth-child(2):after{animation-delay:1.2s}.qb-g:nth-child(3):after{animation-delay:2.4s}
+@keyframes qbShine{55%,100%{transform:translateX(120%)}}
+.qb-g i{display:block;font-style:normal;font-size:28px;line-height:1;margin-bottom:8px}
+.qb-g b{display:block;font-size:16.5px;color:#FFE2A8;margin-bottom:4px}
+.qb-g span{display:block;font-size:14px;line-height:1.5;color:#EBD8C8}
+.qb-g1{grid-row:span 1}
+.qb-g1 img{display:block;width:72%;margin:0 auto 10px;border-radius:10px;transform:rotate(-4deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.8),0 0 0 2px rgba(247,192,106,.6)}
+.qb-mini{margin:10px 0 0;font-size:13.5px;color:#CDB8B0}
+.q-unlock{margin:8px 0 4px;font-size:14px;color:#A8742F;font-weight:600}.q-unlock b{color:#A8281C}
+.q-fields small{font-weight:400;color:#9a8478;font-size:.85em}
+@media(max-width:700px){.qb-gifts{grid-template-columns:1fr 1fr}.qb-g1{grid-column:span 2;display:grid;grid-template-columns:110px 1fr;gap:4px 14px;align-items:center}.qb-g1 img{width:100%;margin:0;grid-row:span 2}.qb-g1 b,.qb-g1 span{align-self:end}.qb-g1 span{align-self:start}}
+@media (prefers-reduced-motion:reduce){.qb-g:after{animation:none}}
 </style></head><body>
 
 
@@ -2563,24 +2579,30 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   <div class="loang" aria-hidden="true"><div class="blob" style="width:640px;height:640px;background:#6F8F78;top:-260px;left:-180px;opacity:.45"></div><div class="blob" style="width:520px;height:520px;background:#A3271C;bottom:-260px;right:-140px;opacity:.22;animation-duration:27s"></div></div>
   <canvas class="sparkles" data-tone="dark" aria-hidden="true"></canvas>
   <div class="wrap narrow rel qb-inner">
-    <span class="qb-eyebrow"><i aria-hidden="true"></i>Trắc nghiệm nghề · 5 phút<i aria-hidden="true"></i></span>
-    <h2 class="qb-q">Bạn đang <em>ở đâu</em> trên hành trình làm nghề?</h2>
-    <p class="qb-lead">Bạn yêu nghề, nhưng đôi tay ngày càng mỏi?<br>Bạn có khách, nhưng thu nhập chưa ổn định?<br>Hay bạn muốn phát triển xa hơn mà chưa biết bắt đầu từ đâu?</p>
-    <p class="qb-lead2">5 phút, <b>10 trụ cột</b> của người làm nghề chăm sóc tại nhà: thấy rõ điều đang cản trở bạn.</p>
-    <button class="btn qb-btn" id="qb-open" type="button">Xem bức tranh nghề của tôi <span aria-hidden="true">→</span></button>
+    <span class="qb-eyebrow"><i aria-hidden="true"></i>Trắc nghiệm nghề · 4 phút · miễn phí<i aria-hidden="true"></i></span>
+    <h2 class="qb-q">Bạn đang <em>vững ở đâu</em> trong nghề?</h2>
+    <p class="qb-lead2">Tay mỏi, khách đặt vài buổi rồi thôi, thu nhập lúc lên lúc xuống… <b>Bấm chọn là qua, không cần gõ chữ.</b> Làm xong, bạn cầm về 3 món:</p>
+    <div class="qb-gifts">
+      <div class="qb-g qb-g1"><img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ ảnh Bản đồ nghề 10 trụ cột" loading="lazy"><b>Ảnh Bản đồ nghề</b><span>10 trụ cột của riêng bạn, lưu và khoe được</span></div>
+      <div class="qb-g"><i>✋</i><b>Thử lực 30 giây</b><span>Biết ngay vì sao cổ tay mỏi, và cách đổi lực từ hôm nay</span></div>
+      <div class="qb-g"><i>🎙</i><b>Thảo nhắn thoại 1 phút</b><span>Chỉ ra một việc nên sửa trước · 20 suất mỗi tuần</span></div>
+    </div>
+    <button class="btn qb-btn" id="qb-open" type="button">Nhận Bản đồ nghề của tôi <span aria-hidden="true">→</span></button>
+    <p class="qb-mini">22 câu bấm chọn · khoảng 4 phút · không cần đăng nhập</p>
     <div class="quiz" id="quiz-app" aria-live="polite" hidden>
       <div class="q-start" id="q-start">
-        <p class="q-intro">Không có câu trả lời “xấu”. Hãy chọn đúng với thực tế của bạn.</p>
+        <p class="q-intro">Không có câu trả lời “xấu”. Chọn đúng với thực tế, bản đồ mới chính xác.</p>
         <div class="q-fields">
-          <label for="q-name">Họ và tên<input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Thị Hoa"></label>
-          <label for="q-years">Số năm làm nghề<input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
+          <label for="q-name">Tên in lên Bản đồ nghề <small>(không bắt buộc)</small><input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Hoa"></label>
+          <label for="q-years">Số năm làm nghề <small>(không bắt buộc)</small><input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
         </div>
-        <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu <span aria-hidden="true">→</span></button>
+        <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu ngay <span aria-hidden="true">→</span></button>
         <p class="q-note">Làm xong, bạn nhận <b>ảnh Bản đồ nghề 10 trụ cột</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ ra một việc nên sửa trước.</p>
       </div>
       <div class="q-run" id="q-run" hidden>
         <div class="q-top"><span class="q-part" id="q-part"></span><span class="q-count" id="q-count"></span></div>
         <div class="q-bar"><i id="q-prog"></i></div>
+        <p class="q-unlock" id="q-unlock"></p>
         <h3 class="q-text" id="q-text"></h3>
         <p class="q-hint" id="q-hint"></p>
         <div class="q-opts" id="q-opts"></div>
@@ -3741,6 +3763,8 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     $('q-part').textContent=x.p;
     $('q-count').textContent='Câu '+(i+1)+' / '+Q.length;
     $('q-prog').style.width=(i/Q.length*100)+'%';
+    var seen={};for(var u=0;u<i;u++){if(typeof Q[u].a==='number')seen[Q[u].a]=1;}var nOpen=Object.keys(seen).length;
+    var ul=$('q-unlock'); if(ul){ul.innerHTML=nOpen>=10?'✦ Bản đồ nghề đã đủ 10 trụ cột · còn '+(Q.length-i)+' câu nữa là nhận':(nOpen?'✦ Bản đồ nghề đang hiện dần: đã mở <b>'+nOpen+'/10</b> trụ cột':'✦ Mỗi câu bạn chọn sẽ mở dần Bản đồ nghề của bạn');}
     $('q-text').textContent=x.q;
     $('q-hint').textContent=x.hint||'';
     $('q-back').disabled=i===0;
