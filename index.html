@@ -139,6 +139,24 @@ html body .mv2-tuyen:not(#_), html body .mv2-tuyen *:not(#_){font-family:"Playfa
 .td-why-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .td-why-tags i{font-style:normal;padding:6px 12px;border-radius:99px;border:1px solid rgba(247,192,106,.45);color:#FFE2A8;font-size:13.5px;font-weight:600}
 .td-why-go{display:inline-block;padding:12px 22px;border-radius:99px;background:linear-gradient(135deg,#FFE2A8,#F7C06A 45%,#E99A3E);color:#2A0F08;font-weight:800}
+</style><style id="tn-hook-css">
+.tn-hook{padding:40px 0 30px}
+.tn-card{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center;text-decoration:none;padding:32px 30px;border-radius:28px;color:#FFF3E6;background:radial-gradient(60% 70% at 100% 0%,rgba(247,192,106,.28),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(224,102,46,.25),transparent 60%),linear-gradient(150deg,#5A140C,#2A0B07 70%);box-shadow:0 40px 80px -40px rgba(60,15,8,.85),inset 0 0 0 1px rgba(247,192,106,.35);transition:transform .25s}
+.tn-card:hover{transform:translateY(-3px)}
+.tn-k{display:block;font:700 12.5px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F7C06A}
+html body .tn-h:not(#_){display:block;margin:12px 0 12px;font:700 clamp(27px,4.4vw,42px)/1.2 "Playfair Display",Georgia,serif!important;color:#FFF3E6}
+html body .tn-h em:not(#_){font-style:normal;color:#F7C06A;font-family:inherit!important}
+.tn-p{display:block;font-size:16.5px;line-height:1.65;color:#EBD3C0}
+.tn-list{display:grid;gap:8px;margin:18px 0 20px}
+.tn-list i{font-style:normal;display:block;padding-left:26px;position:relative;font-size:15.5px;line-height:1.45;color:#FFF3E6;font-weight:600}
+.tn-list i:before{content:"✦";position:absolute;left:4px;top:0;color:#F7C06A}
+.tn-go{display:inline-block;padding:15px 28px;border-radius:99px;background:linear-gradient(135deg,#FFE2A8,#F7C06A 45%,#E99A3E);color:#2A0F08;font-weight:800;font-size:17px;box-shadow:0 14px 34px -12px rgba(247,160,70,.8);position:relative;overflow:hidden}
+.tn-go:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:tnSweep 3.2s ease-in-out infinite}
+@keyframes tnSweep{60%,100%{transform:translateX(120%)}}
+.tn-mini{display:block;margin-top:10px;font-size:13.5px;color:#CDB8B0}
+.tn-img img{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:16px;transform:rotate(3deg);box-shadow:0 30px 50px -22px rgba(0,0,0,.85),0 0 0 2px rgba(247,192,106,.6)}
+@media(max-width:760px){.tn-card{grid-template-columns:1fr;padding:26px 20px}.tn-img{order:-1}.tn-img img{max-width:210px}}
+@media (prefers-reduced-motion:reduce){.tn-go:after{animation:none}}
 </style></head><body>
 
 
@@ -2527,50 +2545,21 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     </div><p class="td-pf-note">Tin nhắn thật của khách gửi học viên, đã che tên. Kết quả mỗi người mỗi khác. <a href="#nen-tang">Xem cách họ làm trong Giữ Khách →</a></p>
   </div>
 </section>
-<section class="quiz-band dark" id="diem-nghen">
-  <div class="loang" aria-hidden="true"><div class="blob" style="width:640px;height:640px;background:#6F8F78;top:-260px;left:-180px;opacity:.45"></div><div class="blob" style="width:520px;height:520px;background:#A3271C;bottom:-260px;right:-140px;opacity:.22;animation-duration:27s"></div></div>
-  <canvas class="sparkles" data-tone="dark" aria-hidden="true"></canvas>
-  <div class="wrap narrow rel qb-inner">
-    <span class="qb-eyebrow"><i aria-hidden="true"></i>Trắc nghiệm nghề · 4 phút · miễn phí<i aria-hidden="true"></i></span>
-    <h2 class="qb-q">Bạn đang <em>vững ở đâu</em> trong nghề?</h2>
-    <ul class="td-5c dk qb5"><li>Nhẹ nhàng hơn</li><li>Nhiều khách hơn</li><li>Tự do hơn</li><li>Sống tốt hơn</li><li>Sự nghiệp bền hơn</li></ul>
-    <p class="qb-lead2">Tay mỏi, khách đặt vài buổi rồi thôi, thu nhập lúc lên lúc xuống… <b>Bấm chọn là qua, không cần gõ chữ.</b> Làm xong, bạn cầm về 3 món:</p>
-    <div class="qb-gifts">
-      <div class="qb-g qb-g1"><img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ ảnh Bản đồ nghề 10 trụ cột" loading="lazy"><b>Ảnh Bản đồ nghề</b><span>10 trụ cột của riêng bạn, lưu và khoe được</span></div>
-      <div class="qb-g"><i>✋</i><b>Thử lực 30 giây</b><span>Biết ngay vì sao cổ tay mỏi, và cách đổi lực từ hôm nay</span></div>
-      <div class="qb-g"><i>🎙</i><b>Thảo nhắn thoại 1 phút</b><span>Chỉ ra một việc nên sửa trước · 20 suất mỗi tuần</span></div>
-    </div>
-    <button class="btn qb-btn" id="qb-open" type="button">Nhận Bản đồ nghề của tôi <span aria-hidden="true">→</span></button>
-    <p class="qb-mini">22 câu bấm chọn · khoảng 4 phút · không cần đăng nhập</p>
-    <div class="quiz" id="quiz-app" aria-live="polite" hidden>
-      <div class="q-start" id="q-start">
-        <p class="q-intro">Không có câu trả lời “xấu”. Chọn đúng với thực tế, bản đồ mới chính xác.</p>
-        <div class="q-fields">
-          <label for="q-name">Tên in lên Bản đồ nghề <small>(không bắt buộc)</small><input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Hoa"></label>
-          <label for="q-years">Số năm làm nghề <small>(không bắt buộc)</small><input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
-        </div>
-        <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu ngay <span aria-hidden="true">→</span></button>
-        <p class="q-note">Làm xong, bạn nhận <b>ảnh Bản đồ nghề 10 trụ cột</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ ra một việc nên sửa trước.</p>
+<section class="sec tn-hook" id="tn-hook">
+  <div class="wrap">
+    <a class="tn-card" href="#diem-nghen">
+      <div class="tn-txt">
+        <span class="tn-k">✦ Trắc nghiệm nghề · 4 phút · miễn phí</span>
+        <span class="tn-h">Điều gì đang khiến khách <em>chưa quay lại</em> với bạn?</span>
+        <span class="tn-p">Nhiều người giỏi tay vẫn hở một vài trụ cột mà không tự thấy: lực tay, cách nói chuyện với mẹ, giá và gói dịch vụ, cách giữ lịch. 4 phút để biết của bạn nằm ở đâu.</span>
+        <span class="tn-list"><i>Ảnh Bản đồ nghề 10 trụ cột của riêng bạn</i><i>Thử lực 30 giây: biết ngay vì sao cổ tay mỏi</i><i>Thảo nhắn thoại 1 phút chỉ một việc nên sửa trước</i></span>
+        <span class="tn-go">Làm trắc nghiệm 4 phút →</span>
+        <span class="tn-mini">22 câu bấm chọn · không cần đăng nhập · 20 suất nhắn thoại mỗi tuần</span>
       </div>
-      <div class="q-run" id="q-run" hidden>
-        <div class="q-top"><span class="q-part" id="q-part"></span><span class="q-count" id="q-count"></span></div>
-        <div class="q-bar"><i id="q-prog"></i></div>
-        <p class="q-unlock" id="q-unlock"></p>
-        <h3 class="q-text" id="q-text"></h3>
-        <p class="q-hint" id="q-hint"></p>
-        <div class="q-opts" id="q-opts"></div>
-        <div class="q-nav">
-          <button class="q-back" id="q-back" type="button">← Câu trước</button>
-          <button class="btn" id="q-next" type="button" hidden>Tiếp tục <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="q-result" id="q-result" hidden></div>
-    </div>
+      <span class="tn-img"><img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ ảnh Bản đồ nghề 10 trụ cột" loading="lazy"></span>
+    </a>
   </div>
 </section>
-
-
-
 <section class="sec lt2-sec" id="lo-trinh">
   <div class="wrap">
     <div class="eg-lt">
@@ -2633,6 +2622,40 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     </a>
   </div>
 </section>
+<section class="sec vk-soft mv-sec" id="su-menh">
+  <div class="wrap">
+    <h2 class="st-h rv"><i>✦</i> Sứ mệnh <i>✦</i></h2>
+    <p class="mv2-p rv">Dưỡng Khỏe Việt sinh ra để giúp người làm nghề chăm sóc tại nhà <mark>vững tay</mark>, <mark>giữ được khách</mark> và <mark>khởi nghiệp với thương hiệu mang tên mình</mark>.</p>
+    <p class="mv2-p mv2-tuyen rv">Không cần đánh đổi sức khỏe hay sự bình yên của gia đình để kiếm sống.<br>Thu nhập đến từ <mark>tay nghề vững</mark>, <mark>sự tử tế</mark> và <mark>cách làm bài bản</mark>.</p>
+      <p class="mv2-p rv">Bằng <b>phương pháp đúng</b>, lộ trình rõ ràng và <mark>những người cùng chung giá trị</mark>.</p>
+      <div class="td-5h rv"><p class="td-5h-k">Người làm nghề đi cùng Dưỡng Khỏe Việt sẽ</p><ol><li><i>01</i><b>Nhẹ nhàng hơn</b><span>Lực từ thân người, đôi tay không còn gồng</span></li><li><i>02</i><b>Nhiều khách hơn</b><span>Mẹ ở lại, đặt thêm, giới thiệu người quen</span></li><li><i>03</i><b>Tự do hơn</b><span>Chủ động lịch, có giờ cho con và cho mình</span></li><li><i>04</i><b>Sống tốt hơn</b><span>Thu nhập đều hơn, sức khỏe được giữ gìn</span></li><li><i>05</i><b>Sự nghiệp bền hơn</b><span>Có thương hiệu riêng, có người làm cùng</span></li></ol></div>
+    <div class="dk-box rv"><p class="dk-k">Dưỡng khỏe là gì?</p><h3>Chăm mỗi ngày, để khỏe lâu</h3><p>Dưỡng khỏe là chăm sóc cơ thể mỗi ngày: trước khi mệt mỏi thành bệnh, và sau điều trị để cơ thể phục hồi tốt hơn. Không chờ đến lúc đau mới lo. Bắt đầu từ đôi tay, giấc ngủ, bữa ăn và nếp sống ngay trong nhà mình. Người làm nghề dưỡng khỏe mang điều đó đến từng gia đình, và giữ cho chính đôi tay mình bền lâu.</p><div class="dk-pill"><span>Hiểu đúng cơ thể</span><span>Chạm đúng cách</span><span>Sống khỏe mỗi ngày</span></div><p class="dk-spirit">Tinh thần Bích Thảo: <b>Người chăm sóc người khác cũng xứng đáng được chăm sóc.</b></p></div>
+  </div>
+</section>
+<section class="mv2-dark" aria-label="Tầm nhìn">
+  <div class="wrap">
+    <h2 class="st-h st-light rv"><i>✦</i> Tầm nhìn <i>✦</i></h2>
+    <p class="mv2-num mv2-word rv">Từng đôi tay</p>
+    <p class="mv2-big rv">được nâng đỡ để <em>khởi nghiệp chăm sóc tại nhà</em>,<br>sống khỏe, sống đủ, sống tự chủ bằng nghề.</p>
+    <p class="mv2-sub rv">Cùng nhau nâng tầm phụ nữ làm nghề chăm sóc mẹ và bé tại Việt Nam.</p>
+  </div>
+</section>
+<section class="sec vk-soft" aria-label="Giá trị cốt lõi">
+  <div class="wrap">
+    <div class="sm-vals rv">
+      <h2 class="arc-h" aria-label="Giá trị cốt lõi của Dưỡng Khỏe Việt"><svg viewBox="0 0 900 170" aria-hidden="true"><defs><path id="arcP" d="M70 150 Q450 -10 830 150"/><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#B8862F"/><stop offset=".5" stop-color="#E8C48E"/><stop offset="1" stop-color="#A8742F"/></linearGradient></defs><text><textPath href="#arcP" startOffset="50%" text-anchor="middle">GIÁ TRỊ CỐT LÕI CỦA DƯỠNG KHỎE VIỆT</textPath></text><text x="22" y="165" class="arc-st">✦</text><text x="848" y="165" class="arc-st">✦</text></svg></h2><p class="sm-vals-sub">Dành cho người làm nghề chăm sóc</p>
+      <div class="sm-vgrid">
+        <div><span>01</span><b>Chủ động chăm sóc bản thân</b><p>Giữ đôi tay, cơ thể và năng lượng để làm nghề lâu dài.</p></div>
+        <div><span>02</span><b>Chủ động dành thời gian</b><p>Cho gia đình, con cái và những điều ý nghĩa ngoài giờ làm.</p></div>
+        <div><span>03</span><b>Chủ động tài chính bền vững</b><p>Thu nhập đến từ tay nghề vững, sự tử tế và cách làm bài bản, không phụ thuộc may rủi.</p></div>
+        <div><span>04</span><b>Kết nối cộng đồng</b><p>Cùng học, cùng nâng đỡ nhau, không ai phải đi một mình.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 <section class="sec ai-sec" id="tro-ly-ai">
   <div class="wrap">
     <p class="vk-kicker center ai-k rv">✦ Góc AI · Công cụ đồng hành mỗi ngày ✦</p>
@@ -2688,17 +2711,6 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   </div>
 </section>
 
-<section class="sec td-why" id="vi-sao">
-  <div class="wrap narrow">
-    <a class="td-why-card" href="#su-menh">
-      <span class="td-why-k">Vì sao Dưỡng Khỏe Việt ra đời</span>
-      <span class="td-why-h">Người làm nghề không cần đánh đổi sức khỏe hay sự bình yên để kiếm sống.</span>
-      <span class="td-why-p">Đọc sứ mệnh, tầm nhìn và 4 giá trị mà Thảo cùng học viên giữ suốt hành trình: vì sao chọn chạm nhẹ, vì sao chọn đi chậm mà bền, và người làm nghề sẽ đi về đâu.</span>
-      <span class="td-why-tags"><i>Sứ mệnh</i><i>Dưỡng khỏe là gì</i><i>Tầm nhìn</i><i>4 giá trị</i></span>
-      <span class="td-why-go">Đọc trọn câu chuyện →</span>
-    </a>
-  </div>
-</section>
 <section class="vision dark vk-final" id="dang-ky">
   <span class="flame-mark" aria-hidden="true"></span>
   <div class="loang" aria-hidden="true"><div class="blob" style="width:560px;height:560px;background:#C63A22;top:-220px;left:-120px"></div></div>
@@ -3291,39 +3303,49 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     </div>
   </section>
 </div>
-<div class="story-page" id="su-menh" role="dialog" aria-modal="true" aria-label="Sứ mệnh, tầm nhìn và giá trị của Dưỡng Khỏe Việt">
+<div class="story-page" id="diem-nghen" role="dialog" aria-modal="true" aria-label="Trắc nghiệm nghề 10 trụ cột">
   <div class="sp-bar">
-    <span class="sp-title">Sứ mệnh · Tầm nhìn · Giá trị · Dưỡng Khỏe Việt</span>
-    <a class="sp-close" href="#vi-sao" aria-label="Quay lại trang chủ">✕ <span>Trang chủ</span></a>
+    <span class="sp-title">Trắc nghiệm nghề · Bản đồ 10 trụ cột</span>
+    <a class="sp-close" href="#tn-hook" aria-label="Quay lại trang chủ">✕ <span>Trang chủ</span></a>
   </div>
-<section class="sec vk-soft mv-sec" id="su-menh-noi">
-  <div class="wrap">
-    <h2 class="st-h rv"><i>✦</i> Sứ mệnh <i>✦</i></h2>
-    <p class="mv2-p rv">Dưỡng Khỏe Việt sinh ra để giúp người làm nghề chăm sóc tại nhà <mark>vững tay</mark>, <mark>giữ được khách</mark> và <mark>khởi nghiệp với thương hiệu mang tên mình</mark>.</p>
-    <p class="mv2-p mv2-tuyen rv">Không cần đánh đổi sức khỏe hay sự bình yên của gia đình để kiếm sống.<br>Thu nhập đến từ <mark>tay nghề vững</mark>, <mark>sự tử tế</mark> và <mark>cách làm bài bản</mark>.</p>
-      <p class="mv2-p rv">Bằng <b>phương pháp đúng</b>, lộ trình rõ ràng và <mark>những người cùng chung giá trị</mark>.</p>
-      <div class="td-5h rv"><p class="td-5h-k">Người làm nghề đi cùng Dưỡng Khỏe Việt sẽ</p><ol><li><i>01</i><b>Nhẹ nhàng hơn</b><span>Lực từ thân người, đôi tay không còn gồng</span></li><li><i>02</i><b>Nhiều khách hơn</b><span>Mẹ ở lại, đặt thêm, giới thiệu người quen</span></li><li><i>03</i><b>Tự do hơn</b><span>Chủ động lịch, có giờ cho con và cho mình</span></li><li><i>04</i><b>Sống tốt hơn</b><span>Thu nhập đều hơn, sức khỏe được giữ gìn</span></li><li><i>05</i><b>Sự nghiệp bền hơn</b><span>Có thương hiệu riêng, có người làm cùng</span></li></ol></div>
-    <div class="dk-box rv"><p class="dk-k">Dưỡng khỏe là gì?</p><h3>Chăm mỗi ngày, để khỏe lâu</h3><p>Dưỡng khỏe là chăm sóc cơ thể mỗi ngày: trước khi mệt mỏi thành bệnh, và sau điều trị để cơ thể phục hồi tốt hơn. Không chờ đến lúc đau mới lo. Bắt đầu từ đôi tay, giấc ngủ, bữa ăn và nếp sống ngay trong nhà mình. Người làm nghề dưỡng khỏe mang điều đó đến từng gia đình, và giữ cho chính đôi tay mình bền lâu.</p><div class="dk-pill"><span>Hiểu đúng cơ thể</span><span>Chạm đúng cách</span><span>Sống khỏe mỗi ngày</span></div><p class="dk-spirit">Tinh thần Bích Thảo: <b>Người chăm sóc người khác cũng xứng đáng được chăm sóc.</b></p></div>
-  </div>
-</section>
-<section class="mv2-dark" aria-label="Tầm nhìn">
-  <div class="wrap">
-    <h2 class="st-h st-light rv"><i>✦</i> Tầm nhìn <i>✦</i></h2>
-    <p class="mv2-num mv2-word rv">Từng đôi tay</p>
-    <p class="mv2-big rv">được nâng đỡ để <em>khởi nghiệp chăm sóc tại nhà</em>,<br>sống khỏe, sống đủ, sống tự chủ bằng nghề.</p>
-    <p class="mv2-sub rv">Cùng nhau nâng tầm phụ nữ làm nghề chăm sóc mẹ và bé tại Việt Nam.</p>
-  </div>
-</section>
-<section class="sec vk-soft" aria-label="Giá trị cốt lõi">
-  <div class="wrap">
-    <div class="sm-vals rv">
-      <h2 class="arc-h" aria-label="Giá trị cốt lõi của Dưỡng Khỏe Việt"><svg viewBox="0 0 900 170" aria-hidden="true"><defs><path id="arcP" d="M70 150 Q450 -10 830 150"/><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#B8862F"/><stop offset=".5" stop-color="#E8C48E"/><stop offset="1" stop-color="#A8742F"/></linearGradient></defs><text><textPath href="#arcP" startOffset="50%" text-anchor="middle">GIÁ TRỊ CỐT LÕI CỦA DƯỠNG KHỎE VIỆT</textPath></text><text x="22" y="165" class="arc-st">✦</text><text x="848" y="165" class="arc-st">✦</text></svg></h2><p class="sm-vals-sub">Dành cho người làm nghề chăm sóc</p>
-      <div class="sm-vgrid">
-        <div><span>01</span><b>Chủ động chăm sóc bản thân</b><p>Giữ đôi tay, cơ thể và năng lượng để làm nghề lâu dài.</p></div>
-        <div><span>02</span><b>Chủ động dành thời gian</b><p>Cho gia đình, con cái và những điều ý nghĩa ngoài giờ làm.</p></div>
-        <div><span>03</span><b>Chủ động tài chính bền vững</b><p>Thu nhập đến từ tay nghề vững, sự tử tế và cách làm bài bản, không phụ thuộc may rủi.</p></div>
-        <div><span>04</span><b>Kết nối cộng đồng</b><p>Cùng học, cùng nâng đỡ nhau, không ai phải đi một mình.</p></div>
+<section class="quiz-band dark" id="diem-nghen-noi">
+  <div class="loang" aria-hidden="true"><div class="blob" style="width:640px;height:640px;background:#6F8F78;top:-260px;left:-180px;opacity:.45"></div><div class="blob" style="width:520px;height:520px;background:#A3271C;bottom:-260px;right:-140px;opacity:.22;animation-duration:27s"></div></div>
+  <canvas class="sparkles" data-tone="dark" aria-hidden="true"></canvas>
+  <div class="wrap narrow rel qb-inner">
+    <span class="qb-eyebrow"><i aria-hidden="true"></i>Trắc nghiệm nghề · 4 phút · miễn phí<i aria-hidden="true"></i></span>
+    <h2 class="qb-q">Bạn đang <em>vững ở đâu</em> trong nghề?</h2>
+    <ul class="td-5c dk qb5"><li>Nhẹ nhàng hơn</li><li>Nhiều khách hơn</li><li>Tự do hơn</li><li>Sống tốt hơn</li><li>Sự nghiệp bền hơn</li></ul>
+    <p class="qb-lead2">Tay mỏi, khách đặt vài buổi rồi thôi, thu nhập lúc lên lúc xuống… <b>Bấm chọn là qua, không cần gõ chữ.</b> Làm xong, bạn cầm về 3 món:</p>
+    <div class="qb-gifts">
+      <div class="qb-g qb-g1"><img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ ảnh Bản đồ nghề 10 trụ cột" loading="lazy"><b>Ảnh Bản đồ nghề</b><span>10 trụ cột của riêng bạn, lưu và khoe được</span></div>
+      <div class="qb-g"><i>✋</i><b>Thử lực 30 giây</b><span>Biết ngay vì sao cổ tay mỏi, và cách đổi lực từ hôm nay</span></div>
+      <div class="qb-g"><i>🎙</i><b>Thảo nhắn thoại 1 phút</b><span>Chỉ ra một việc nên sửa trước · 20 suất mỗi tuần</span></div>
+    </div>
+    <button class="btn qb-btn" id="qb-open" type="button">Nhận Bản đồ nghề của tôi <span aria-hidden="true">→</span></button>
+    <p class="qb-mini">22 câu bấm chọn · khoảng 4 phút · không cần đăng nhập</p>
+    <div class="quiz" id="quiz-app" aria-live="polite" hidden>
+      <div class="q-start" id="q-start">
+        <p class="q-intro">Không có câu trả lời “xấu”. Chọn đúng với thực tế, bản đồ mới chính xác.</p>
+        <div class="q-fields">
+          <label for="q-name">Tên in lên Bản đồ nghề <small>(không bắt buộc)</small><input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Hoa"></label>
+          <label for="q-years">Số năm làm nghề <small>(không bắt buộc)</small><input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
+        </div>
+        <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu ngay <span aria-hidden="true">→</span></button>
+        <p class="q-note">Làm xong, bạn nhận <b>ảnh Bản đồ nghề 10 trụ cột</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ ra một việc nên sửa trước.</p>
       </div>
+      <div class="q-run" id="q-run" hidden>
+        <div class="q-top"><span class="q-part" id="q-part"></span><span class="q-count" id="q-count"></span></div>
+        <div class="q-bar"><i id="q-prog"></i></div>
+        <p class="q-unlock" id="q-unlock"></p>
+        <h3 class="q-text" id="q-text"></h3>
+        <p class="q-hint" id="q-hint"></p>
+        <div class="q-opts" id="q-opts"></div>
+        <div class="q-nav">
+          <button class="q-back" id="q-back" type="button">← Câu trước</button>
+          <button class="btn" id="q-next" type="button" hidden>Tiếp tục <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="q-result" id="q-result" hidden></div>
     </div>
   </div>
 </section>
@@ -3963,7 +3985,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       try{navigator.clipboard.writeText(txt).then(done,fall);}catch(e){fall();}
     });
     $('r-again').addEventListener('click',function(){ans=new Array(Q.length).fill(null);res.hidden=true;start.hidden=false;});
-    document.getElementById('diem-nghen').scrollIntoView({behavior:'smooth',block:'start'});
+    (document.getElementById('q-result')||document.getElementById('diem-nghen-noi')).scrollIntoView({behavior:'smooth',block:'start'});
     window.__qr={lv:lv,pk:pk,wrong:wrong.length};
     drawMap(name,years,avg,lv,good,weakest,wrong.length);
   }
@@ -4024,7 +4046,7 @@ document.querySelectorAll('.tw-tab').forEach(function(b){b.addEventListener('cli
     el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
   });
   var st=document.getElementById('vk-sticky'),pr=document.getElementById('nt-goi'),ft=document.querySelector('footer'),hero=document.querySelector('.hero-mf');
-  function upd(){var y=window.scrollY,h=hero?hero.offsetHeight:600;var qz=document.getElementById('diem-nghen'),q=qz.getBoundingClientRect(),f=ft.getBoundingClientRect();var inPrice=q.top<window.innerHeight&&q.bottom>0;var nearEnd=f.top<window.innerHeight;st.classList.toggle('on',y>h*.8&&!inPrice&&!nearEnd);}
+  function upd(){var y=window.scrollY,h=hero?hero.offsetHeight:600;var qz=document.getElementById('tn-hook'),q=qz.getBoundingClientRect(),f=ft.getBoundingClientRect();var inPrice=q.top<window.innerHeight&&q.bottom>0;var nearEnd=f.top<window.innerHeight;st.classList.toggle('on',y>h*.8&&!inPrice&&!nearEnd);}
   window.addEventListener('scroll',upd,{passive:true});upd();
 })();
 </script>
