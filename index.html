@@ -260,6 +260,13 @@ html body section.x-hero:not(#_){background:radial-gradient(45% 55% at 82% 40%,r
 html body .x-vc blockquote:not(#_){margin:0 0 16px;padding:0;border:0;background:none;font-size:clamp(17px,1.6vw,20px)!important;line-height:1.45;font-weight:700;color:#2B1611}
 .x-ini{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F2C9B8,#D98A68);color:#fff;font-weight:800;flex:none}
 @media(max-width:900px){.x-voices{grid-template-columns:1fr}.x-vc{grid-template-columns:130px 1fr;gap:16px;padding:14px}}
+</style><style id="x-me">
+.x-me{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.x-me img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px #D98A68,0 10px 24px -10px rgba(140,40,20,.55)}
+.x-me span{font-size:13.5px;color:#7A5A4C;line-height:1.35}.x-me b{display:block;font-size:17px;color:#2B1611}
+.r-unlock{margin:0 auto 26px;max-width:560px;text-align:left}
+.r-unlock-lead{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:#FFF3E6;border:1px solid #EED2AE;font-size:16px;line-height:1.6;color:#4A2A20}.r-unlock-lead b{color:#A3271C}
+html body .zalo-fab{display:none!important}
 </style></head><body>
 
 
@@ -2600,7 +2607,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 <section class="hero-mf x-hero">
   <div class="x-wrap x-hero-g">
     <div class="x-hero-t">
-      <p class="x-k">Bích Thảo · Chạm Từng Lớp</p>
+      <p class="x-me"><img src="img/ava-thao.jpg" alt="Bích Thảo" width="56" height="56"><span><b>Bích Thảo</b>Người phát triển Chạm Từng Lớp</span></p>
       <h1 class="x-h1">Tự do bằng nghề chăm sóc mẹ sau sinh tại nhà.</h1>
       <p class="x-lead">Huấn luyện nâng cao cho người làm nghề: nhẹ tay hơn, khách ở lại lâu hơn, sự nghiệp bền hơn.</p>
       <div class="x-cta"><a class="x-btn" href="#diem-nghen">Làm trắc nghiệm 4 phút</a><a class="x-link" href="#nen-tang">Chương trình Giữ Khách →</a></div>
@@ -2710,8 +2717,8 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   </div>
 </section>
 
-<a class="ai-fab" href="#tro-ly-ai" aria-label="Gặp Cô Thảo AI"><img src="img/thao-ai.jpg" alt=""><i></i><span class="ai-fab-tip">Hỏi Cô Thảo AI</span></a>
-<a class="zalo-fab" href="https://zalo.me/0967678787" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho Bích Thảo"><span class="zf-ring"></span><span class="zf-in">Zalo</span><span class="zf-tip">Nhắn Thảo</span></a>
+<a class="ai-fab" href="https://zalo.me/0967678787" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho Bích Thảo"><img src="img/thao-ai.jpg" alt=""><i></i><span class="ai-fab-tip">Nhắn Thảo qua Zalo</span></a>
+
 <div class="vk-sticky" id="vk-sticky" aria-hidden="true"><span><b>Bạn đang vững ở đâu?</b><i class="hide-m"> Xem bức tranh nghề của bạn qua 10 trụ cột, chỉ 5 phút</i></span><a class="btn js-open-quiz" href="#diem-nghen" tabindex="-1">Làm trắc nghiệm</a></div>
 
 <footer id="ket-noi">
@@ -3912,7 +3919,6 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     $('q-back').disabled=i===0;
     var box=$('q-opts'); box.innerHTML='';
     var oldT=document.getElementById('q-try'); if(oldT) oldT.remove();
-    if(x.test) box.parentNode.insertBefore(tryBox(), box);
     var nb=$('q-next'); nb.hidden=!(x.multi||x.free);
     nb.innerHTML=(i===Q.length-1?'Xem kết quả':'Tiếp tục')+' <span aria-hidden="true">→</span>';
     if(x.free){
@@ -3935,7 +3941,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
   function tryBox(){
     clearInterval(tryTimer);
     var d=document.createElement('div'); d.className='q-try'; d.id='q-try';
-    d.innerHTML='<p class="q-try-k">✦ Thử ngay 30 giây, trước khi chọn</p><p class="q-try-h">Lực từ tay hay từ chân?</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái, gồng cổ tay</b> như khi bạn cần ấn sâu.</p></div><button type="button" class="btn btn-gold q-try-go" id="q-trygo">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><p><b>Cổ tay và ngón cái của bạn thấy sao?</b></p><div><button type="button" data-f="0">Lần 2 nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Không thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p></div>';
+    d.innerHTML='<p class="q-try-k">🔓 Bí kíp mở khóa riêng cho bạn</p><p class="q-try-h">Lực từ tay hay từ chân?</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái, gồng cổ tay</b> như khi bạn cần ấn sâu.</p></div><button type="button" class="btn btn-gold q-try-go" id="q-trygo">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><p><b>Cổ tay và ngón cái của bạn thấy sao?</b></p><div><button type="button" data-f="0">Lần 2 nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Không thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p></div>';
     var SAY=['Đó là lực từ trọng tâm cơ thể. Tay bạn chỉ dẫn lực, không phải tạo lực. Làm cả ngày 4–5 ca mà cổ tay không mỏi bắt đầu từ đây.','Bạn đã cảm nhận được. Lần sau thử đứng chân trước chân sau và chuyển trọng tâm chậm hơn, sẽ thấy rõ hơn.','Không sao. Đổi thế đứng là kỹ năng cần người chỉnh trực tiếp. Gửi kết quả cho Thảo ở cuối bài, Thảo chỉ cho bạn.'];
     setTimeout(function(){
       var go=document.getElementById('q-trygo'); if(!go) return;
@@ -3944,7 +3950,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
         function tick(){
           var left=t<15?15-t:30-t; document.getElementById('q-dialn').textContent=left; document.getElementById('q-dial').style.setProperty('--p',(t%15)/15*100);
           if(t===15) document.getElementById('q-tryst').innerHTML='Lần 2: <b>cả bàn tay đặt lên, cổ tay thẳng và mềm</b>. Đẩy nhẹ từ chân và hông, nghiêng người về phía tay.';
-          if(t>=30){clearInterval(tryTimer);document.getElementById('q-dialn').textContent='✓';document.getElementById('q-dial').style.setProperty('--p',100);document.getElementById('q-tryst').innerHTML='Xong. Giờ chọn đáp án đúng với cách bạn vẫn làm hằng ngày nhé.';document.getElementById('q-tryfb').hidden=false;return;}
+          if(t>=30){clearInterval(tryTimer);document.getElementById('q-dialn').textContent='✓';document.getElementById('q-dial').style.setProperty('--p',100);document.getElementById('q-tryst').innerHTML='Xong. Cổ tay và ngón cái của bạn thấy khác chưa?';document.getElementById('q-tryfb').hidden=false;return;}
           t++;
         }
         tick(); tryTimer=setInterval(tick,1000);
@@ -4025,6 +4031,11 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     $('r-again').addEventListener('click',function(){ans=new Array(Q.length).fill(null);res.hidden=true;start.hidden=false;});
     (document.getElementById('q-result')||document.getElementById('diem-nghen-noi')).scrollIntoView({behavior:'smooth',block:'start'});
     window.__qr={lv:lv,pk:pk,wrong:wrong.length};
+    (function(){var it=Q.findIndex(function(x){return x.test}),c=it>-1?ans[it]:null,rm=document.querySelector('.r-map');if(!rm)return;
+      var LEAD=['Bạn đang dồn lực vào <b>ngón cái và cổ tay</b>. Đây là lý do tay mỏi rã rời sau mỗi ca, và khách thấy đau mà không thả lỏng được.','Bạn đã biết dùng lực từ <b>chân và hông</b>. 30 giây này giúp bạn kiểm tra mình đã làm đúng tới đâu.','Bạn đang <b>cúi người, dồn sức từ vai và lưng</b>. Làm lâu, lưng bạn sẽ mỏi trước cả tay.','Bạn chưa để ý lực của mình đến từ đâu. 30 giây này cho bạn thấy ngay trên tay mình.'];
+      var w=document.createElement('div');w.className='r-unlock';w.innerHTML='<p class="r-unlock-lead">'+(c!==null&&LEAD[c]?LEAD[c]:LEAD[3])+'</p>';
+      var tb=tryBox();tb.querySelector('.q-try-h').textContent='Đổi lực trong 30 giây, tay nhẹ ngay hôm nay';w.appendChild(tb);
+      rm.parentNode.insertBefore(w,rm.nextSibling);})();
     drawMap(name,years,avg,lv,good,weakest,wrong.length);
   }
   function loadI(src){return new Promise(function(ok){var m=new Image();m.onload=function(){ok(m)};m.onerror=function(){ok(null)};m.src=src;});}
