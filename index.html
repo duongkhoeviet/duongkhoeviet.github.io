@@ -244,6 +244,22 @@ html body #su-menh.x-sec:not(#_),html body #hoc-vien-noi.x-sec:not(#_){backgroun
 .x-five li{background:linear-gradient(135deg,#FFF6E6,#F9E3BF);border-color:#E8C98F!important}
 .x-dk{background:linear-gradient(150deg,#FFF6EA,#F8E6CC)!important;border:1px solid #EED6AE}
 .x-band{background:linear-gradient(120deg,#6E1D12,#8E2416 50%,#B4462A)!important}
+</style><style id="x-portrait">
+/* Pha màu theo ảnh chân dung: hồng phấn · đất nung · kem */
+html body section.x-hero:not(#_){background:radial-gradient(45% 55% at 82% 40%,rgba(236,170,150,.38),transparent 70%),radial-gradient(40% 45% at 95% 95%,rgba(196,98,56,.22),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(247,214,170,.35),transparent 70%),linear-gradient(180deg,#FCF5F0,#F7EAE1)!important}
+.x-hero-p{position:relative}
+.x-hero-p:before{content:"";position:absolute;left:50%;bottom:0;width:86%;aspect-ratio:1;transform:translateX(-46%);border-radius:50%;background:radial-gradient(circle at 50% 40%,#F6D9CC,#EBB9A2 55%,rgba(214,130,95,.0) 72%);z-index:-1}
+.x-k{color:#B4562F!important}
+.x-h1{color:#2B1611!important}
+.x-btn{background:linear-gradient(135deg,#C2643A,#8E2416 70%)!important}
+.x-btn:hover{background:linear-gradient(135deg,#D0703F,#9E2B18 70%)!important}
+.x-cred b{color:#8E2416!important}
+.x-voices{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.x-vc{margin:0;display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center;padding:20px;border-radius:24px;background:rgba(255,250,244,.75);box-shadow:0 20px 50px -34px rgba(90,30,15,.45);border:1px solid rgba(214,150,110,.25)}
+.x-vc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#2A0B07}
+html body .x-vc blockquote:not(#_){margin:0 0 16px;padding:0;border:0;background:none;font-size:clamp(17px,1.6vw,20px)!important;line-height:1.45;font-weight:700;color:#2B1611}
+.x-ini{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F2C9B8,#D98A68);color:#fff;font-weight:800;flex:none}
+@media(max-width:900px){.x-voices{grid-template-columns:1fr}.x-vc{grid-template-columns:130px 1fr;gap:16px;padding:14px}}
 </style></head><body>
 
 
@@ -2602,10 +2618,10 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     <div class="x-proof">
       <figure class="x-vid"><video src="media/doi-tay-hoc-vien.mp4" poster="img/doi-tay-hoc-vien.jpg" controls playsinline preload="none" aria-label="Đôi tay học viên đang chăm khách"></video><figcaption>Đôi tay học viên · bật tiếng để nghe khách</figcaption></figure>
       <div class="x-chats">
-        <img src="img/fb/gk-h2.jpg" alt="Tin nhắn khách: từ 5 buổi lên 20 rồi 30, đã che tên" loading="lazy">
-        <img src="img/fb/gk-d.jpg" alt="Tin nhắn khách: book hết 6 tháng, đã che tên" loading="lazy">
-        <img src="img/fb/gk-e.jpg" alt="Tin nhắn khách: gia hạn thêm 3 tháng, đã che tên" loading="lazy">
-        <img src="img/fb/gk-i.jpg" alt="Tin nhắn khách: không làm đau, dễ chịu, đã che tên" loading="lazy">
+        <img src="img/fb/gk-h2-hl.jpg" alt="Tin nhắn khách: từ 5 buổi lên 20 rồi 30, đã che tên" loading="lazy">
+        <img src="img/fb/gk-d-hl.jpg" alt="Tin nhắn khách: book hết 6 tháng, đã che tên" loading="lazy">
+        <img src="img/fb/gk-e-hl.jpg" alt="Tin nhắn khách: gia hạn thêm 3 tháng, đã che tên" loading="lazy">
+        <img src="img/fb/gk-i-hl.jpg" alt="Tin nhắn khách: không làm đau, dễ chịu, đã che tên" loading="lazy">
       </div>
     </div>
     <p class="x-note">Tin nhắn thật của khách gửi học viên, đã che tên. Kết quả mỗi người mỗi khác.</p>
@@ -2639,13 +2655,18 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 </section>
 
 <section class="x-sec" id="hoc-vien-noi">
-  <div class="x-wrap x-voice">
-    <figure class="x-vid"><video src="media/my-noi-ve-thao-v2.mp4" poster="img/my-noi-ve-thao-v2.jpg" controls playsinline preload="none" aria-label="My kể về Bích Thảo"></video></figure>
-    <div>
-      <p class="x-k">Học viên nói</p>
-      <blockquote class="x-quote">“Người vừa giỏi, vừa dẫn dắt người khác bằng sự yêu thương thì thật sự rất hiếm có.”</blockquote>
-      <p class="x-who"><img src="img/ava-my.jpg" alt="" width="44" height="44"><span><b>My</b>Sáng lập Tâm An Babycare</span></p>
-      <a class="x-link" href="#chuyen-cua-my">Đọc chuyện của My →</a>
+  <div class="x-wrap">
+    <p class="x-k">Họ nói về Thảo</p>
+    <h2 class="x-h2">Người được Thảo đồng hành kể lại.</h2>
+    <div class="x-voices">
+      <figure class="x-vc">
+        <video src="media/my-noi-ve-thao-v2.mp4" poster="img/my-noi-ve-thao-v2.jpg" controls playsinline preload="none" aria-label="My kể về Bích Thảo"></video>
+        <figcaption><blockquote>“Người vừa giỏi, vừa dẫn dắt người khác bằng sự yêu thương thì thật sự rất hiếm có.”</blockquote><p class="x-who"><img src="img/ava-my.jpg" alt="" width="40" height="40"><span><b>My</b>Học viên · Sáng lập Tâm An Babycare</span></p><a class="x-link" href="#chuyen-cua-my">Đọc chuyện của My →</a></figcaption>
+      </figure>
+      <figure class="x-vc">
+        <video src="media/m-fb-khach1.mp4" poster="img/fb-khach1.jpg" controls playsinline preload="none" aria-label="Chị Hương, 40 tuổi, kể cảm nhận sau những buổi được Thảo chạm"></video>
+        <figcaption><blockquote>Cảm nhận sau những buổi được Thảo chạm, bằng Phương pháp Chạm Từng Lớp.</blockquote><p class="x-who"><span class="x-ini">H</span><span><b>Chị Hương, 40 tuổi</b>Khách của Thảo</span></p><a class="x-link" href="cham-thuong.html">Xem lớp Chạm Thương →</a></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -3631,8 +3652,8 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <p class="gkfb-lead">Tin nhắn thật từ khách của hai học viên đã học cùng Bích Thảo. Mẹ ở lại đến hết cữ, rồi tự đặt thêm.</p>
 <figure class="dt-hv"><video src="media/doi-tay-hoc-vien.mp4" poster="img/doi-tay-hoc-vien.jpg" controls playsinline preload="none" aria-label="Đôi tay học viên đang chăm khách, không lộ mặt"></video><figcaption><b>Đôi tay học viên của Thảo</b>Không gồng tay, dồn trọng lượng cơ thể. Bật tiếng để nghe khách nói.</figcaption></figure>
       <div class="gkfb-grid">
-        <article class="gkfb-card"><p class="gkfb-tag">Học viên chăm mẹ ở cữ</p><h4>Từ 5 buổi lên 20, rồi đặt tiếp 30</h4><ul><li>Một mẹ đặt 5 buổi, sau đó nâng lên 20 buổi, rồi đặt tiếp 30. Một mẹ khác từ 10 buổi lên 30.</li><li>Khách nhắn lại: <b>“đi lực mà không làm đau, cảm thấy dễ chịu, thoải mái.”</b></li></ul><p class="gkfb-say">“Bình thường khách đặt 30 buổi là xịn lắm rồi, mà mẹ này từ 5 buổi lên 20, xong lại đặt tiếp 30.” <span>Học viên kể với Bích Thảo</span></p><div class="gkfb-strip"><figure><a href="img/fb/gk-f.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-f.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Khách nâng gói, đặt thêm buổi</figcaption></figure><figure><a href="img/fb/gk-h2.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-h2.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Học viên kể: từ 5 buổi lên 20, rồi 30</figcaption></figure><figure><a href="img/fb/gk-i.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-i.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Khách khen: không làm đau, dễ chịu</figcaption></figure></div></article>
-        <article class="gkfb-card"><p class="gkfb-tag">Học viên chăm sóc tại nhà</p><h4>Chốt lịch từ khi còn bầu, rồi book dài hạn</h4><ul><li>Mẹ bầu chốt lịch với học viên từ trước khi sinh.</li><li>Khách <b>book hết 6 tháng</b> ngay một lần.</li><li>Khách gia hạn vì <b>“ở nhà thấy cô làm quá tốt nên gia hạn thêm 3 tháng nữa”</b>.</li></ul><div class="gkfb-strip"><figure><a href="img/fb/gk-d.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-d.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Book hết 6 tháng</figcaption></figure><figure><a href="img/fb/gk-e.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-e.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Gia hạn thêm 3 tháng</figcaption></figure><figure><a href="img/fb/gk-b.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-b.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Mẹ bầu chốt gói từ trước khi sinh</figcaption></figure><figure><a href="img/fb/gk-a.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-a.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Chuyển cọc, giữ lịch cho 2 mẹ con</figcaption></figure><figure><a href="img/fb/gk-c.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-c.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Đặt thêm tháng thứ 3</figcaption></figure></div></article>
+        <article class="gkfb-card"><p class="gkfb-tag">Học viên chăm mẹ ở cữ</p><h4>Từ 5 buổi lên 20, rồi đặt tiếp 30</h4><ul><li>Một mẹ đặt 5 buổi, sau đó nâng lên 20 buổi, rồi đặt tiếp 30. Một mẹ khác từ 10 buổi lên 30.</li><li>Khách nhắn lại: <b>“đi lực mà không làm đau, cảm thấy dễ chịu, thoải mái.”</b></li></ul><p class="gkfb-say">“Bình thường khách đặt 30 buổi là xịn lắm rồi, mà mẹ này từ 5 buổi lên 20, xong lại đặt tiếp 30.” <span>Học viên kể với Bích Thảo</span></p><div class="gkfb-strip"><figure><a href="img/fb/gk-f.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-f.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Khách nâng gói, đặt thêm buổi</figcaption></figure><figure><a href="img/fb/gk-h2-hl.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-h2-hl.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Học viên kể: từ 5 buổi lên 20, rồi 30</figcaption></figure><figure><a href="img/fb/gk-i-hl.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-i-hl.jpg" alt="Tin nhắn khách đặt thêm buổi với học viên, đã che tên" loading="lazy"></a><figcaption>Khách khen: không làm đau, dễ chịu</figcaption></figure></div></article>
+        <article class="gkfb-card"><p class="gkfb-tag">Học viên chăm sóc tại nhà</p><h4>Chốt lịch từ khi còn bầu, rồi book dài hạn</h4><ul><li>Mẹ bầu chốt lịch với học viên từ trước khi sinh.</li><li>Khách <b>book hết 6 tháng</b> ngay một lần.</li><li>Khách gia hạn vì <b>“ở nhà thấy cô làm quá tốt nên gia hạn thêm 3 tháng nữa”</b>.</li></ul><div class="gkfb-strip"><figure><a href="img/fb/gk-d-hl.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-d-hl.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Book hết 6 tháng</figcaption></figure><figure><a href="img/fb/gk-e-hl.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-e-hl.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Gia hạn thêm 3 tháng</figcaption></figure><figure><a href="img/fb/gk-b.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-b.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Mẹ bầu chốt gói từ trước khi sinh</figcaption></figure><figure><a href="img/fb/gk-a.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-a.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Chuyển cọc, giữ lịch cho 2 mẹ con</figcaption></figure><figure><a href="img/fb/gk-c.jpg" target="_blank" rel="noopener"><img src="img/fb/gk-c.jpg" alt="Tin nhắn khách đặt lịch và gia hạn với học viên, đã che tên" loading="lazy"></a><figcaption>Đặt thêm tháng thứ 3</figcaption></figure></div></article>
       </div>
       <p class="vk-small center" style="margin-top:14px">Đã che tên khách và ảnh đại diện. Vuốt ngang để xem thêm ảnh, bấm vào ảnh để xem rõ.</p>
     </div>
