@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay An Dưỡng · 10 bài tự học miễn phí · Dưỡng Khỏe Việt</title>
+<meta name="description" content="10 bài tự học dưỡng khỏe cho cả nhà: mỗi bài 5 phút, nhớ nhanh, tự chăm hôm nay và 3 câu kiểm tra nhẹ. Miễn phí.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hv.css">
+<style>
+/* IDEA: một bàn thờ ánh sáng nhỏ: 10 ngọn đèn dầu, mỗi bài học xong thắp thêm một ngọn.
+   Giọng dịu, chậm, không giục giã: dành cho người đang phải tạm nghỉ vì sức khỏe hoặc tới kỳ. */
+:root{--mint-d:#2F7A68;--flame:#FFB547}
+.bar{background:linear-gradient(90deg,#3A0F0C,#5A1F1C 55%,#2F5F55);color:#F6E3CC;font-size:14px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;min-height:44px;padding-top:6px;padding-bottom:6px}
+.bar a{color:#F3CC94;font-weight:600}
+.hero{text-align:center;padding:46px 0 10px}
+.hero .kick{display:inline-block;background:rgba(205,239,227,.75);border:1px solid rgba(47,122,104,.35);border-radius:999px;padding:5px 14px;-webkit-text-fill-color:var(--mint-d);color:var(--mint-d)}
+.hero h1{font:600 clamp(44px,7vw,82px)/1.02 var(--f-d);margin:14px 0 12px;color:#3A0F0C}
+.hero .lead{max-width:640px;margin:0 auto;font-size:18.5px;color:var(--soft)}
+
+/* hàng đèn */
+.altar{position:relative;margin:34px auto 6px;max-width:920px;padding:26px 18px 20px;border-radius:28px;background:linear-gradient(180deg,rgba(255,253,249,.55),rgba(250,240,226,.85));border:1px solid rgba(176,122,62,.25);box-shadow:0 30px 60px -40px rgba(58,15,12,.6)}
+.altar::before{content:"";position:absolute;left:8%;right:8%;bottom:18px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(176,122,62,.35),transparent)}
+.lamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;position:relative}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;font:600 12px var(--f-b);color:var(--soft)}
+.lamp .fl{width:14px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#D9CBB8;opacity:.5;transform-origin:50% 100%;transition:all .6s}
+.lamp .cup{width:38px;height:16px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#C98E4E,#8E5A2B);box-shadow:inset 0 3px 0 rgba(255,236,200,.5)}
+.lamp.on .fl{opacity:1;background:radial-gradient(circle at 50% 70%,#FFF6D8 0,#FFD27A 35%,#FF9A3C 70%,rgba(255,120,40,0) 100%);box-shadow:0 0 18px 6px rgba(255,190,90,.55),0 0 46px 16px rgba(255,200,120,.25);animation:flick 2.4s ease-in-out infinite}
+.lamp.on:nth-child(2n) .fl{animation-duration:2.9s}.lamp.on:nth-child(3n) .fl{animation-duration:2.1s}
+.lamp.new .fl{animation:ignite 1.2s cubic-bezier(.2,1.4,.4,1) both,flick 2.4s 1.2s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(1.06,.96) rotate(2deg)}60%{transform:scale(.96,1.05) rotate(-2deg)}}
+@keyframes ignite{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.altar p{margin:16px 0 0;text-align:center;font-weight:600;color:#3A0F0C}
+.altar p small{display:block;font-weight:400;color:var(--soft)}
+@media(max-width:620px){.lamps{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:16px}}
+
+/* hôm nay */
+.today{max-width:920px;margin:22px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;background:rgba(255,253,249,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(158,217,198,.6);border-radius:20px;padding:16px 20px}
+.today b{font:600 18px var(--f-d);color:#3A0F0C}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{border:1.5px solid rgba(158,217,198,.8);background:#FFFDF9;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-weight:600;font-size:14.5px;color:#3A0F0C}
+.moods button.on{background:linear-gradient(135deg,#2F7A68,#1F5A4C);color:#fff;border-color:#2F7A68}
+.today .tip{grid-column:1/-1;margin:0;font-size:15.5px;color:#24453D}
+@media(max-width:620px){.today{grid-template-columns:minmax(0,1fr)}}
+
+/* danh sách bài */
+.sec{padding:34px 0}
+.sec-h{display:block;margin-bottom:16px}
+.sec-h h2{font:600 clamp(26px,3.4vw,36px)/1.15 var(--f-d);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ls{position:relative;text-align:left;cursor:pointer;border:1px solid rgba(158,217,198,.6);background:rgba(255,253,249,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px;padding:18px 18px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center;transition:transform .2s,box-shadow .2s}
+.ls:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(47,122,104,.6)}
+.ls .ic{grid-row:1/3;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#FFF6E6,#F3E2C6);box-shadow:inset 0 0 0 1px rgba(176,122,62,.25)}
+.ls b{font:600 18px/1.25 var(--f-d);color:#3A0F0C}
+.ls small{color:var(--soft);font-size:13.5px}
+.ls .n{position:absolute;top:10px;right:14px;font:600 12px var(--f-b);letter-spacing:.1em;color:var(--gold)}
+.ls .st{grid-column:1/-1;margin-top:10px;font-size:13px;font-weight:600;color:var(--soft);display:flex;gap:8px;align-items:center}
+.ls.lit{border-color:rgba(255,181,71,.7);box-shadow:0 0 0 3px rgba(255,214,140,.25)}
+.ls.lit .ic{background:radial-gradient(circle at 50% 60%,#FFF1CC,#FFD48A);box-shadow:0 0 18px rgba(255,190,90,.6)}
+.ls.lit .st{color:#9A5B12}
+
+/* bài học */
+.lesson{display:none}
+.lesson.show{display:block;animation:up .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+.lhead .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:linear-gradient(160deg,#FFF6E6,#F3E2C6)}
+.lhead h2{font:600 clamp(28px,3.8vw,40px)/1.1 var(--f-d);margin:0;color:#3A0F0C}
+.lhead small{display:block;color:var(--soft);font-size:15px}
+.lhead .back{margin-left:auto}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.steps3 button{border:1.5px solid rgba(158,217,198,.7);background:rgba(255,253,249,.8);border-radius:14px;padding:10px 12px;min-height:52px;cursor:pointer;font-weight:600;font-size:14.5px;color:#3A0F0C;display:flex;gap:8px;align-items:center;justify-content:center}
+.steps3 button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#F3ECE2}
+.steps3 button.on{background:linear-gradient(135deg,#2F7A68,#1F5A4C);color:#fff;border-color:#2F7A68}
+.steps3 button.on i{background:rgba(255,255,255,.25)}
+.steps3 button.dn i{background:#2E9D5F;color:#fff}
+@media(max-width:560px){.steps3 button{font-size:13px;padding:8px}}
+.panel{background:rgba(255,253,249,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(158,217,198,.6);border-radius:24px;padding:24px;box-shadow:0 26px 50px -38px rgba(47,122,104,.6)}
+.quote{position:relative;margin:0 0 12px;padding:14px 18px 14px 46px;border-radius:16px;background:linear-gradient(100deg,#FFF7EA,#FFFDF9);border:1px solid rgba(176,122,62,.25);font:500 19px/1.45 var(--f-d);color:#3A0F0C}
+.quote::before{content:"“";position:absolute;left:14px;top:2px;font:700 44px var(--f-d);color:var(--gold)}
+.add{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:rgba(205,239,227,.6);border:1px solid rgba(47,122,104,.3);font-size:15.5px;color:#1F4A40}
+.add b{display:inline-block;margin-right:6px;background:#2F7A68;color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;letter-spacing:.04em}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(158,217,198,.7);background:#FFFDF9;margin-bottom:10px;cursor:pointer;font-size:16.5px;transition:background .3s,box-shadow .3s}
+.task input{width:24px;height:24px;accent-color:#2F7A68;flex:none;margin-top:2px}
+.task.ok{background:linear-gradient(100deg,#EAF7F0,#FFFDF9);box-shadow:0 0 0 3px rgba(46,157,95,.15)}
+.task.ok span{color:#1F5A3E}
+.soft{color:var(--soft);font-size:14.5px;margin:4px 0 14px}
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+/* trắc nghiệm, cùng kiểu Bản đồ cơ thể */
+.qzh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:-24px -24px 16px;padding:12px 24px;border-radius:24px 24px 0 0;background:linear-gradient(135deg,#2F7A68,#1F5A4C);color:#fff}
+.qzh span{font:700 14px var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+.qzh em{font-style:normal;font-size:13px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+.qq{font:600 clamp(20px,2.4vw,24px)/1.3 var(--f-d);color:#3A0F0C;margin:0 0 14px}
+.ops{display:grid;gap:8px;counter-reset:op}
+.op{display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:#FFFCF6;border-radius:14px;padding:11px 14px;min-height:52px;font-size:16px;transition:border-color .2s,transform .15s}
+.op::before{counter-increment:op;content:counter(op,upper-alpha);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--f-b);background:#F3ECE2;color:var(--deep);border:1.5px solid rgba(176,122,62,.45)}
+.op:hover:not(:disabled){border-color:var(--mint-d);transform:translateX(3px)}
+.op.ok{background:#E6F4EC;border-color:#2E9D5F;font-weight:600}.op.ok::before{background:#2E9D5F;color:#fff;border-color:#2E9D5F}
+.op.no{background:#FBEDEA;border-color:#C75B4E}.op.no::before{background:#C0392B;color:#fff;border-color:#C0392B}
+.op:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 16px;border-radius:14px;font-size:15.5px}
+.fb.good{background:linear-gradient(120deg,#1F6B42,#2E9D5F 55%,#3DBB76);color:#fff;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.fb.bad{background:#FFF1EE;border:1.5px solid #E9A79E;color:#5E140D}
+.fb b{display:block;font:700 18px var(--f-d)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.done{text-align:center}
+.done .big{font:600 clamp(48px,7vw,72px)/1 var(--f-d);color:#9A5B12;margin:8px 0}
+.done .lamp{margin:0 auto;transform:scale(1.8);transform-origin:50% 100%;height:80px;justify-content:flex-end}
+.gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(246,240,232,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gate.hide{display:none}
+.gate .card{max-width:460px;padding:30px;text-align:center}
+.gate h3{font:600 26px/1.2 var(--f-d);margin:8px 0}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.fx i{position:absolute;width:8px;height:12px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.lamp.on .fl,.lamp.new .fl,.lesson.show,.fb.good{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Miễn phí cho mọi người · Ghi danh để lưu tiến độ</span><a href="../ban-do-co-the/">Bản đồ cơ thể →</a></div></div>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="../"><img src="../../img/logo.png" alt="Logo Dưỡng Khỏe Việt"><span><b>GÓC HỌC VIÊN</b><small>HỌC HIỂU · THỰC HÀNH · CHĂM CẢ NHÀ</small></span></a>
+  <ul class="menu"><li><a href="../ban-do-co-the/">Bản đồ cơ thể</a></li><li><a href="../">Các khóa học</a></li></ul>
+  <button class="btn out" id="snd" aria-pressed="true">Âm thanh: Bật</button>
+  <button class="btn" data-profile>Ghi danh học viên</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <span class="kick">Miễn phí · 10 bài · mỗi bài 5 phút</span>
+  <h1>Sổ tay <i>An Dưỡng</i></h1>
+  <p class="lead">Tạm nghỉ vì sức khỏe hay đang tới kỳ cũng không sao. Mỗi ngày một bài nhỏ, nằm nghỉ cũng học được. Học xong một bài, thắp thêm một ngọn đèn.</p>
+  <div class="altar"><div class="lamps" id="lamps"></div><p id="altarTxt"></p></div>
+  <div class="today">
+    <b>Hôm nay cơ thể mình thế nào?</b>
+    <div class="moods" id="moods"><button data-m="khoe">🌤 Khá khỏe</button><button data-m="met">🌧 Hơi mệt</button><button data-m="ky">🌸 Đang tới kỳ</button></div>
+    <p class="tip" id="tip"></p>
+  </div>
+</section>
+
+<section class="sec" id="list">
+  <div class="sec-h"><span class="kick">10 bài tự học</span><h2>Chọn một bài, học theo nhịp của mình</h2></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec lesson" id="lesson" aria-live="polite"></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© Dưỡng Khỏe Việt · Nội dung rút từ tài liệu "Thấu hiểu sức khỏe", có bổ sung theo WHO, NHS. Để học và tự chăm tại nhà, không thay cho khám và điều trị.</span>
+  <span><a href="../">← Góc học viên</a> · Zalo Thảo 0967 678 787</span>
+</div></footer>
+
+<div class="gate hide" id="gate"><div class="card">
+  <span class="kick">Miễn phí cho mọi người</span>
+  <h3>Ghi danh để mở Sổ tay An Dưỡng</h3>
+  <p class="note" style="font-size:15px">Chỉ cần họ tên, số Zalo và khu vực. Thảo dùng để lưu tiến độ và hỏi thăm khi mình đang tạm nghỉ.</p>
+  <button class="btn" id="gateGo">Ghi danh và bắt đầu →</button>
+</div></div>
+
+<script src="data.js"></script>
+<script src="../hv.js"></script>
+<script>
+{
+const L=window.SOTAY,$=id=>document.getElementById(id),esc=HV.esc;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st=Object.assign({best:{},tick:{},mood:null},HV.get('sotay',{}));const save=()=>HV.set('sotay',st);
+const lit=id=>(st.best[id]||0)>=20&&Object.values(st.tick[id]||{}).some(Boolean);
+
+/* âm thanh nhẹ */
+let snd=HV.get('snd',true),ac=null;
+function tone(seq){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
+ for(const[f,d,v]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.8}}catch(e){}}
+const S={tap:()=>tone([[660,.07,.05]]),ok:()=>tone([[660,.18],[990,.3]]),no:()=>tone([[392,.22,.1],[330,.3,.08]]),bell:()=>tone([[528,.5,.14],[792,.7,.1],[1056,1.1,.08]])};
+function paintSnd(){$('snd').textContent=(snd?'🔊':'🔇')+(innerWidth>600?' Âm thanh: '+(snd?'Bật':'Tắt'):'');$('snd').setAttribute('aria-pressed',snd)}
+$('snd').onclick=()=>{snd=!snd;HV.set('snd',snd);paintSnd();S.tap()};paintSnd();
+function rain(){if(reduce)return;const box=document.createElement('div');box.className='fx';document.body.appendChild(box);const C=['#FFD27A','#F3CC94','#9ED9C6','#FFB547','#FFF6E6'];
+ for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'vw';s.style.top='-20px';s.style.background=C[i%5];box.appendChild(s);
+  s.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*160}px,${innerHeight+60}px) rotate(${Math.random()*720}deg)`}],{duration:2200+Math.random()*1500,delay:Math.random()*400,easing:'cubic-bezier(.3,.2,.6,1)',fill:'forwards'})}
+ setTimeout(()=>box.remove(),4200)}
+
+/* ghi danh: miễn phí nhưng cần thông tin */
+function gate(){const locked=!HV.profile();$('gate').classList.toggle('hide',!locked);return locked}
+$('gateGo').onclick=()=>HV.openProfile();
+HV.onChange=()=>{gate();HV.visit()};
+
+/* đèn */
+function paintLamps(newId){
+ const n=L.filter(l=>lit(l.id)).length,pts=L.reduce((s,l)=>s+(st.best[l.id]||0),0);
+ $('lamps').innerHTML=L.map((l,i)=>`<button class="lamp ${lit(l.id)?'on':''} ${l.id===newId?'new':''}" data-i="${i}" aria-label="Bài ${i+1}: ${esc(l.t)}${lit(l.id)?' · đã thắp':''}"><span class="fl"></span><span class="cup"></span>${i+1}</button>`).join('');
+ $('lamps').querySelectorAll('.lamp').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ $('altarTxt').innerHTML=n===L.length?`Đã thắp đủ ${L.length} ngọn đèn 🪷<small>${pts}/${L.length*30} điểm · cảm ơn mình đã kiên nhẫn với chính mình</small>`:`Đã thắp ${n}/${L.length} ngọn đèn<small>${pts} điểm · học xong bài và làm 1 việc tự chăm để thắp đèn</small>`;
+}
+/* hôm nay */
+const TIPS={khoe:'Tuyệt quá. Hôm nay mình học trọn một bài: đọc, làm 1 việc tự chăm, rồi trả lời 3 câu.',
+ met:'Nghỉ cũng là học. Hôm nay chỉ cần đọc phần "Nhớ nhanh" và chọn việc tự chăm nhẹ nhất. Câu hỏi để mai làm cũng được.',
+ ky:'Những ngày tới kỳ, cơ thể cần hơi ấm và nghỉ ngơi. Giữ ấm bụng dưới, uống nước ấm, học một bài ngắn lúc nằm nghỉ. Đau bụng kinh dữ dội hay ra máu nhiều bất thường thì đi khám nhé.'};
+function paintMood(){$('moods').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.mood));$('tip').textContent=st.mood?TIPS[st.mood]:'Chọn một ô, Sổ tay gợi ý cách học vừa sức cho hôm nay.'}
+$('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mood=b.dataset.m;save();S.tap();paintMood()};
+
+/* danh sách */
+function paintGrid(){
+ $('grid').innerHTML=L.map((l,i)=>{const b=st.best[l.id];return `<button class="ls ${lit(l.id)?'lit':''}" data-i="${i}"><span class="n">BÀI ${String(i+1).padStart(2,'0')}</span><span class="ic">${l.ic}</span><b>${esc(l.t)}</b><small>${esc(l.s)}</small>
+  <span class="st">${lit(l.id)?'🕯️ Đèn đã thắp':b!=null?'Đang học dở':'Chưa học'}${b!=null?` · ${b}/30 điểm`:''}</span></button>`}).join('');
+ $('grid').querySelectorAll('.ls').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+}
+
+/* bài học */
+let cur=0,step=0,Q=null;
+function open(i){if(gate())return;cur=i;step=0;Q=null;S.tap();$('lesson').classList.add('show');paintLesson();$('lesson').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function paintLesson(){
+ const l=L[cur],tk=st.tick[l.id]||{},nTick=Object.values(tk).filter(Boolean).length,qDone=st.best[l.id]!=null;
+ const tabs=[['Nhớ nhanh',true],['Tự chăm hôm nay',nTick>0],['Kiểm tra nhẹ',qDone]];
+ let body='';
+ if(step===0){
+  body=`${l.nho.map(t=>`<blockquote class="quote">${esc(t)}</blockquote>`).join('')}
+   <p class="add"><b>Bổ sung</b>${esc(l.them)}</p>
+   <div class="next"><button class="btn" data-go="1">Sang việc tự chăm →</button></div>`;
+ }else if(step===1){
+  body=`<p class="soft">Chọn ít nhất 1 việc làm được hôm nay. Tick khi đã làm xong.</p>
+   ${l.lam.map((t,k)=>`<label class="task ${tk[k]?'ok':''}"><input type="checkbox" data-k="${k}" ${tk[k]?'checked':''}><span>${esc(t)}</span></label>`).join('')}
+   <div class="next"><button class="btn out" data-go="0">← Nhớ nhanh</button><button class="btn" data-go="2">Kiểm tra nhẹ 3 câu →</button></div>`;
+ }else{
+  body=quizHtml();
+ }
+ $('lesson').innerHTML=`<div class="lhead"><span class="ic">${l.ic}</span><div><span class="kick">Bài ${cur+1}/${L.length}</span><h2>${esc(l.t)}</h2><small>${esc(l.s)}</small></div><button class="btn out back" id="back">← Danh sách bài</button></div>
+  <div class="steps3">${tabs.map(([n,d],k)=>`<button data-go="${k}" class="${k===step?'on':''} ${d&&k!==step?'dn':''}"><i>${d&&k!==step?'✓':k+1}</i>${n}</button>`).join('')}</div>
+  <div class="panel">${body}</div>`;
+ $('back').onclick=()=>{$('lesson').classList.remove('show');$('list').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ $('lesson').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;S.tap();if(step===2&&!Q)Q={i:0,ok:0,ans:null};paintLesson()});
+ $('lesson').querySelectorAll('.task input').forEach(c=>c.onchange=()=>{const id=l.id,was=lit(id);st.tick[id]=st.tick[id]||{};st.tick[id][c.dataset.k]=c.checked;save();if(c.checked)S.ok();
+   paintGrid();c.closest('.task').classList.toggle('ok',c.checked);if(!was&&lit(id))celebrate(id);else paintLamps()});
+ if(step===2)bindQuiz();
+}
+function quizHtml(){
+ const l=L[cur];if(!Q)Q={i:0,ok:0,ans:null};
+ if(Q.i>=l.q.length){const sc=Q.ok*10;return `<div class="done"><div class="lamp ${lit(l.id)?'on':''}"><span class="fl"></span><span class="cup"></span></div>
+   <div class="big">${sc}/30</div><p class="qq" style="margin:4px 0">${sc===30?'Trọn vẹn. Mình đã hiểu bài này rồi.':sc>=20?'Rất tốt. Đèn đã đủ điều kiện để thắp.':'Không sao, đọc lại phần Nhớ nhanh rồi thử lại nhé.'}</p>
+   <p class="soft">${lit(l.id)?'🕯️ Ngọn đèn bài này đã sáng.':Object.values(st.tick[l.id]||{}).some(Boolean)?'Cần từ 20 điểm để thắp đèn.':'Làm thêm 1 việc tự chăm hôm nay để thắp đèn.'}</p>
+   <div class="next" style="justify-content:center"><button class="btn out" id="qAgain">Làm lại 3 câu</button>${cur<L.length-1?`<button class="btn" id="qNext">Bài tiếp theo →</button>`:''}</div></div>`}
+ const q=l.q[Q.i];
+ return `<div class="qzh"><span>🎯 Kiểm tra nhẹ</span><em>Câu ${Q.i+1}/3 · chọn 1 đáp án</em></div>
+  <p class="qq">${esc(q.t)}</p><div class="ops" id="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="qfb"></div>`;
+}
+function bindQuiz(){
+ const l=L[cur];
+ if($('qAgain'))$('qAgain').onclick=()=>{Q={i:0,ok:0};S.tap();paintLesson()};
+ if($('qNext'))$('qNext').onclick=()=>open(cur+1);
+ if(!$('ops'))return;
+ $('ops').onclick=e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;const q=l.q[Q.i],k=+b.dataset.k,good=k===q.a;
+  $('ops').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  if(good){Q.ok++;S.ok()}else S.no();
+  $('qfb').innerHTML=`<div class="fb ${good?'good':'bad'}"><b>${good?'Chính xác!':'Chưa đúng, xem đáp án sáng xanh nhé'}</b>${esc(q.e)}</div>
+   <div class="next"><button class="btn" id="qn">${Q.i<2?'Câu tiếp →':'Xem kết quả'}</button></div>`;
+  $('qn').onclick=()=>{Q.i++;if(Q.i>=l.q.length)finish();paintLesson()};$('qn').focus({preventScroll:true});
+ };
+}
+function finish(){
+ const l=L[cur],sc=Q.ok*10,was=lit(l.id);
+ if(st.best[l.id]==null||sc>st.best[l.id]){st.best[l.id]=sc;save()}
+ HV.send('score',{game:'so-tay-an-duong',part:l.id,score:sc,max:30});
+ paintGrid();
+ if(!was&&lit(l.id))celebrate(l.id);else paintLamps();
+}
+function celebrate(id){S.bell();rain();paintLamps(id)}
+
+paintLamps();paintMood();paintGrid();gate();
+if(HV.profile())HV.visit();
+}
+</script>
+</body>
+</html>
