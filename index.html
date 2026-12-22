@@ -274,6 +274,18 @@ html body .x-for:not(#_){display:flex;flex-wrap:wrap;gap:8px;align-items:center;
 html body .x-for span:not(#_){font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A3412A;margin-right:4px}
 html body .x-for i:not(#_){font-style:normal;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:#F7E3D6;color:#7A2A1A;border:1px solid #E6BFA8}
 @media(max-width:760px){html body .vt-stats:not(#_){grid-template-columns:1fr!important}html body .vt-stats>div:not(#_){display:flex;gap:16px;align-items:baseline}html body .vt-stats>div b:not(#_){min-width:110px}}
+</style><style id="pp-nl">
+html body .x-me-pp:not(#_){color:#A3412A;font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(163,65,42,.45);white-space:nowrap}
+html body .vk-col.new li b:not(#_){color:#8E2416}
+.pp-nl{max-width:760px;margin:38px auto 8px;padding:30px 26px;border-radius:24px;color:#FCEFE3;background:radial-gradient(110% 70% at 100% 0%,rgba(217,120,80,.42),transparent 58%),radial-gradient(90% 60% at 0% 100%,rgba(237,190,120,.2),transparent 60%),linear-gradient(165deg,#7A2519 0%,#4E150E 50%,#250B08 100%);box-shadow:0 40px 80px -42px rgba(60,12,6,.85);border:1px solid rgba(237,190,120,.28)}
+html body .pp-nl-k:not(#_){margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#EDBE78}
+html body .pp-nl h3:not(#_){margin:0 0 12px;font-size:clamp(22px,4.6vw,30px);line-height:1.3;color:#FFF4E8}
+html body .pp-nl-lead:not(#_){margin:0 0 18px;font-size:16px;line-height:1.65;color:#EFD9C9}
+.pp-nl ol{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:12px}
+.pp-nl li{counter-increment:n;position:relative;padding:16px 16px 16px 58px;border-radius:16px;background:rgba(255,236,214,.07);border:1px solid rgba(237,190,120,.22)}
+.pp-nl li::before{content:counter(n);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#3A1A10;background:linear-gradient(135deg,#F8DDAA,#E5AE62)}
+html body .pp-nl li b:not(#_){display:block;font-size:17px;color:#F8DDAA;margin-bottom:3px}
+html body .pp-nl li span:not(#_){font-size:15.5px;line-height:1.6;color:#EFD9C9}
 </style></head><body>
 
 
@@ -2614,7 +2626,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 <section class="hero-mf x-hero">
   <div class="x-wrap x-hero-g">
     <div class="x-hero-t">
-      <p class="x-me"><img src="img/ava-thao.jpg" alt="Bích Thảo" width="56" height="56"><span><b>Bích Thảo</b>Chuyên dưỡng khỏe gia đình · Chạm Từng Lớp</span></p>
+      <p class="x-me"><img src="img/ava-thao.jpg" alt="Bích Thảo" width="56" height="56"><span><b>Bích Thảo</b>Chuyên dưỡng khỏe gia đình · <a class="x-me-pp" href="#phuong-phap">Tìm hiểu Chạm Từng Lớp →</a></span></p>
       <h1 class="x-h1">Tự do bằng nghề chăm sóc tại nhà:<span class="x-h1-s">từ mẹ sau sinh đến gia đình các mẹ.</span></h1>
       <p class="x-lead">Huấn luyện nâng cao cho người làm nghề: nhẹ tay hơn, khách ở lại lâu hơn, sự nghiệp bền hơn.</p>
       <p class="x-for"><span>Dưỡng khỏe cả nhà · chuyên đau mỏi</span><i>Mẹ sau sinh</i><i>Trẻ em</i><i>Thanh niên</i><i>Ông bà</i></p>
@@ -3426,6 +3438,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <div class="vk-col old">
         <h3>Cách nhiều nơi vẫn làm</h3>
         <ul>
+          <li>Chỉ xử lý chỗ đau trước mắt</li>
           <li>Nhấn, day thật mạnh, càng đau càng tốt</li>
           <li>Lướt nhanh trên bề mặt cho đủ giờ</li>
           <li>Một quy trình cho mọi khách</li>
@@ -3436,6 +3449,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <div class="vk-col new">
         <h3>Cách Dưỡng Khỏe Việt</h3>
         <ul>
+          <li><b>Thuận theo nguyên lý tự phục hồi:</b> tạo đủ điều kiện để cơ thể tự hồi lại</li>
           <li>Chạm nhẹ, đi từ lớp nông vào lớp sâu</li>
           <li>Nhanh chậm có chủ đích, chờ cơ thể tự thả lỏng</li>
           <li>Quan sát và điều chỉnh theo từng người</li>
@@ -3443,6 +3457,16 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
           <li>Cơ thể thả lỏng thật sự, khách dễ chịu rõ rệt</li>
         </ul>
       </div>
+    </div>
+    <div class="pp-nl">
+      <p class="pp-nl-k">Nguyên lý nền của Chạm Từng Lớp</p>
+      <h3>Cơ thể có khả năng tự phục hồi, khi có đủ điều kiện.</h3>
+      <p class="pp-nl-lead">Không phải phó mặc, cũng không phải tin suông. Cơ thể cần điều kiện để kích hoạt và cần nguyên liệu để tái tạo. Thảo đi từ 3 điều:</p>
+      <ol>
+        <li><b>Vững tâm</b><span>Hiểu quy luật của cơ thể và cuộc sống, bớt sợ hãi, làm chủ được nội tâm của chính mình.</span></li>
+        <li><b>Hiểu cơ thể</b><span>Biết cơ thể được cấu tạo từ đâu, để phối hợp nhiều góc độ và đủ thời gian cho cơ thể hồi lại. Đó là cách quan sát và duy tu theo từng lớp.</span></li>
+        <li><b>Hiểu mình, hiểu người</b><span>Gọi đúng tên điều đang bất ổn và chọn đúng cách làm. Người làm nghề gọi tên càng chính xác, khách càng tin và ở lại càng lâu.</span></li>
+      </ol>
     </div>
     <figure class="pp-vid"><video src="media/thao-kem-2-me.mp4" poster="img/thao-kem-2-me.jpg" controls playsinline preload="metadata" aria-label="Thảo kèm 2 mẹ tại nhà: hạn chế dùng ngón cái lâu, chỉnh tư thế, chỉnh lực"></video><figcaption><b>Thảo kèm 2 mẹ ngay tại nhà</b>Hạn chế dùng ngón cái lâu, chỉnh tư thế và lực: hiệu quả cho khách, an toàn cho người chăm sóc.</figcaption></figure>
       <figure class="pp-touch">
