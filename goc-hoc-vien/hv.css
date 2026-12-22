@@ -127,3 +127,4 @@ footer{background:rgba(250,246,240,.6)}
 .hv-rip{position:fixed;z-index:90;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(62,156,133,.75);box-shadow:0 0 18px rgba(158,217,198,.9);animation:hvRip .7s ease-out forwards}
 @keyframes hvRip{to{transform:scale(5);opacity:0}}
 @media (prefers-reduced-motion:reduce){body::before,h1 i,h1 em,.meter i{animation:none}.hv-rv{opacity:1;transform:none;transition:none}.hv-rip{display:none}}
+@media(max-width:420px){.brand span{display:none}.nav>.btn{padding:0 10px;font-size:13.5px}}
