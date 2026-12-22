@@ -318,6 +318,70 @@ html body .pp-for-lead:not(#_){margin:-8px 0 16px;text-align:center;font-size:16
 .pp-for li{padding:14px;border-radius:16px;background:#F7E3D6;font-size:13.5px;line-height:1.4;color:#6A4A3E}
 html body .pp-for li b:not(#_){display:block;font-size:16px;color:#7A2A1A;margin-bottom:2px}
 @media(min-width:761px){.pp-for ul{grid-template-columns:repeat(4,1fr)}}
+</style><style id="x-bottom">
+/* hào quang sau ảnh Thảo */
+html body .x-hero-p:not(#_)::before{left:50%!important;top:2%!important;bottom:auto!important;width:112%!important;transform:translateX(-50%)!important;background:radial-gradient(circle at 50% 50%,rgba(255,246,236,.95) 0%,rgba(250,222,200,.9) 26%,rgba(240,180,145,.55) 46%,rgba(230,150,110,.18) 60%,rgba(214,130,95,0) 70%)!important;animation:xHalo 5s ease-in-out infinite}
+html body .x-hero-p:not(#_)::after{content:"";position:absolute;left:50%;top:-14%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:-2;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(242,170,110,.42) 0deg 2.2deg,rgba(242,170,110,0) 2.2deg 12deg);
+ -webkit-mask:radial-gradient(circle,transparent 22%,#000 34%,rgba(0,0,0,.55) 52%,transparent 68%);mask:radial-gradient(circle,transparent 22%,#000 34%,rgba(0,0,0,.55) 52%,transparent 68%);
+ filter:blur(2px);animation:xRays 80s linear infinite}
+html body .x-hero-p:not(#_) img{filter:drop-shadow(0 0 26px rgba(255,220,180,.6))}
+@keyframes xHalo{0%,100%{transform:translateX(-50%) scale(.97);opacity:.9}50%{transform:translateX(-50%) scale(1.04);opacity:1}}
+@keyframes xRays{to{transform:translateX(-50%) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html body .x-hero-p:not(#_)::before,html body .x-hero-p:not(#_)::after{animation:none}}
+/* sứ mệnh */
+.x-mvv2{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;margin-top:44px}
+.mv-c{position:relative;padding:26px 24px;border-radius:24px;overflow:hidden}
+.mv-s{background:linear-gradient(170deg,#FFFDF9,#FBEFE6);border:1px solid rgba(217,138,104,.25);box-shadow:0 22px 44px -30px rgba(120,40,20,.35)}
+.mv-v{background:radial-gradient(90% 70% at 100% 0%,rgba(237,190,120,.35),transparent 60%),linear-gradient(170deg,#F6DCCD,#EFC3AC);box-shadow:0 22px 44px -30px rgba(120,40,20,.4)}
+.mv-g{color:#FCEFE3;background:radial-gradient(110% 70% at 100% 0%,rgba(217,120,80,.45),transparent 58%),linear-gradient(165deg,#7A2519,#3A100A);box-shadow:0 30px 60px -34px rgba(60,12,6,.8)}
+html body .mv-k:not(#_){margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B4583A}
+html body .mv-g .mv-k:not(#_){color:#EDBE78}
+html body .mv-t:not(#_){margin:0;font-size:19px;line-height:1.5;font-weight:600;color:#3A1A12}
+.mv-g ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+html body .mv-g li:not(#_){display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#FFF1E4}
+html body .mv-g li i:not(#_){font-style:normal;flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#3A1A10;background:linear-gradient(135deg,#F8DDAA,#E5AE62)}
+.x-dk2{display:grid;grid-template-columns:.9fr 1.3fr;gap:28px;align-items:center;margin-top:18px;padding:28px 30px;border-radius:24px;background:linear-gradient(120deg,#FFF7EE,#FBE7D6);border:1px solid rgba(217,138,104,.25)}
+html body .x-dk2 h3:not(#_){margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.25;color:#4A140E}
+html body .dk2-b p:not(#_){margin:0 0 14px;font-size:16.5px;line-height:1.65;color:#5A3A2E}
+.dk2-b ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+html body .dk2-b li:not(#_){padding:6px 14px;border-radius:99px;background:#fff;border:1px solid #EBC7B0;font-size:14px;font-weight:600;color:#7A2A1A}
+@media(max-width:860px){.x-mvv2,.x-dk2{grid-template-columns:1fr}.x-dk2{gap:12px;padding:24px 22px}}
+/* lời kết */
+.x-final{position:relative;overflow:hidden;padding:96px 0;color:#FCEFE3;background:radial-gradient(60% 80% at 85% 40%,rgba(217,120,80,.40),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(237,190,120,.16),transparent 60%),linear-gradient(160deg,#5E1A12 0%,#3A100A 55%,#1E0806 100%)}
+.xf-in{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+html body .xf-k:not(#_){margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#EDBE78}
+html body .x-final h2:not(#_){margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:800!important;font-size:clamp(30px,4.4vw,52px);line-height:1.15;letter-spacing:-.02em;color:#FFF4E8}
+html body .x-final h2 span:not(#_){display:block;background:linear-gradient(90deg,#F8DDAA,#E2A35D);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .xf-p:not(#_){margin:18px 0 28px;max-width:520px;font-size:17px;line-height:1.65;color:#EBD3C0}
+.xf-act{display:flex;flex-wrap:wrap;gap:12px}
+html body .xf-b1:not(#_),html body .xf-b2:not(#_){display:inline-flex;align-items:center;padding:15px 24px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none}
+html body .xf-b1:not(#_){background:linear-gradient(135deg,#F6D59A,#E2AA5E 55%,#C98A3E);color:#2A1208;box-shadow:0 14px 28px -14px rgba(240,170,90,.7)}
+html body .xf-b2:not(#_){border:1.5px solid rgba(237,190,120,.6);color:#FCEFE3}
+.xf-mark{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:340px;margin-left:auto;width:100%}
+.xf-mark img{position:relative;width:46%;filter:brightness(0) saturate(100%) invert(86%) sepia(26%) saturate(700%) hue-rotate(330deg) brightness(102%) drop-shadow(0 0 30px rgba(248,200,140,.55))}
+.xf-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(248,200,140,.35),rgba(217,120,80,.12) 45%,transparent 70%);animation:xfPulse 5s ease-in-out infinite}
+.xf-halo::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(237,190,120,.35);box-shadow:0 0 0 22px rgba(237,190,120,.05),0 0 0 48px rgba(237,190,120,.035)}
+@keyframes xfPulse{0%,100%{transform:scale(.96);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+@media(max-width:860px){.x-final{padding:72px 0}.xf-in{grid-template-columns:1fr}.xf-mark{order:-1;max-width:170px;margin:0 auto}}
+/* chân trang */
+.x-foot{position:relative;padding:64px 0 28px;color:#D9BFAF;background:linear-gradient(180deg,#1E0806,#160604)}
+.xft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding-bottom:34px;border-bottom:1px solid rgba(237,190,120,.16)}
+.xft-logo{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.xft-logo img{filter:brightness(0) saturate(100%) invert(86%) sepia(26%) saturate(700%) hue-rotate(330deg) brightness(102%)}
+html body .xft-logo b:not(#_){display:block;font-size:18px;letter-spacing:.12em;color:#FFF1E4}
+html body .xft-logo i:not(#_){display:block;font-style:normal;font-size:11px;letter-spacing:.3em;color:#C9A06A}
+html body .x-foot p:not(#_){margin:0 0 10px;font-size:14.5px;line-height:1.65;color:#D9BFAF}
+html body .xft-five:not(#_){color:#EDBE78!important;font-size:13.5px!important}
+html body .x-foot h4:not(#_){margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#EDBE78}
+.x-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+html body .x-foot ul a:not(#_),html body .x-foot ul span:not(#_){font-size:14.5px;color:#F1DDD0;text-decoration:none}
+html body .x-foot ul a:not(#_):hover{color:#F8DDAA}
+html body .xft-zl:not(#_){display:inline-block;margin-top:16px;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:700;text-decoration:none;color:#2A1208;background:linear-gradient(135deg,#F6D59A,#E2AA5E)}
+html body .x-foot .ft-note:not(#_){margin:22px auto 8px;max-width:760px;text-align:center;font-size:12.5px;color:#9C8174}
+html body .x-foot .copy:not(#_){text-align:center;font-size:11.5px;letter-spacing:.16em;color:#8A6E62}
+@media(max-width:860px){.xft-grid{grid-template-columns:1fr 1fr}.xft-brand{grid-column:1/-1}}
+@media(max-width:480px){.xft-grid{grid-template-columns:1fr}}
 </style></head><body>
 
 
@@ -2747,12 +2811,15 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
     <p class="x-k">Điều Thảo tin</p>
     <p class="x-state">Người làm nghề không cần đánh đổi sức khỏe hay sự bình yên để kiếm sống.</p>
     <ul class="x-five"><li>Nhẹ nhàng hơn</li><li>Nhiều khách hơn</li><li>Tự do hơn</li><li>Sống tốt hơn</li><li>Sự nghiệp bền hơn</li></ul>
-    <div class="x-mvv">
-      <div><p class="x-k">Sứ mệnh</p><p>Giúp người làm nghề chăm sóc tại nhà vững tay, giữ được khách và khởi nghiệp với thương hiệu mang tên mình.</p></div>
-      <div><p class="x-k">Tầm nhìn</p><p>Từng đôi tay được nâng đỡ để sống khỏe, sống đủ, sống tự chủ bằng nghề.</p></div>
-      <div><p class="x-k">Giá trị</p><ol><li>Chủ động chăm sóc bản thân</li><li>Chủ động thời gian</li><li>Chủ động tài chính bền vững</li><li>Kết nối cộng đồng</li></ol></div>
+    <div class="x-mvv2">
+      <article class="mv-c mv-s"><p class="mv-k">Sứ mệnh</p><p class="mv-t">Giúp người làm nghề chăm sóc tại nhà vững tay, giữ được khách và khởi nghiệp với thương hiệu mang tên mình.</p></article>
+      <article class="mv-c mv-v"><p class="mv-k">Tầm nhìn</p><p class="mv-t">Từng đôi tay được nâng đỡ để sống khỏe, sống đủ, sống tự chủ bằng nghề.</p></article>
+      <article class="mv-c mv-g"><p class="mv-k">4 giá trị cốt lõi</p><ol><li><i>01</i>Chủ động chăm sóc bản thân</li><li><i>02</i>Chủ động thời gian</li><li><i>03</i>Chủ động tài chính bền vững</li><li><i>04</i>Kết nối cộng đồng</li></ol></article>
     </div>
-    <div class="x-dk"><p class="x-k">Dưỡng khỏe là gì?</p><p>Chăm sóc cơ thể mỗi ngày: trước khi mệt mỏi thành bệnh, và sau điều trị để cơ thể phục hồi tốt hơn. Bắt đầu từ đôi tay, giấc ngủ, bữa ăn và nếp sống ngay trong nhà mình.</p></div>
+    <div class="x-dk2">
+      <div class="dk2-h"><p class="mv-k">Dưỡng khỏe là gì?</p><h3>Chăm mỗi ngày, để cả nhà khỏe lâu.</h3></div>
+      <div class="dk2-b"><p>Chăm sóc cơ thể mỗi ngày: trước khi mệt mỏi thành bệnh, và sau điều trị để cơ thể phục hồi tốt hơn. Bắt đầu ngay trong nhà mình.</p><ul><li>Đôi tay</li><li>Giấc ngủ</li><li>Bữa ăn</li><li>Nếp sống</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -2760,12 +2827,15 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
   <div class="x-wrap x-band-in"><p><b>Biết ai đang cần?</b> Giới thiệu người làm nghề hoặc gia đình sắp đón em bé, nhận quà cảm ơn từ Thảo.</p><a class="x-link x-light" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Đăng ký giới thiệu →</a></div>
 </section>
 
-<section class="vision dark vk-final" id="dang-ky">
-  <span class="flame-mark" aria-hidden="true"></span>
-  <div class="loang" aria-hidden="true"><div class="blob" style="width:560px;height:560px;background:#C63A22;top:-220px;left:-120px"></div></div>
-  <div class="wrap rel">
-    <h2 class="vk-h2 center light">Người chăm sóc người khác, <em>cũng xứng đáng được chăm sóc.</em></h2>
-    <div class="center-cta" style="display:flex;justify-content:center;margin-top:30px"><a class="btn btn-gold" href="#nen-tang">Xem cách Thảo đồng hành →</a></div>
+<section class="x-final" id="dang-ky">
+  <div class="x-wrap xf-in">
+    <div class="xf-txt">
+      <p class="xf-k">Bích Thảo · Dưỡng Khỏe Việt</p>
+      <h2>Người chăm sóc người khác, <span>cũng xứng đáng được chăm sóc.</span></h2>
+      <p class="xf-p">Dưỡng khỏe cả nhà bằng phương pháp Chạm Từng Lớp. Đồng hành cùng người làm nghề chăm sóc tại nhà từ 2022.</p>
+      <div class="xf-act"><a class="xf-b1" href="#nen-tang">Xem cách Thảo đồng hành →</a><a class="xf-b2" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Nhắn Thảo qua Zalo</a></div>
+    </div>
+    <div class="xf-mark" aria-hidden="true"><span class="xf-halo"></span><img src="img/logo.png" alt=""></div>
   </div>
 </section>
 
@@ -2774,29 +2844,17 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 
 <div class="vk-sticky" id="vk-sticky" aria-hidden="true"><span><b>Bạn đang vững ở đâu?</b><i class="hide-m"> Xem bức tranh nghề của bạn qua 10 trụ cột, chỉ 5 phút</i></span><a class="btn js-open-quiz" href="#diem-nghen" tabindex="-1">Làm trắc nghiệm</a></div>
 
-<footer id="ket-noi">
-  <div class="loang" aria-hidden="true"><div class="blob" style="width:520px;height:520px;background:#7A2636;top:-200px;left:30%;opacity:.45"></div></div>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <h4>Bích Thảo | Dưỡng Khỏe Việt</h4>
-        <p>Huấn luyện nâng cao cho người làm nghề chăm sóc tại nhà và dưỡng khỏe cho cả gia đình, bằng phương pháp Chạm Từng Lớp. Vững tay, vững nghề, vững vàng tự chủ.</p><p style="margin-top:8px;color:#F3CC94">Nhẹ nhàng hơn · Nhiều khách hơn · Tự do hơn · Sống tốt hơn · Sự nghiệp bền hơn.</p><p style="margin-top:8px">Dưỡng khỏe: chăm mỗi ngày để cả nhà khỏe lâu, ngay tại nhà.</p>
+<footer id="ket-noi" class="x-foot">
+  <div class="x-wrap">
+    <div class="xft-grid">
+      <div class="xft-brand">
+        <p class="xft-logo"><img src="img/logo.png" alt="" width="40" height="46"><span><b>BÍCH THẢO</b><i>DƯỠNG KHỎE VIỆT</i></span></p>
+        <p>Chuyên dưỡng khỏe gia đình và đau mỏi bằng phương pháp Chạm Từng Lớp. Đào tạo kỹ thuật viên chăm sóc tại nhà.</p>
+        <p class="xft-five">Nhẹ nhàng hơn · Nhiều khách hơn · Tự do hơn · Sống tốt hơn · Sự nghiệp bền hơn</p>
       </div>
-      <div>
-        <h4>Liên hệ</h4>
-        <p>Zalo · Hotline: <a class="ulink" href="https://zalo.me/0967678787" target="_blank" rel="noopener">0967 678 787</a><br>Facebook: <a class="ulink" href="https://www.facebook.com/share/19Rr5asqq9/?mibextid=wwXIfr" target="_blank" rel="noopener">Bích Thảo · Dưỡng Khỏe Việt ↗</a><br>TP. Hồ Chí Minh &amp; trực tuyến</p>
-        <h4 style="margin-top:18px">Thư viện</h4>
-        <p><a class="ulink" href="#goc-duong">Góc dưỡng mẹ sau sinh</a><br><a class="ulink" href="#doc-6tuan">Sổ tay Sáu Tuần Đầu Sau Sinh</a><br><a class="ulink" href="#doc-30cau">Ebook 30 câu hỏi khó</a></p>
-      </div>
-      <div class="aff ft-glow">
-        <h4>Đăng ký giới thiệu cùng Thảo</h4>
-        <p>Giới thiệu người làm nghề hay gia đình sắp đón em bé đến Dưỡng Khỏe Việt, nhận quà cảm ơn từ Thảo.</p>
-        <a class="ft-link" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Tìm hiểu chương trình →</a>
-      </div>
-    </div>
-    <div class="ft-gift">
-      <div><p class="ft-gk">✦ Quà tặng miễn phí</p><p class="ft-gh">Sổ tay “Sáu Tuần Đầu Sau Sinh”</p><p class="ft-gp">36 trang mẹ hay hỏi, dấu hiệu cần đi khám, bản đồ điểm đau mỏi khi bế con. Đọc lật trang ngay trên web.</p></div>
-      <a class="ft-gbtn" href="#doc-6tuan">Đọc ngay →</a>
+      <div><h4>Khám phá</h4><ul><li><a href="#phuong-phap">Phương pháp Chạm Từng Lớp</a></li><li><a href="#nen-tang">Chương trình Giữ Khách</a></li><li><a href="cham-thuong.html">Lớp Chạm Thương</a></li><li><a href="#diem-nghen">Trắc nghiệm nghề miễn phí</a></li><li><a href="ban-do-moi.html">Bản đồ mỏi · quà 1 phút</a></li></ul></div>
+      <div><h4>Thư viện miễn phí</h4><ul><li><a href="#doc-6tuan">Sổ tay Sáu Tuần Đầu Sau Sinh</a></li><li><a href="#doc-30cau">Ebook 30 câu hỏi khó</a></li><li><a href="#goc-duong">Góc dưỡng khỏe</a></li></ul></div>
+      <div><h4>Liên hệ</h4><ul><li><a href="https://zalo.me/0967678787" target="_blank" rel="noopener">Zalo · 0967 678 787</a></li><li><a href="https://www.facebook.com/share/19Rr5asqq9/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Bích Thảo ↗</a></li><li><span>TP. Hồ Chí Minh &amp; trực tuyến</span></li></ul><a class="xft-zl" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Nhắn Thảo qua Zalo</a></div>
     </div>
     <p class="ft-note">Dưỡng Khỏe Việt hoạt động trong lĩnh vực chăm sóc mẹ sau sinh và dưỡng khỏe cả nhà. Không phải cơ sở khám, chữa bệnh. Nội dung trên web mang tính tham khảo, không thay thế lời khuyên của bác sĩ.</p>
     <div class="copy">© BÍCH THẢO · DƯỠNG KHỎE VIỆT, 2026</div>
