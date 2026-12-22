@@ -293,6 +293,31 @@ html body .x-me-pp:not(#_):hover i{transform:translateX(3px)}
 html body .x-me-pp:not(#_)::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:xmeShine 3.2s ease-in-out infinite}
 @keyframes xmeShine{0%,55%{left:-60%}100%{left:130%}}
 @media(prefers-reduced-motion:reduce){html body .x-me-pp:not(#_)::after{animation:none}}
+</style><style id="pp-layers">
+html body #phuong-phap *:not(svg):not(path):not(#_){font-family:"Be Vietnam Pro",system-ui,sans-serif!important}
+html body #phuong-phap em:not(#_),html body #phuong-phap i:not(#_){font-style:normal!important}
+html body #phuong-phap .proof-stats:not(#_){display:none!important}
+html body #phuong-phap .sp-title:not(#_){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-layers,.pp-for{max-width:760px;margin:30px auto}
+html body .pp-l-k:not(#_){margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B4583A;text-align:center}
+html body .pp-l-h:not(#_){margin:0 0 18px;font-size:clamp(22px,5vw,30px);line-height:1.25;color:#4A140E;text-align:center}
+.pp-l{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.pp-l li{position:relative;padding:20px 20px 20px 22px;border-radius:22px;color:#3A221B}
+.pp-l li+li{margin-top:-10px}
+.pp-l .l1{background:linear-gradient(160deg,#FFF6EE,#F9E4D6);border:1px solid #F0CDB8;margin:0 0 0 0}
+.pp-l .l2{background:linear-gradient(160deg,#E9A27E,#C0643F);color:#fff;margin-left:14px;margin-right:14px;box-shadow:0 -10px 24px -16px rgba(120,40,20,.5)}
+.pp-l .l3{background:radial-gradient(100% 80% at 100% 0%,rgba(217,120,80,.45),transparent 60%),linear-gradient(165deg,#7A2519,#3A100A);color:#FCEFE3;margin-left:28px;margin-right:28px;box-shadow:0 -10px 24px -16px rgba(60,12,6,.6)}
+html body .pp-l-n:not(#_){display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.55);color:#8E2416;margin-bottom:8px}
+html body .pp-l .l3 .pp-l-n:not(#_){background:linear-gradient(135deg,#F8DDAA,#E5AE62);color:#3A1A10}
+html body .pp-l b:not(#_){display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+html body .pp-l .l1 b:not(#_){color:#8E2416}html body .pp-l .l3 b:not(#_){color:#F8DDAA}
+html body .pp-l p:not(#_){margin:0;font-size:15.5px;line-height:1.6;color:inherit;opacity:.95}
+.pp-for{padding:26px 22px;border-radius:24px;background:linear-gradient(180deg,rgba(255,252,248,.96),rgba(252,243,235,.92));border:1px solid rgba(217,138,104,.25);box-shadow:0 18px 40px -28px rgba(120,40,20,.35)}
+html body .pp-for-lead:not(#_){margin:-8px 0 16px;text-align:center;font-size:16px;line-height:1.6;color:#6A4A3E}
+.pp-for ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp-for li{padding:14px;border-radius:16px;background:#F7E3D6;font-size:13.5px;line-height:1.4;color:#6A4A3E}
+html body .pp-for li b:not(#_){display:block;font-size:16px;color:#7A2A1A;margin-bottom:2px}
+@media(min-width:761px){.pp-for ul{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 
 
@@ -3428,7 +3453,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
 </div>
 <div class="story-page" id="phuong-phap" role="dialog" aria-modal="true" aria-label="Phương pháp Chạm Từng Lớp">
   <div class="sp-bar">
-    <span class="sp-title">Phương pháp Chạm Từng Lớp · Dưỡng Khỏe Việt</span>
+    <span class="sp-title">Phương pháp Chạm Từng Lớp</span>
     <a class="sp-close" href="#he-sinh-thai" aria-label="Quay lại trang chủ">✕ <span>Trang chủ</span></a>
   </div>
 <section class="sec vk-soft" id="pp-cach">
@@ -3437,6 +3462,21 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     <p class="vk-kicker center">Phương pháp Chạm Từng Lớp</p>
     <h2 class="vk-h2 center"><em>Không phải</em> càng đau càng tốt.</h2>
     <p class="vk-lead center">Nhiều nơi vẫn nhấn thật mạnh, lướt thật nhanh, và xem cái đau là dấu hiệu làm đúng. Dưỡng Khỏe Việt đi theo hướng ngược lại.</p>
+    <div class="pp-layers">
+      <p class="pp-l-k">3 lớp của một buổi chạm</p>
+      <h3 class="pp-l-h">Đi từ ngoài vào trong, từng lớp một.</h3>
+      <ol class="pp-l">
+        <li class="l1"><span class="pp-l-n">Lớp 1</span><b>Kết nối và làm ấm</b><p>Mở cửa cho cơ thể. Hơi ấm và nhịp chạm đầu tiên giúp người được chăm thấy an toàn để bắt đầu thả lỏng.</p></li>
+        <li class="l2"><span class="pp-l-n">Lớp 2</span><b>Chạm nhẹ mà sâu, nhịp nhàng</b><p>Đi qua từng lớp mô từ ngoài vào trong, giải tỏa những chỗ đau mỏi, căng cứng tích tụ lâu ngày.</p></li>
+        <li class="l3"><span class="pp-l-n">Lớp 3</span><b>Xả mỏi mệt, khóa bình an</b><p>Kết thúc bằng các kỹ thuật thuận theo nguyên lý phục hồi tự thân, để cơ thể giữ được cảm giác nhẹ và yên sau buổi chạm.</p></li>
+      </ol>
+    </div>
+    <div class="pp-for">
+      <p class="pp-l-k">Dành cho ai</p>
+      <h3 class="pp-l-h">An toàn cho mọi thành viên trong gia đình.</h3>
+      <p class="pp-for-lead">Đặc biệt là những người cơ địa dễ đau, và những ai không hợp với kiểu ấn mạnh, giật nhanh.</p>
+      <ul><li><b>Mẹ mới sinh</b>cơ thể đang hồi phục</li><li><b>Trẻ em</b>cần sự nhẹ nhàng</li><li><b>Người lớn tuổi</b>xương khớp nhạy cảm</li><li><b>Người sợ đau</b>không hợp ấn mạnh, giật nhanh</li></ul>
+    </div>
     <figure class="pp-who">
       <img src="img/pp-thao-chinh.jpg" alt="Bích Thảo đứng cạnh, quan sát đôi tay học viên khi thực hành Chạm Từng Lớp" loading="lazy">
       <figcaption><span>Người phát triển phương pháp</span><b>Bích Thảo</b><p>Phát triển Chạm Từng Lớp từ năm 2023. Thảo đứng cạnh từng buổi thực hành, chỉnh lực, chỉnh tư thế cho người học, để đôi tay nhẹ sức mà khách vẫn thấy rõ khác biệt.</p></figcaption>
@@ -3510,7 +3550,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <div class="vk-stat"><b>4 năm</b><span>có khách vẫn theo Thảo dưỡng khỏe đều đặn</span></div>
     </div>
     <div class="vfb2"><figure class="vfb2-v"><video class="my-video" src="media/m-fb-khach1.mp4" poster="img/fb-khach1.jpg" controls playsinline preload="metadata"></video><figcaption>Khách của Bích Thảo kể lại</figcaption></figure><div class="vfb2-cols"><div class="vcol vc-thao"><p class="vcol-h"><i></i>Khách của Bích Thảo</p><div class="vcol-win"><div class="vcol-track"><img src="img/fb/a3.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a8.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c6.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a1.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/b5.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c3.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a10.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a5.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c2.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a11.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a4.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c1.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a9.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a2.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c4.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a6.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a7.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c5.jpg" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a3.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a8.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c6.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a1.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/b5.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c3.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a10.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a5.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c2.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a11.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a4.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c1.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a9.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a2.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c4.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a6.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/a7.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"><img src="img/fb/c5.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách Bích Thảo" loading="lazy"></div></div></div><div class="vcol vc-hv"><p class="vcol-h"><i></i>Khách của học viên</p><div class="vcol-win"><div class="vcol-track"><img src="img/fb/b1.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b2.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b3.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b4.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b6.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b8.jpg" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b1.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b2.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b3.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b4.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b6.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"><img src="img/fb/b8.jpg" aria-hidden="true" alt="Tin nhắn cảm nhận của khách học viên" loading="lazy"></div></div></div></div></div>
-    <p class="vk-small center" style="margin-top:18px">Tin nhắn thật từ khách. Rê chuột vào để dừng đọc.</p>
+    <p class="vk-small center" style="margin-top:18px">Tin nhắn thật từ khách. Tin nhắn thật từ khách, đã che tên.</p>
     <div class="center-cta" style="display:flex;justify-content:center;margin-top:36px"><a class="btn" href="#nen-tang">Tôi muốn khách cũng nói về mình như vậy</a></div>
   </div>
 </section>
@@ -3719,7 +3759,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       <figure class="vq-clip"><video class="my-video" src="img/m-lop-giu-khach-v5.mp4" data-alt="img/m-lop-giu-khach-v5.mp4" poster="img/lop-giu-khach-v5.jpg" controls playsinline muted preload="metadata"></video><figcaption><b>Từ lớp học đến ca thật, 40 giây.</b> Kèm tay học viên, Bích Thảo góp ý và làm mẫu, lớp nhỏ thực hành có người kèm sát, rồi vào ca thực tế tại nhà khách. Đã làm mờ mặt học viên và khách.</figcaption></figure>
       <div class="vfb2"><figure class="vfb2-v"><video class="my-video" src="img/m-my-dong-hanh.mp4" data-alt="img/m-my-dong-hanh.mp4" poster="img/my-dong-hanh.jpg" controls playsinline preload="metadata"></video><figcaption>My, học viên · Điều My biết ơn nhất khi được đồng hành</figcaption></figure>
       <div class="vfb2-cols"><div class="vcol vc-thao"><p class="vcol-h"><i></i>Học viên nhắn</p><div class="vcol-win"><div class="vcol-track"><img src="img/fb/st1.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st2.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st3.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st4.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st5.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st6.jpg" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st1.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st2.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st3.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st4.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st5.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"><img src="img/fb/st6.jpg" aria-hidden="true" alt="Tin nhắn của học viên" loading="lazy"></div></div></div><div class="vcol vc-hv"><p class="vcol-h"><i></i>Mẹ ở cữ của học viên</p><div class="vcol-win"><div class="vcol-track"><img src="img/fb/hai1.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q4.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai3.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q14.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai2.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q5.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai4.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q15.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q9.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q8.jpg" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai1.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q4.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai3.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q14.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai2.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q5.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/fb/hai4.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q15.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q9.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"><img src="img/my-fb/q8.jpg" aria-hidden="true" alt="Tin nhắn của mẹ ở cữ được học viên chăm sóc" loading="lazy"></div></div></div></div></div>
-      <p class="vk-small center" style="margin-top:18px">Tin nhắn thật từ các mẹ ở cữ. Rê chuột vào để dừng đọc.</p>
+      <p class="vk-small center" style="margin-top:18px">Tin nhắn thật từ các mẹ ở cữ, đã che tên.</p>
     </div>
   </div>
 </section>
