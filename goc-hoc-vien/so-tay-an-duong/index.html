@@ -136,6 +136,8 @@
 .fig .water{animation:wave 4s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .fig .flow{animation:flow 1.6s linear infinite}
+.fig .leg{transform-box:fill-box;transform-origin:top;animation:legIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes legIn{from{transform:scaleY(0)}to{transform:none}}
 @keyframes flow{to{stroke-dashoffset:-48}}
 .fig figcaption b{font-family:'Playfair Display',serif;font-size:19px;color:#5E140D;display:block}
 .fig figcaption small{display:block;color:#6b5a52;font-size:14px;line-height:1.55;margin-top:6px}
@@ -145,7 +147,7 @@
 .fig .lg i.ln{border-radius:3px;height:6px;width:18px}
 .fig .lg i.dt{background:none;border:2.5px dashed var(--c);box-shadow:none}
 .fig .lg i.sk{background:radial-gradient(#F6D2BC,#E9B89A)}
-@media(prefers-reduced-motion:reduce){.fig,.fig .org,.fig .ring,.fig .water,.fig .flow{animation:none}}
+@media(prefers-reduced-motion:reduce){.fig,.fig .org,.fig .ring,.fig .water,.fig .flow,.fig .leg{animation:none}}
 </style>
 </head>
 <body>
