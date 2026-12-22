@@ -48,9 +48,19 @@ function ladder(id,cols,h){
    if(j<n-1)s+=`<line x1="${x}" y1="${y-24}" x2="${x}" y2="${y-gap+26}" stroke="#B07A3E" stroke-width="2.5" marker-end="url(#${a})"/>`});});
  return s+'</svg>'}
 
+function table(top,sub,L){
+  let s=`<svg viewBox="0 0 600 400" class="dg"><defs><linearGradient id="tbg${++N}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A55"/><stop offset="1" stop-color="#8A5A2B"/></linearGradient></defs>
+  <rect x="40" y="70" width="520" height="40" rx="12" fill="url(#tbg${N})"/><rect x="40" y="70" width="520" height="10" rx="5" fill="#fff" opacity=".22"/>
+  <text x="300" y="50" text-anchor="middle" ${P} font-size="25" font-weight="700" fill="#5E140D">${top}</text>
+  <text x="300" y="97" text-anchor="middle" ${F} font-size="16" font-weight="600" fill="#FFF4E4">${sub}</text>`;
+  L.forEach(([t,u,c,e],i)=>{const x=105+i*130;s+=`<rect x="${x-13}" y="110" width="26" height="150" rx="6" fill="${c}" class="leg" style="animation-delay:${i*.15}s"/>
+   <circle cx="${x}" cy="300" r="40" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="311" text-anchor="middle" font-size="30">${e}</text>
+   <text x="${x}" y="364" text-anchor="middle" ${F} font-size="18" font-weight="700" fill="${c}">${t}</text><text x="${x}" y="388" text-anchor="middle" ${F} font-size="15" fill="#6b5a52">${u}</text>`});
+  return s+'</svg>'}
 const W='#A3271C',G='#2F7A68',Y='#B07A3E',D='#5E140D';
 const FIGS={
-'nen-tang':[draw('Cơ bản – Nền tảng',ladder('nt',[
+'nen-tang':[draw('4 chân bàn dưỡng khỏe mỗi ngày',table('Dưỡng khỏe mỗi ngày','triết lý Dưỡng Khỏe Việt',[['Tinh thần','lạc quan','#A3271C','😊'],['Vận động','hợp lý','#2F7A68','🚶‍♀️'],['Ngủ, nghỉ','đủ giấc','#5B6FA8','🌙'],['Dinh dưỡng','cân bằng','#B07A3E','🍲']]),'Thiếu một chân thì bàn chênh. Mỗi ngày tự hỏi: hôm nay mình đã đủ 4 chân chưa?'),
+ draw('Cơ bản – Nền tảng',ladder('nt',[
   {top:'Ngôi nhà',c:D,steps:['Viên gạch','Bức tường','Căn phòng','Nhiều tầng','Ngôi nhà']},
   {top:'Đất nước',c:W,steps:['Gia đình','Khu phố','Phường, xã','Tỉnh, thành','Đất nước']},
   {top:'Cơ thể',c:G,steps:['Tế bào','Mô','Cơ quan','Hệ cơ quan','Cơ thể']}],430),
@@ -64,16 +74,7 @@ const FIGS={
   'Sốt, tiêu chảy, mệt là cơ thể đang tự sửa chữa. Việc của mình là cho nó nghỉ và cho nó thời gian.')],
 
 'giam-chet':[
- draw('4 chân bàn dưỡng khỏe mỗi ngày',(()=>{const L=[['Tinh thần','lạc quan','#A3271C','😊'],['Vận động','hợp lý','#2F7A68','🚶‍♀️'],['Ngủ, nghỉ','đủ giấc','#5B6FA8','🌙'],['Dinh dưỡng','cân bằng','#B07A3E','🍲']];
-  let s=`<svg viewBox="0 0 600 400" class="dg"><defs><linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A55"/><stop offset="1" stop-color="#8A5A2B"/></linearGradient></defs>
-  
-  <rect x="40" y="70" width="520" height="40" rx="12" fill="url(#tbg)"/><rect x="40" y="70" width="520" height="10" rx="5" fill="#fff" opacity=".22"/>
-  <text x="300" y="52" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="25" font-weight="700" fill="#5E140D">Sức khỏe vững như bàn bốn chân</text>
-  <text x="300" y="97" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="16" font-weight="600" fill="#FFF4E4">Cân bằng = giảm chết · tăng sinh</text>`;
-  L.forEach(([t,u,c,e],i)=>{const x=105+i*130;s+=`<rect x="${x-13}" y="110" width="26" height="150" rx="6" fill="${c}" class="leg" style="animation-delay:${i*.15}s"/>
-   <circle cx="${x}" cy="300" r="40" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="311" text-anchor="middle" font-size="30">${e}</text>
-   <text x="${x}" y="364" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="18" font-weight="700" fill="${c}">${t}</text><text x="${x}" y="388" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="15" fill="#6b5a52">${u}</text>`});
-  return s+'</svg>'})(),'Thiếu một chân thì bàn chênh. Mỗi ngày tự hỏi: hôm nay mình đã đủ 4 chân chưa?'),
+ draw('4 chân bàn của tế bào',table('Giảm chết · tăng sinh','góc nhìn tế bào (Tây y)',[['Tăng','đào thải','#5B8DB8','🌬️'],['Giảm','gốc tự do','#2F7A68','🛡️'],['Tăng','miễn dịch','#B07A3E','🌾'],['Bổ sung','nguyên liệu','#A3271C','🍲']]),'Không nhớ nguyên nhân thì cứ làm vững 4 chân này. Chân thứ tư (nuôi tế bào bằng Ngũ đại) là phần Dưỡng Khỏe Việt bổ sung.'),
  body({vb:[110,200,500,880],alt:'Bốn đường đào thải trên cơ thể',title:'Bốn đường đào thải',
   o:[['phoi','#5B8DB8'],['than',Y],['bangquang',Y],['ruotgia',W]],
   legend:[['#5B8DB8','Hơi thở: phổi'],[Y,'Tiểu tiện: thận, bàng quang'],[W,'Đại tiện: ruột già'],['#E9B89A','Da: mồ hôi khắp cơ thể','sk']],
