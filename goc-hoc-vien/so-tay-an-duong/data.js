@@ -8,10 +8,27 @@ window.SOTAY=[
   "t": "Nền tảng: 6 quan niệm",
   "s": "Thân – Nghiệp – Tâm",
   "nho": [
-   "Sức khỏe là ưu tiên số 1.",
-   "Sức khỏe đến từ nhà bếp, không phải đến từ nhà thuốc.",
-   "Bác sỹ tốt nhất là chính mình.",
-   "Kiểm tra có tính định kỳ + chăm sóc thường xuyên = Bảo dưỡng."
+   {
+    "h": "6 quan niệm chuẩn của sức khỏe",
+    "li": [
+     "Sức khỏe là ưu tiên số 1",
+     "Dùng kiến thức định hướng sức khỏe",
+     "Sức khỏe là phải bảo dưỡng",
+     "Sức khỏe đến từ nhà bếp, không phải đến từ nhà thuốc",
+     "Bác sỹ tốt nhất là chính mình",
+     "Sức khỏe là tổng hòa của nhiều yếu tố"
+    ]
+   },
+   "Kiểm tra có tính định kỳ + chăm sóc thường xuyên = Bảo dưỡng.",
+   {
+    "h": "Thân – Nghiệp – Tâm",
+    "li": [
+     "Thân là hiển thị ra bằng chỉ số",
+     "Nghiệp là những cái lặp đi lặp lại hàng ngày: ăn uống, lối sống",
+     "Tâm là nội tâm"
+    ],
+    "ul": 1
+   }
   ],
   "them": "Khám sức khỏe tổng quát mỗi năm; phụ nữ tầm soát ung thư cổ tử cung từ 30 tuổi (WHO).",
   "lam": [
@@ -99,11 +116,11 @@ window.SOTAY=[
     "o": [
      "Cố gắng làm tiếp cho quen",
      "Uống thật nhiều thuốc bổ",
-     "Cho cơ thể nghỉ ngơi: ngủ sâu, ăn cân bằng, thoải mái đầu óc",
+     "Mệt thì nghỉ, không cố gắng",
      "Nhịn ăn vài bữa"
     ],
     "a": 2,
-    "e": "Mệt thì nghỉ, không cố gắng: đó là lúc hệ thống chẩn đoán duy tu làm việc."
+    "e": "Hệ thống chẩn đoán duy tu: mệt thì nghỉ không cố gắng. Ngủ sâu, ăn nhẹ, thả lỏng đầu óc để cơ thể tự sửa chữa."
    },
    {
     "t": "Người đang điều trị bệnh mạn tính có nên tự ngưng thuốc để \"cơ thể tự chữa lành\"?",
@@ -142,7 +159,7 @@ window.SOTAY=[
    "4 đường đào thải: Hơi thở, da, tiểu tiện, đại tiện: đủ nước, vận động hợp lý.",
    "Đất: dinh dưỡng · Nước · Khí: Oxy · Lửa: hơi ấm của con người · Điện từ."
   ],
-  "them": "Đoạn trừ nguyên nhân làm chết tế bào: thuốc lá, khói bếp, rượu bia, thức khuya, ăn quá mặn – quá ngọt, ngồi lì một chỗ.",
+  "them": "Chân thứ 4 là bổ sung nguyên liệu cho tế bào bằng Ngũ đại. Đoạn trừ nguyên nhân làm chết tế bào: thuốc lá, khói bếp, rượu bia, thức khuya, ăn quá mặn – quá ngọt, ngồi lì một chỗ.",
   "lam": [
    "Uống đủ nước, rải đều trong ngày",
    "Thở chậm bằng bụng 5 phút trước khi ngủ"
@@ -202,11 +219,22 @@ window.SOTAY=[
   "t": "Lục thông và tuần hoàn",
   "s": "Thông thì không đau",
   "nho": [
+   {
+    "h": "Lục thông định sức khỏe",
+    "li": [
+     "Thông quan niệm: 6 quan niệm chuẩn của sức khỏe",
+     "Thông tiêu hóa: thức ăn là thuốc",
+     "Thông máu: dưỡng chất nuôi cơ thể qua hệ tuần hoàn",
+     "Thông khí: máu chở khí – khí trợ máu",
+     "Thông kinh lạc: vận hành đường kinh bổ trợ khí huyết",
+     "Thông tử cung cho nữ, thông tiền liệt tuyến cho nam"
+    ]
+   },
    "Thông bất thống, thống bất thông: thông thì không đau – đau thì không thông.",
-   "Vườn hoa cần máy bơm, ống nước, nước.",
+   "Vườn hoa cần máy bơm, ống nước, nước. Mỗi 1 bông hoa = 1 tế bào của cơ thể.",
    "Ngâm ấm nửa thân dưới từ gan trở xuống tối đa 30 phút."
   ],
-  "them": "Nước ấm khoảng 37–40°C. Bắp chân sưng, nóng, đỏ một bên: không xoa, đi khám ngay. Đau ngực lan tay trái, méo miệng, yếu nửa người: gọi 115.",
+  "them": "Nước ấm khoảng 37–40°C. Vuốt chân thì vuốt từ bàn chân lên đùi, về phía tim. Bắp chân sưng, nóng, đỏ một bên: không xoa, đi khám ngay. Đau ngực lan tay trái, méo miệng, yếu nửa người: gọi 115.",
   "lam": [
    "Ngâm chân nước ấm 15–20 phút tối nay",
    "Vuốt nhẹ bắp chân từ dưới lên cho mình hoặc người thân"
@@ -235,7 +263,7 @@ window.SOTAY=[
     "e": "Đó có thể là cục máu đông; xoa bóp có thể nguy hiểm."
    },
    {
-    "t": "Ý \"thông khí\" trong Lục thông nói gì?",
+    "t": "Ý \"thông khí\" trong Lục thông dẫn tới câu nào?",
     "o": [
      "Thông thì không đau, đau thì không thông",
      "Phải thở thật nhanh",
@@ -266,15 +294,24 @@ window.SOTAY=[
   "t": "Dưỡng gan",
   "s": "4 góc nhìn",
   "nho": [
+   {
+    "h": "Dưỡng gan theo 4 góc nhìn",
+    "li": [
+     "Tây y: gan có 3 nhà máy: dịch mật – kho chứa năng lượng, vitamin, sắt – xử lý rác thải",
+     "Dinh dưỡng: gan giúp chuyển hóa dinh dưỡng",
+     "Đông y: Tàng huyết · Chủ cân · Chủ sơ tiết · Hỗ trợ tình chí · Khai khiếu ra mắt",
+     "Dân gian: gan liên quan đến chữ nhân trong phẩm chất ưu tú"
+    ]
+   },
    "Không có tế bào thần kinh cảm giác: gan có vấn đề cũng sẽ không biết, khi biết thì quá muộn.",
-   "Đông y: Tàng huyết · Chủ cân · Chủ sơ tiết · Khai khiếu ra mắt.",
+   "Không ăn sáng là hại lá gan.",
    "Chườm ấm lá gan: tốt nhất là trước khi ngủ, tối thiểu 30 phút, tối đa 60 phút."
   ],
-  "them": "Vị trí chườm: hạ sườn phải, lót khăn, ấm vừa đủ. WHO: không có mức uống rượu nào là an toàn.",
+  "them": "Vị trí chườm: hạ sườn phải, lót khăn, ấm vừa đủ. Nên xét nghiệm men gan, siêu âm gan định kỳ. 3 việc mỗi tối: chườm ấm, vỗ bàn chân, ngủ trước 23 giờ. WHO: không có mức uống rượu nào là an toàn.",
   "lam": [
    "Chườm ấm hạ sườn phải 30 phút tối nay (lót khăn)",
    "Ăn sáng đầy đủ, vì không ăn sáng là hại lá gan",
-  "Vỗ bàn chân 5 phút trước khi ngủ để thông kinh hoạt lạc"
+   "Vỗ bàn chân 5 phút trước khi ngủ để thông kinh hoạt lạc"
   ],
   "q": [
    {
@@ -331,11 +368,12 @@ window.SOTAY=[
   "t": "Xương, khớp, gân, cơ",
   "s": "Nhớt khớp của mình",
   "nho": [
+   "Cái xe của mình 1000–1500 km thay nhớt 1 lần, còn nhớt khớp của mình bao lâu rồi chưa thay?",
    "Trong khớp không có máu => dùng pp thẩm thấu qua chất hoạt dịch.",
    "Xương liên quan thận, Thận chủ cốt chủ tủy.",
    "Tiền mãn kinh thì sẽ loãng xương => trước khi đến tiền mãn kinh thì phải dưỡng."
   ],
-  "them": "Thêm vitamin D (nắng sáng sớm 10–15 phút). Khớp vừa chấn thương sưng, nóng, đỏ: không chườm nóng trong 48 giờ đầu.",
+  "them": "Thêm vitamin D (nắng sáng sớm 10–15 phút). Khớp vừa chấn thương sưng, nóng, đỏ: không xoa sâu, không chườm nóng trong 48 giờ đầu; đau nhiều thì đi khám.",
   "lam": [
    "Xoay nhẹ cổ tay, cổ chân, vai 5 phút",
    "Phơi nắng sớm 10–15 phút"
@@ -387,7 +425,7 @@ window.SOTAY=[
     "dkv": 1
    }
   ],
-  "dkv": "Đôi tay mẹ là chỗ dựa sức khỏe của cả nhà. Giữ đôi tay, giữ xương khớp của chính mình là giữ chỗ dựa ấy được lâu."
+  "dkv": "Đôi tay mẹ là chỗ dựa sức khỏe của cả nhà. Chạm bằng trọng lượng cơ thể, không gồng cổ tay và vai: người được chăm dễ chịu, khớp tay mình cũng được giữ lâu."
  },
  {
   "id": "mien-dich",
@@ -395,11 +433,31 @@ window.SOTAY=[
   "t": "Miễn dịch và tiêu hóa",
   "s": "6 bước tiêu hóa tốt",
   "nho": [
-   "Ăn trước khi đói, dừng trước khi no 8 phần.",
-   "Ăn chậm nhai kỹ, nhai 30 cái rồi nuốt.",
+   {
+    "h": "6 bước tiêu hóa tốt",
+    "li": [
+     "Chọn nguồn thực phẩm phù hợp: năng lượng, màu sắc, nhóm chất",
+     "Ăn trước khi đói, dừng trước khi no 8 phần",
+     "Ăn chậm nhai kỹ, nhai 30 cái rồi nuốt",
+     "Bổ sung nước phù hợp",
+     "Vận động phù hợp",
+     "Bổ sung dinh dưỡng: chất xơ, probiotic, canxi, vitamin nhóm B, protein"
+    ]
+   },
+   {
+    "h": "Tiêu chuẩn phân",
+    "li": [
+     "Màu vàng nâu",
+     "Hình dạng trụ giống xúc xích",
+     "Mùi: không thơm nhưng không tanh",
+     "Dễ dàng: dưới 10 phút là ra",
+     "Không chùi cũng sạch: không dính"
+    ],
+    "ul": 1
+   },
    "Hàng rào bảo vệ đầu tiên: Niêm mạc da của mình => phải tắm."
   ],
-  "them": "Phân lý tưởng: loại 3–4 thang Bristol. Đi khám khi phân có máu, đen như bã cà phê, bạc màu, hoặc đi tiêu thay đổi quá 3 tuần.",
+  "them": "Đi khám khi phân có máu, đen như bã cà phê, bạc màu, hoặc đi tiêu thay đổi quá 3 tuần.",
   "lam": [
    "Bữa tối nay nhai chậm, dừng khi no 8 phần",
    "Xoa bụng theo chiều kim đồng hồ 5 phút"
@@ -459,6 +517,15 @@ window.SOTAY=[
   "t": "Đông y nhập môn",
   "s": "Vọng – văn – vấn",
   "nho": [
+   {
+    "h": "4 chẩn trong Đông y",
+    "li": [
+     "Vọng là nhìn dáng đi, màu da, sắc mặt, lưỡi, mắt",
+     "Văn: nghe ngửi: tiếng nói, hơi thở, mùi cơ thể",
+     "Vấn là hỏi: thói quen, tiểu sử",
+     "Thiết chẩn là bắt mạch"
+    ]
+   },
    "Người ngoài ngành biết được vọng, văn, vấn là đủ.",
    "Thất tình là chỉ 7 trạng thái tâm lý tình cảm bao gồm hỷ, nộ, ưu, tư, bi, khủng, kinh.",
    "Lựa nhiều màu nhất thì cân bằng âm dương."
@@ -515,7 +582,7 @@ window.SOTAY=[
     "dkv": 1
    }
   ],
-  "dkv": "Tay làm – mắt nhìn – tai nghe – não điều chỉnh. Quy trình phục vụ người được chăm, không bắt người được chăm phục vụ quy trình."
+  "dkv": "Tay làm – mắt nhìn – tai nghe – não điều chỉnh: nhìn nét mặt, nghe phản hồi, rồi giữ, giảm, đổi hoặc dừng cho phù hợp. Quy trình phục vụ người được chăm, không bắt người được chăm phục vụ quy trình."
  },
  {
   "id": "dinh-duong",
@@ -643,6 +710,6 @@ window.SOTAY=[
     "dkv": 1
    }
   ],
-  "dkv": "Chạm nhẹ thôi, nhưng chạm tới đâu, bình an mở ra tới đó."
+  "dkv": "Chạm nhẹ thôi, nhưng chạm tới đâu, bình an mở ra tới đó. Tâm thái bình an của người chạm truyền qua đôi tay: cần có tâm hơn cần mạnh."
  }
 ];
