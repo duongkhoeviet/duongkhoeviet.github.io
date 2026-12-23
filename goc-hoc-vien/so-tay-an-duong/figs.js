@@ -106,7 +106,7 @@ const FIGS={
   <text x="105" y="34" text-anchor="middle" ${F} font-size="15" font-weight="700" letter-spacing="2" fill="${Y}">TÂY Y</text><text x="495" y="34" text-anchor="middle" ${F} font-size="15" font-weight="700" letter-spacing="2" fill="${Y}">ĐÔNG Y</text>`;
   const L=[['Nhà máy','tạo mật, cholesterol',95],['Nhà kho','glycogen, vitamin, sắt',190],['Xử lý rác thải','lọc độc cho máu',285]];
   L.forEach(([t,u,y])=>s+=`<line x1="242" y1="190" x2="205" y2="${y}" stroke="${G}" stroke-width="2" opacity=".5"/><rect x="8" y="${y-34}" width="200" height="68" rx="14" fill="#fff" stroke="${G}" stroke-width="2"/><text x="108" y="${y-6}" text-anchor="middle" ${F} font-size="20" font-weight="700" fill="${G}">${t}</text><text x="108" y="${y+20}" text-anchor="middle" ${F} font-size="14.5" fill="#6b5a52">${u}</text>`);
-  [['Tàng huyết',75],['Chủ cân',150],['Chủ sơ tiết',225],['Khai khiếu ra mắt',300]].forEach(([t,y])=>s+=`<line x1="358" y1="190" x2="400" y2="${y}" stroke="${W}" stroke-width="2" opacity=".45"/>${pill(495,y,t,W,190)}`);
+  [['Tàng huyết',62],['Chủ cân',126],['Chủ sơ tiết',190],['Hỗ trợ tình chí',254],['Khai khiếu ra mắt',318]].forEach(([t,y])=>s+=`<line x1="358" y1="190" x2="400" y2="${y}" stroke="${W}" stroke-width="2" opacity=".45"/>${pill(495,y,t,W,190)}`);
   return s+'</svg>'})(),'Gan không biết đau, nên phải dưỡng từ khi chưa có chuyện.')],
 
 'xuong-khop':[
