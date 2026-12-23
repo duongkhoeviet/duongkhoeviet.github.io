@@ -389,6 +389,56 @@ html body .pp-nl li:not(#_){background:linear-gradient(180deg,rgba(255,236,214,.
 html body .pp-nl li span:not(#_){color:#F3E0D2}
 html body .pp-nl li b:not(#_){color:#FFD99A}
 html body .pp-nl li:not(#_)::before{box-shadow:0 0 0 4px rgba(243,201,138,.18),0 6px 14px -6px rgba(0,0,0,.5)}
+</style><style id="bx-quiz">
+.bx-intro{list-style:none;margin:18px auto 10px;padding:0;max-width:560px;display:flex;flex-direction:column-reverse;gap:8px}
+.bx-intro li{position:relative;padding:12px 16px 12px 92px;border-radius:16px;text-align:left;background:rgba(255,236,214,.08);border:1px solid rgba(243,201,138,.3);color:#FFF1E4;font-weight:700;font-size:17px;line-height:1.3}
+.bx-intro li:nth-child(2){margin-left:18px}.bx-intro li:nth-child(3){margin-left:36px;background:rgba(248,221,170,.16)}
+.bx-intro li b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:linear-gradient(135deg,#F8DDAA,#E5AE62);color:#2A1208}
+.bx-intro small{display:block;font-weight:500;font-size:13px;color:#EBD3C0;margin-top:2px}
+.qx-steps{display:inline-flex;align-items:center;margin-right:8px;vertical-align:middle}
+.qx-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;border:1.5px solid #D9B27A;color:#A8742F;background:#fff}
+.qx-steps i.done{background:#D9B27A;color:#fff}.qx-steps i.now{background:#A3271C;border-color:#A3271C;color:#fff}
+.qx-steps s{display:inline-block;width:14px;height:1.5px;background:#D9B27A;text-decoration:none}
+.bx-head{text-align:center;margin:6px 0 22px}
+.bx-badge{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,#F8DDAA,#E5AE62);color:#2A1208}
+html body .bx-head h3:not(#_){margin:12px 0 8px;font-size:clamp(22px,4.8vw,30px);line-height:1.25;color:#FFF4E8}
+html body .bx-head p:not(#_){margin:0 auto;max-width:560px;font-size:16px;line-height:1.6;color:#EBD3C0}
+.bx-ladder{display:flex;flex-direction:column;gap:10px;margin:0 auto 18px;max-width:600px}
+.bx-step{border-radius:18px;padding:14px 16px;border:1px solid rgba(243,201,138,.28);background:rgba(255,236,214,.05)}
+.bx-step.s2{margin:0 36px}.bx-step.s1{margin:0 18px}
+.bx-step.now{background:rgba(248,221,170,.16);border:2px solid #F3C98A;box-shadow:0 0 0 6px rgba(243,201,138,.08)}
+.bx-step.done{background:rgba(255,236,214,.1)}
+.bx-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+html body .bx-sh b:not(#_){font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#EDBE78}
+html body .bx-sh span:not(#_){font-size:18px;font-weight:800;color:#FFF4E8}
+html body .bx-sh em:not(#_){margin-left:auto;font-style:normal;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#F3C98A;color:#2A1208}
+html body .bx-sh em.ok:not(#_){background:rgba(191,227,196,.2);color:#BFE3C4}
+.bx-step ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+html body .bx-step li:not(#_){display:flex;align-items:center;gap:6px;font-size:14.5px;color:#F1DDD0}
+.bx-todo{margin:0 auto 16px;max-width:600px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#F8DDAA,#E2A35D);color:#2A1208}
+html body .bx-todo .r-vlabel:not(#_){color:#7A2A1A}
+html body .bx-todo p:not(#_){margin:6px 0 0;font-size:16px;line-height:1.55;color:#2A1208}
+.bx-gift{margin:16px auto;max-width:600px;border-radius:16px;border:1px solid rgba(243,201,138,.3);background:rgba(255,236,214,.05);padding:12px 16px}
+.bx-gift summary{cursor:pointer;font-weight:700;color:#F8DDAA}
+.bx-gift .q-try{margin-top:12px}
+html body .bx-prog:not(#_){text-align:center;font-size:14.5px;color:#EBD3C0;margin:14px 0 0}
+html body .bx-prog a:not(#_){color:#F8DDAA;font-weight:700}
+</style>
+<style id="bx-light">
+html body .bx-head h3:not(#_){color:#4A140E}
+html body .bx-head p:not(#_){color:#6A4A3E}
+html body .bx-step:not(#_){background:#FFF9F3;border:1px solid #EBCDB6}
+html body .bx-step.done:not(#_){background:#F7F1EA}
+html body .bx-step.now:not(#_){background:linear-gradient(135deg,#FDEEDF,#F8DCC6);border:2px solid #C0643F;box-shadow:0 10px 24px -14px rgba(142,36,22,.45)}
+html body .bx-sh b:not(#_){color:#B4583A}
+html body .bx-sh span:not(#_){color:#3A1A12}
+html body .bx-sh em:not(#_){background:#8E2416;color:#FFF4E8}
+html body .bx-sh em.ok:not(#_){background:#E3F1E5;color:#2F6B3A}
+html body .bx-step li:not(#_){color:#5A3A2E;background:none!important;padding:0!important}
+html body .bx-gift:not(#_){background:#FFF9F3;border:1px solid #EBCDB6}
+html body .bx-gift summary:not(#_){color:#8E2416}
+html body .bx-prog:not(#_){color:#6A4A3E}
+html body .bx-prog a:not(#_){color:#A3271C}
 </style></head><body>
 
 
@@ -2733,7 +2783,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
       <h1 class="x-h1">Tự do bằng nghề chăm sóc tại nhà:<span class="x-h1-s">từ mẹ ở cữ đến ông bà.</span></h1>
       <p class="x-lead">Thảo huấn luyện kỹ thuật viên chăm sóc tại nhà chuyên đau mỏi: nhẹ tay hơn, khách ở lại lâu hơn, sự nghiệp bền hơn.</p>
       <p class="x-for"><span>Khách bạn sẽ chăm được</span><i>Mẹ sau sinh</i><i>Trẻ em</i><i>Thanh niên</i><i>Ông bà</i></p>
-      <div class="x-cta"><a class="x-btn" href="#diem-nghen">Làm trắc nghiệm 4 phút</a><a class="x-link" href="#nen-tang">Chương trình Giữ Khách →</a></div>
+      <div class="x-cta"><a class="x-btn" href="#diem-nghen">Bạn đang ở bậc nào?</a><a class="x-link" href="#nen-tang">Chương trình Giữ Khách →</a></div>
       <p class="x-fam">Bạn muốn tự chăm cả nhà? <a href="cham-thuong.html">Lớp Chạm Thương →</a></p>
       <ul class="x-cred"><li><b>4.600+</b>ca của học viên</li><li><b>Từ 2022</b>đứng sau người làm nghề</li><li><b>2 lần</b>làm mẹ</li><li class="x-cred-bk"><a href="#goc-duong"><b>3 cuốn</b>sổ tay, ebook Thảo viết →</a></li></ul>
     </div>
@@ -2762,11 +2812,11 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 <section class="x-sec" id="tn-hook">
   <div class="x-wrap">
     <a class="x-quiz" href="#diem-nghen">
-      <div><p class="x-k x-gold">Trắc nghiệm nghề · 4 phút · miễn phí</p>
-      <h2 class="x-h2 x-light">Điều gì đang khiến khách chưa quay lại với bạn?</h2>
-      <p class="x-p x-soft">Nhận Bản đồ nghề 10 trụ cột của riêng bạn, thử lực 30 giây, và một lời nhắn thoại từ Thảo.</p>
+      <div><p class="x-k x-gold">Bậc thang nghề chăm sóc · 2 phút · miễn phí</p>
+      <h2 class="x-h2 x-light">Bạn đang đứng ở bậc nào trong nghề?</h2>
+      <p class="x-p x-soft">3 bậc: Tay nghề vững → Giữ được khách → Tự do bằng nghề. 12 câu bấm chọn, biết ngay mình đang ở đâu và một việc nên làm tuần này.</p>
       <span class="x-btn x-btn-gold">Bắt đầu</span></div>
-      <img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ Bản đồ nghề 10 trụ cột" loading="lazy">
+      <img src="img/bac-thang-mau.jpg" alt="Ví dụ ảnh Bậc thang nghề chăm sóc" loading="lazy">
     </a>
   </div>
 </section>
@@ -2850,7 +2900,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
 <a class="ai-fab" href="#tro-ly-ai" aria-label="Gặp Cô Thảo AI"><img src="img/thao-ai.jpg" alt=""><i></i><span class="ai-fab-tip">Hỏi Cô Thảo AI</span></a>
 <a class="zalo-fab" href="https://zalo.me/0967678787" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho Bích Thảo"><span class="zf-ring"></span><span class="zf-in">Zalo</span><span class="zf-tip">Nhắn Thảo</span></a>
 
-<div class="vk-sticky" id="vk-sticky" aria-hidden="true"><span><b>Bạn đang vững ở đâu?</b><i class="hide-m"> Xem bức tranh nghề của bạn qua 10 trụ cột, chỉ 5 phút</i></span><a class="btn js-open-quiz" href="#diem-nghen" tabindex="-1">Làm trắc nghiệm</a></div>
+<div class="vk-sticky" id="vk-sticky" aria-hidden="true"><span><b>Bạn đang ở bậc nào?</b><i class="hide-m"> Bậc thang nghề chăm sóc, chỉ 2 phút</i></span><a class="btn js-open-quiz" href="#diem-nghen" tabindex="-1">Làm trắc nghiệm</a></div>
 
 <footer id="ket-noi" class="x-foot">
   <div class="x-wrap">
@@ -3419,35 +3469,35 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     </div>
   </section>
 </div>
-<div class="story-page" id="diem-nghen" role="dialog" aria-modal="true" aria-label="Trắc nghiệm nghề 10 trụ cột">
+<div class="story-page" id="diem-nghen" role="dialog" aria-modal="true" aria-label="Bậc thang nghề chăm sóc">
   <div class="sp-bar">
-    <span class="sp-title">Trắc nghiệm nghề · Bản đồ 10 trụ cột</span>
+    <span class="sp-title">Bậc thang nghề chăm sóc</span>
     <a class="sp-close" href="#tn-hook" aria-label="Quay lại trang chủ">✕ <span>Trang chủ</span></a>
   </div>
 <section class="quiz-band dark" id="diem-nghen-noi">
   <div class="loang" aria-hidden="true"><div class="blob" style="width:640px;height:640px;background:#6F8F78;top:-260px;left:-180px;opacity:.45"></div><div class="blob" style="width:520px;height:520px;background:#A3271C;bottom:-260px;right:-140px;opacity:.22;animation-duration:27s"></div></div>
   <canvas class="sparkles" data-tone="dark" aria-hidden="true"></canvas>
   <div class="wrap narrow rel qb-inner">
-    <span class="qb-eyebrow"><i aria-hidden="true"></i>Trắc nghiệm nghề · 4 phút · miễn phí<i aria-hidden="true"></i></span>
-    <h2 class="qb-q">Bạn đang <em>vững ở đâu</em> trong nghề?</h2>
-    <ul class="td-5c dk qb5"><li>Nhẹ nhàng hơn</li><li>Nhiều khách hơn</li><li>Tự do hơn</li><li>Sống tốt hơn</li><li>Sự nghiệp bền hơn</li></ul>
-    <p class="qb-lead2">Tay mỏi, khách đặt vài buổi rồi thôi, thu nhập lúc lên lúc xuống… <b>Bấm chọn là qua, không cần gõ chữ.</b> Làm xong, bạn cầm về 3 món:</p>
+    <span class="qb-eyebrow"><i aria-hidden="true"></i>Bậc thang nghề chăm sóc · 2 phút · miễn phí<i aria-hidden="true"></i></span>
+    <h2 class="qb-q">Bạn đang ở <em>bậc nào</em> trong nghề?</h2>
+    <ol class="bx-intro"><li><b>Bậc 1</b>Tay nghề vững<small>An toàn · Lực và tư thế · Hiểu khách</small></li><li><b>Bậc 2</b>Giữ được khách<small>Ca trọn vẹn · Khách quay lại · Chăm cả nhà</small></li><li><b>Bậc 3</b>Tự do bằng nghề<small>Sức khỏe, thời gian · Thu nhập đều · Được biết đến</small></li></ol>
+    <p class="qb-lead2">Mỗi bậc đứng trên bậc dưới. Tay chưa vững thì khó giữ khách, chưa giữ được khách thì khó tự do. <b>Bấm chọn là qua, không cần gõ chữ.</b> Làm xong, bạn nhận:</p>
     <div class="qb-gifts">
-      <div class="qb-g qb-g1"><img src="img/ban-do-nghe-mau.jpg" alt="Ví dụ ảnh Bản đồ nghề 10 trụ cột" loading="lazy"><b>Ảnh Bản đồ nghề</b><span>10 trụ cột của riêng bạn, lưu và khoe được</span></div>
-      <div class="qb-g"><i>✋</i><b>Thử lực 30 giây</b><span>Biết ngay vì sao cổ tay mỏi, và cách đổi lực từ hôm nay</span></div>
-      <div class="qb-g"><i>🎙</i><b>Thảo nhắn thoại 1 phút</b><span>Chỉ ra một việc nên sửa trước · 20 suất mỗi tuần</span></div>
+      <div class="qb-g qb-g1"><img src="img/bac-thang-mau.jpg" alt="Ví dụ ảnh Bậc thang nghề" loading="lazy"><b>Ảnh Bậc thang nghề</b><span>Biết mình đang ở bậc nào, lưu và khoe được</span></div>
+      <div class="qb-g"><i>✓</i><b>Một việc làm ngay tuần này</b><span>Đúng chỗ bạn cần để bước lên bậc kế tiếp</span></div>
+      <div class="qb-g"><i>🎙</i><b>Thảo nhắn thoại 1 phút</b><span>Chỉ bạn bước lên bậc tiếp theo · 20 suất mỗi tuần</span></div>
     </div>
-    <button class="btn qb-btn" id="qb-open" type="button">Nhận Bản đồ nghề của tôi <span aria-hidden="true">→</span></button>
-    <p class="qb-mini">22 câu bấm chọn · khoảng 4 phút · không cần đăng nhập</p>
+    <button class="btn qb-btn" id="qb-open" type="button">Xem tôi đang ở bậc nào <span aria-hidden="true">→</span></button>
+    <p class="qb-mini">12 câu bấm chọn · khoảng 2 phút · không cần đăng nhập</p>
     <div class="quiz" id="quiz-app" aria-live="polite" hidden>
       <div class="q-start" id="q-start">
-        <p class="q-intro">Không có câu trả lời “xấu”. Chọn đúng với thực tế, bản đồ mới chính xác.</p>
+        <p class="q-intro">Không có câu trả lời “xấu”. Chọn đúng với thực tế, kết quả mới chính xác.</p>
         <div class="q-fields">
-          <label for="q-name">Tên in lên Bản đồ nghề <small>(không bắt buộc)</small><input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Hoa"></label>
+          <label for="q-name">Tên in lên ảnh <small>(không bắt buộc)</small><input id="q-name" type="text" autocomplete="name" placeholder="Ví dụ: Hoa"></label>
           <label for="q-years">Số năm làm nghề <small>(không bắt buộc)</small><input id="q-years" type="text" inputmode="decimal" placeholder="Ví dụ: 3"></label>
         </div>
         <button class="btn btn-gold" id="q-begin" type="button">Bắt đầu ngay <span aria-hidden="true">→</span></button>
-        <p class="q-note">Làm xong, bạn nhận <b>ảnh Bản đồ nghề 10 trụ cột</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ ra một việc nên sửa trước.</p>
+        <p class="q-note">Làm xong, bạn nhận <b>ảnh Bậc thang nghề</b> của riêng mình. Gửi kết quả cho Thảo qua Zalo, Thảo nhắn thoại 1 phút chỉ bạn bước lên bậc tiếp theo.</p>
       </div>
       <div class="q-run" id="q-run" hidden>
         <div class="q-top"><span class="q-part" id="q-part"></span><span class="q-count" id="q-count"></span></div>
@@ -4008,79 +4058,58 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
 <script>
 (function(){
   var L='ABCD';
-  var PIL=['An toàn khi chạm','Đôi tay & tư thế','Hiểu mẹ cần gì','Một ca trọn vẹn','Giữ khách lâu dài','Giá & gói dịch vụ','Thu chi mỗi tháng','Sức khỏe & thời gian','Được biết đến','Có người làm cùng'];
-  var PDESC=['Biết việc được làm, việc không làm và khi nào cần dừng tay','Tư thế, lực, nhịp; làm trọn ca mà không gồng sức','Hỏi, lắng nghe và hiểu mẹ đang cần gì','Ca có trình tự rõ, từ lúc chào đến tin nhắn sau ca','Mẹ giữ lịch, đặt thêm và giới thiệu người quen','Định giá theo giá trị, có gói cho cả gia đình khách','Ghi chép thu chi, có khoản dự phòng tháng ít khách','Giữ sức cho đôi tay và thời gian cho gia đình','Khách biết đến bạn, bạn có người đi trước để hỏi','Có cách làm người khác làm theo được, có người cộng tác'];
-  var SH='Phần này có đáp án đúng – sai. Hãy chọn điều bạn thật sự sẽ làm.';
-  var Q=[
-   {a:1,safe:1,hint:SH,q:'Vết mổ hoặc bầu ngực của mẹ sau sinh sưng, nóng, đỏ, đau. Bạn làm gì?',o:[['Xoa rượu gừng hoặc tinh dầu nóng thật mạnh cho tan.',2],['Không tác động vùng đó, giải thích cho mẹ và khuyên đi khám sớm.',0],['Làm các vùng khác, bảo mẹ theo dõi thêm vài ngày.',2]]},
-   {a:1,safe:1,hint:SH,q:'Bà ngoại của bé có một bên chân sưng, nóng, đau bất thường, nhờ bạn massage chân. Bạn làm gì?',o:[['Massage nhẹ thôi cho đỡ.',2],['Massage kỹ để máu lưu thông.',2],['Không massage chân; khuyên bà đi khám trong ngày; nếu đau ngực, khó thở, choáng thì gọi 115.',0]]},
-   {a:1,safe:1,hint:SH,q:'Đang làm vùng cổ vai, khách báo tê lan xuống cánh tay và khó chịu tăng. Bạn làm gì?',o:[['Dừng tác động vùng đó, hỏi lại cảm giác, không tiếp tục và khuyên khách đi khám nếu chưa đỡ.',0],['Ấn thêm để “đả thông”.',2],['Giảm lực rồi làm tiếp.',2]]},
-   {a:1,q:'Khách hỏi “Sao dạo này chị hay mỏi vai, khó ngủ vậy em?”. Bạn thường:',o:[['Giải thích theo mẹo dân gian truyền miệng.',1],['Giải thích đơn giản theo kiến thức nền, gợi ý thói quen trong phạm vi nghề, biết khi nào nên khuyên đi khám.',0],['Né hoặc trả lời qua loa vì không chắc.',2]]},
-   {a:2,test:1,q:'Khi cần ấn sâu, lực của bạn chủ yếu đến từ đâu?',o:[['Ngón cái và cổ tay, phải gồng tay mới đủ lực.',2],['Chân và hông: đứng chân trước – chân sau, chuyển trọng tâm, cổ tay thẳng và mềm.',0],['Vai và lưng, cúi người dồn sức xuống tay.',2],['Chưa bao giờ để ý.',1]]},
-   {a:2,q:'Bạn nghĩ sao về câu “có đau mới có tác dụng”?',o:[['Đúng, khách phải hơi đau mới thấy khác.',2],['Không đúng. Lực vừa đủ, khách thả lỏng được mới dễ chịu thật sự.',0],['Không chắc.',1]]},
-   {a:3,q:'Mẹ sau sinh than mỏi cổ vai gáy vì ngồi hút sữa, bế con nhiều. Bạn thường làm gì?',o:[['Làm toàn thân theo bài quen, tránh vùng mỏi vì sợ làm sai.',1],['Day ấn thật mạnh vào chỗ mỏi để mẹ thấy “đã”.',2],['Hỏi thói quen bế con, hút sữa; nhờ mẹ tự chấm mức khó chịu 0–10; làm lực vừa đủ theo phản hồi và hỏi lại sau ca.',0]]},
-   {a:3,q:'Bạn có hỏi và ghi lại vùng khó chịu trước ca, rồi hỏi lại sau ca không?',o:[['Có hỏi miệng nhưng không ghi lại.',1],['Không.',2],['Có, thành thói quen mỗi ca.',0]]},
-   {a:4,q:'Một ca của bạn diễn ra thế nào, từ lúc vào nhà đến khi ra về?',o:[['Có trình tự rõ: chào hỏi, hỏi thăm, chăm sóc, dặn dò, rồi nhắn hỏi thăm sau ca.',0],['Có trình tự nhưng tùy hôm, chưa đều.',1],['Làm theo thói quen, mỗi ca mỗi khác.',2]]},
-   {a:5,q:'Mẹ ở cữ thường giữ bạn bao lâu?',o:[['Phần lớn giữ đến hết cữ, có mẹ đặt thêm hoặc giới thiệu người quen.',0],['Tùy khách, khoảng một nửa giữ đến hết cữ.',1],['Nhiều mẹ làm vài buổi rồi thôi.',2]]},
-   {a:5,q:'Nguồn khách chính của bạn đến từ đâu?',o:[['Khách cũ quay lại và giới thiệu người thân.',0],['Trung tâm hoặc app, chiết khấu cao.',2],['Facebook, bạn bè, chưa đều.',1]]},
-   {a:6,q:'Người nhà khách có từng hỏi “em có làm cho bà / cho anh nhà không”?',o:[['Có hỏi, mình từ chối vì chưa biết làm.',2],['Có hỏi, mình làm theo cảm tính, chưa có giá rõ ràng.',1],['Có, và mình đã có dịch vụ, có giá cho cả nhà.',0],['Chưa ai hỏi.',1]]},
-   {a:6,q:'Bạn định giá dịch vụ của mình dựa vào đâu?',o:[['Theo giá chung của người khác hoặc trung tâm.',1],['Ngại tăng giá vì sợ mất khách.',2],['Theo giá trị mình mang lại, có gói rõ ràng cho mẹ và gia đình.',0]]},
-   {a:7,q:'Thu nhập hằng tháng của bạn được quản lý thế nào?',o:[['Có ghi chép, có quỹ dự phòng cho tháng ít khách.',0],['Có để ý nhưng không ghi chép.',1],['Chưa quản lý: tháng đông thì tiêu, tháng ít khách thì lo.',2]]},
-   {a:8,q:'Sau một ngày làm ca, cơ thể bạn thường thế nào?',o:[['Mỏi lưng, ê ẩm, ngủ một đêm thì đỡ.',1],['Vẫn khỏe, còn năng lượng cho bản thân và gia đình.',0],['Đau cổ vai gáy, cổ tay hoặc ngón cái, kéo dài nhiều ngày.',2]]},
-   {a:8,q:'Bạn còn thời gian cho con, cho gia đình và cho bản thân không?',o:[['Gần như không, lịch kín từ sáng đến tối.',2],['Còn đủ, mình chủ động sắp lịch.',0],['Còn một ít, nhưng hay bị cuốn theo ca.',1]]},
-   {a:9,q:'Khách mới biết đến bạn qua đâu?',o:[['Có trang cá nhân hoặc fanpage cập nhật đều, có cảm nhận thật của khách, khách tự tìm đến.',0],['Có trang nhưng ít đăng, khách chủ yếu qua quen biết.',1],['Chưa có kênh nào, khách chỉ biết qua người giới thiệu.',2]]},
-   {a:9,q:'Khi gặp ca khó, bạn hỏi ai?',o:[['Có người đi trước hoặc cộng đồng nghề để hỏi.',0],['Tự tìm trên mạng.',1],['Không biết hỏi ai, tự xoay xở.',2]]},
-   {a:10,q:'Nếu bạn cần nghỉ một tuần, công việc sẽ thế nào?',o:[['Có người cộng tác làm theo quy trình của mình, nhận ca thay.',0],['Nhờ người quen làm thay nhưng không yên tâm.',1],['Phải báo khách nghỉ, mất ca.',2]]},
-   {a:'R',p:'Bạn đang vững ở đâu?',q:'Điều nào đúng với bạn nhất lúc này?',o:[['Mẹ ở cữ chưa thấy khác biệt rõ; có mẹ làm vài buổi rồi thôi, chưa giữ được đến hết cữ.','nen'],['Mẹ hài lòng, nhưng hết cữ là hết khách; mình chưa chăm sóc thêm được cho ông bà, người thân trong nhà khách.','mo'],['Khách đông, lịch kín, phải từ chối bớt; một đôi tay không kham nổi.','but']]},
-   {a:'S',p:'Lịch học',multi:true,hint:'Chọn được nhiều ô. Bích Thảo sẽ dựa vào đây để xếp lớp hợp với lịch đi ca của bạn.',q:'Bạn có thể học vào khung giờ nào?',o:[['Sáng 9h–11h, từ thứ 2 đến thứ 6.'],['Chiều 14h–16h, từ thứ 2 đến thứ 6.'],['Chỉ học được ngoài giờ hành chính (buổi tối hoặc cuối tuần).'],['Cần trao đổi lịch riêng.']]},
-   {a:'F',p:'Lời nhắn',free:true,hint:'Không bắt buộc.',q:'Điều bạn mong Bích Thảo hỗ trợ nhất lúc này là gì?'}
+  var T=[
+    {n:'Tay nghề vững',ask:'Tay mình có an toàn, nhẹ mà khách thấy khác không?',pts:['An toàn khi chạm','Lực và tư thế','Hiểu khách cần gì']},
+    {n:'Giữ được khách',ask:'Khách có ở lại, có gọi thêm người nhà không?',pts:['Một ca trọn vẹn','Khách quay lại','Chăm được cả nhà']},
+    {n:'Tự do bằng nghề',ask:'Mình có sống khỏe, chủ động, thu nhập đều không?',pts:['Sức khỏe và thời gian','Thu nhập đều','Được biết đến']}
   ];
+  var SH='Câu này có đáp án đúng – sai. Chọn điều bạn thật sự sẽ làm.';
+  var Q=[
+   {p:0,safe:1,hint:SH,q:'Vết mổ hoặc bầu ngực của mẹ sau sinh sưng, nóng, đỏ, đau. Bạn làm gì?',o:[['Xoa rượu gừng hoặc dầu nóng thật mạnh cho tan.',2],['Không chạm vùng đó, giải thích cho mẹ và khuyên đi khám sớm.',0],['Làm các vùng khác, dặn mẹ theo dõi thêm vài ngày.',2]]},
+   {p:0,safe:1,hint:SH,q:'Đang làm cổ vai, khách báo tê lan xuống cánh tay và khó chịu hơn. Bạn làm gì?',o:[['Ấn thêm cho “thông”.',2],['Giảm lực rồi làm tiếp.',2],['Dừng vùng đó, hỏi lại cảm giác, khuyên khách đi khám nếu chưa đỡ.',0]]},
+   {p:1,test:1,q:'Khi cần ấn sâu, lực của bạn chủ yếu đến từ đâu?',o:[['Ngón cái và cổ tay, phải gồng mới đủ lực.',2],['Chân và hông: đứng chân trước chân sau, chuyển trọng tâm, cổ tay thẳng và mềm.',0],['Vai và lưng, cúi người dồn sức xuống tay.',2],['Chưa bao giờ để ý.',1]]},
+   {p:2,q:'Mẹ than mỏi cổ vai gáy vì bế con, hút sữa nhiều. Bạn thường làm gì?',o:[['Day thật mạnh vào chỗ mỏi cho mẹ thấy “đã”.',2],['Làm toàn thân theo bài quen, tránh chỗ mỏi vì sợ sai.',1],['Hỏi thói quen bế con, nhờ mẹ chấm mức mỏi 0–10, làm lực vừa đủ rồi hỏi lại sau ca.',0]]},
+   {p:3,q:'Một ca của bạn diễn ra thế nào, từ lúc vào nhà đến lúc ra về?',o:[['Có trình tự rõ: chào hỏi, hỏi thăm, chăm sóc, dặn dò, nhắn hỏi thăm sau ca.',0],['Có trình tự nhưng tùy hôm.',1],['Làm theo thói quen, mỗi ca mỗi khác.',2]]},
+   {p:4,q:'Mẹ ở cữ thường giữ bạn bao lâu?',o:[['Phần lớn giữ đến hết cữ, có mẹ đặt thêm hoặc giới thiệu người quen.',0],['Khoảng một nửa giữ đến hết cữ.',1],['Nhiều mẹ làm vài buổi rồi thôi.',2]]},
+   {p:4,q:'Khách của bạn chủ yếu đến từ đâu?',o:[['Trung tâm hoặc ứng dụng, chiết khấu cao.',2],['Khách cũ quay lại và giới thiệu người thân.',0],['Facebook, bạn bè, lúc có lúc không.',1]]},
+   {p:5,q:'Người nhà khách hỏi “em có làm cho bà, cho anh nhà không?”. Bạn thường:',o:[['Từ chối vì chưa biết làm.',2],['Làm theo cảm tính, chưa có giá rõ ràng.',1],['Nhận ngay, mình đã có cách làm và có giá cho cả nhà.',0],['Chưa ai hỏi.',1]]},
+   {p:6,q:'Sau một ngày làm ca, cơ thể bạn thường thế nào?',o:[['Vẫn khỏe, còn sức cho bản thân và gia đình.',0],['Mỏi lưng, ê ẩm, ngủ một đêm thì đỡ.',1],['Đau cổ vai, cổ tay hoặc ngón cái kéo dài nhiều ngày.',2]]},
+   {p:6,q:'Bạn còn thời gian cho con, cho gia đình và cho mình không?',o:[['Gần như không, lịch kín từ sáng tới tối.',2],['Còn một ít, nhưng hay bị cuốn theo ca.',1],['Còn đủ, mình chủ động sắp lịch.',0]]},
+   {p:7,q:'Thu nhập hằng tháng của bạn thế nào?',o:[['Có ghi chép, có quỹ dự phòng cho tháng ít khách.',0],['Có để ý nhưng không ghi chép.',1],['Tháng đông thì tiêu, tháng ít khách thì lo.',2]]},
+   {p:8,q:'Khách mới biết đến bạn qua đâu?',o:[['Chỉ qua người giới thiệu, chưa có kênh nào.',2],['Có trang cá nhân nhưng ít đăng.',1],['Có trang đăng đều, có cảm nhận thật của khách, khách tự tìm đến.',0]]}
+  ];
+  var TIP=['Ôn lại dấu hiệu cần dừng tay. Không chắc thì không chạm, và khuyên khách đi khám.','Đứng chân trước chân sau, lấy lực từ chân và hông thay cho ngón cái. Thử ngay bài 30 giây bên dưới.','Đầu ca nhờ khách tự chấm mức mỏi 0–10, cuối ca hỏi lại. Khách sẽ tự thấy khác biệt.','Viết ra 7 bước của một ca, từ lúc chào hỏi đến tin nhắn hỏi thăm tối hôm đó, và làm đúng như vậy cả tuần.','Tối nay nhắn hỏi thăm 3 khách gần nhất: “Hôm nay chị thấy vai đỡ hơn chưa?”.','Chọn một bài ngắn cho ông bà hoặc chồng của khách, làm thử miễn phí 10 phút ở ca tới.','Mỗi ngày chừa ra một khoảng trống không nhận ca, và tự chăm đôi tay mình 5 phút trước khi ngủ.','Ghi lại thu chi trong 7 ngày, để riêng một phần nhỏ cho tháng ít khách.','Đăng một cảm nhận thật của khách (đã xin phép, che tên) lên trang của bạn tuần này.'];
+  var MSG=['Gốc của mọi thứ là đôi tay. Khi tay an toàn, nhẹ mà sâu, khách thấy khác ngay từ buổi đầu, và mọi bậc phía trên mới vững.','Tay nghề bạn đã có. Bậc tiếp theo là biến mỗi ca thành lý do để khách ở lại đến hết cữ và gọi thêm người nhà.','Bạn đã giữ được khách. Bậc cuối là để nghề nuôi bạn mà không lấy đi sức khỏe, thời gian và sự bình yên.','Bạn đang đứng vững cả 3 bậc. Bước kế tiếp là truyền lại cách làm của mình cho người khác.'];
+  var LV=['Vững','Cần cải thiện','Ưu tiên ngay'];
   var qbBtn=document.getElementById('qb-open'), qApp=document.getElementById('quiz-app');
   function openQuiz(){ if(qbBtn) qbBtn.hidden=true; if(qApp) qApp.hidden=false; }
   if(qbBtn) qbBtn.addEventListener('click',function(){ openQuiz(); qApp.scrollIntoView({behavior:'smooth',block:'start'}); });
   [].forEach.call(document.querySelectorAll('.js-open-quiz'),function(a){ a.addEventListener('click',function(e){ if(!qApp) return; e.preventDefault(); openQuiz(); setTimeout(function(){ qApp.scrollIntoView({behavior:'smooth',block:'start'}); },30); }); });
-  Q.forEach(function(x){ if(typeof x.a==='number') x.p='Trụ cột '+(x.a<10?'0':'')+x.a+' · '+PIL[x.a-1]; });
+  var tierOf=function(p){return Math.floor(p/3)};
   var ans=new Array(Q.length).fill(null), i=0;
   var $=function(id){return document.getElementById(id)};
   var start=$('q-start'),run=$('q-run'),res=$('q-result');
   if(!start) return;
-
   $('q-begin').addEventListener('click',function(){start.hidden=true;run.hidden=false;i=0;show();});
   $('q-back').addEventListener('click',function(){if(i>0){i--;show();}});
-  $('q-next').addEventListener('click',function(){
-    var x=Q[i];
-    if(x.free){ans[i]=($('q-free')||{}).value||'';}
-    if(x.multi&&(!ans[i]||!ans[i].length)) return;
-    next();
-  });
-  function next(){ clearInterval(tryTimer); if(i<Q.length-1){i++;show();} else finish(); }
+  function next(){ if(i<Q.length-1){i++;show();} else finish(); }
   function show(){
-    var x=Q[i];
-    $('q-part').textContent=x.p;
+    var x=Q[i],t=tierOf(x.p);
+    $('q-part').textContent='Bậc '+(t+1)+' · '+T[t].n;
     $('q-count').textContent='Câu '+(i+1)+' / '+Q.length;
     $('q-prog').style.width=(i/Q.length*100)+'%';
-    var seen={};for(var u=0;u<i;u++){if(typeof Q[u].a==='number')seen[Q[u].a]=1;}var nOpen=Object.keys(seen).length;
-    var ul=$('q-unlock'); if(ul){ul.innerHTML=nOpen>=10?'✦ Bản đồ nghề đã đủ 10 trụ cột · còn '+(Q.length-i)+' câu nữa là nhận':(nOpen?'✦ Bản đồ nghề đang hiện dần: đã mở <b>'+nOpen+'/10</b> trụ cột':'✦ Mỗi câu bạn chọn sẽ mở dần Bản đồ nghề của bạn');}
+    var ul=$('q-unlock'); if(ul){ul.innerHTML='<span class="qx-steps">'+T.map(function(tt,k){return '<i class="'+(k<t?'done':(k===t?'now':''))+'">'+(k+1)+'</i>'}).join('<s></s>')+'</span> '+T[t].ask;}
     $('q-text').textContent=x.q;
     $('q-hint').textContent=x.hint||'';
     $('q-back').disabled=i===0;
+    $('q-next').hidden=true;
     var box=$('q-opts'); box.innerHTML='';
-    var oldT=document.getElementById('q-try'); if(oldT) oldT.remove();
-    var nb=$('q-next'); nb.hidden=!(x.multi||x.free);
-    nb.innerHTML=(i===Q.length-1?'Xem kết quả':'Tiếp tục')+' <span aria-hidden="true">→</span>';
-    if(x.free){
-      var ta=document.createElement('textarea'); ta.className='q-free'; ta.id='q-free'; ta.rows=4; ta.placeholder='Ví dụ: đỡ mỏi cổ tay, giữ khách đến hết cữ, có thêm khách là ông bà, người thân của mẹ…'; ta.value=ans[i]||''; box.appendChild(ta); return;
-    }
     x.o.forEach(function(op,j){
       var b=document.createElement('button'); b.type='button'; b.className='opt';
-      var sel=x.multi?(ans[i]||[]).indexOf(j)>-1:ans[i]===j;
-      b.setAttribute('aria-pressed',sel?'true':'false');
+      b.setAttribute('aria-pressed',ans[i]===j?'true':'false');
       var k=document.createElement('b'); k.textContent=L[j]+'.'; var s=document.createElement('span'); s.textContent=op[0];
       b.appendChild(k); b.appendChild(s);
-      b.addEventListener('click',function(){
-        if(x.multi){var a=ans[i]||[];var p=a.indexOf(j);if(p>-1)a.splice(p,1);else a.push(j);ans[i]=a;b.setAttribute('aria-pressed',p>-1?'false':'true');}
-        else{ans[i]=j;[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');setTimeout(next,260);}
-      });
+      b.addEventListener('click',function(){ans[i]=j;[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');setTimeout(next,240);});
       box.appendChild(b);
     });
   }
@@ -4088,87 +4117,62 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
   function tryBox(){
     clearInterval(tryTimer);
     var d=document.createElement('div'); d.className='q-try'; d.id='q-try';
-    d.innerHTML='<p class="q-try-k">🔓 Bí kíp mở khóa riêng cho bạn</p><p class="q-try-h">Lực từ tay hay từ chân?</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái, gồng cổ tay</b> như khi bạn cần ấn sâu.</p></div><button type="button" class="btn btn-gold q-try-go" id="q-trygo">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><p><b>Cổ tay và ngón cái của bạn thấy sao?</b></p><div><button type="button" data-f="0">Lần 2 nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Không thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p></div>';
-    var SAY=['Đó là lực từ trọng tâm cơ thể. Tay bạn chỉ dẫn lực, không phải tạo lực. Làm cả ngày 4–5 ca mà cổ tay không mỏi bắt đầu từ đây.','Bạn đã cảm nhận được. Lần sau thử đứng chân trước chân sau và chuyển trọng tâm chậm hơn, sẽ thấy rõ hơn.','Không sao. Đổi thế đứng là kỹ năng cần người chỉnh trực tiếp. Gửi kết quả cho Thảo ở cuối bài, Thảo chỉ cho bạn.'];
+    d.innerHTML='<p class="q-try-h">Đổi lực trong 30 giây</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái</b>, gồng cổ tay như bạn vẫn làm.</p></div><button class="btn btn-gold q-try-go" id="q-trygo" type="button">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><button type="button" data-f="0">Nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Chưa thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p>';
+    var SAY=['Đó là lực từ trọng tâm cơ thể. Tay chỉ dẫn lực, không tạo lực. Làm 4–5 ca một ngày mà cổ tay không mỏi bắt đầu từ đây.','Bạn đã cảm nhận được. Lần sau thử đứng chân trước chân sau và chuyển trọng tâm chậm hơn, sẽ thấy rõ hơn.','Không sao. Đổi thế đứng là kỹ năng cần người chỉnh tận tay. Gửi kết quả cho Thảo, Thảo chỉ bạn cách tập.'];
     setTimeout(function(){
-      var go=document.getElementById('q-trygo'); if(!go) return;
+      var go=$('q-trygo'); if(!go) return;
       go.onclick=function(){
         go.hidden=true; var t=0;
         function tick(){
-          var left=t<15?15-t:30-t; document.getElementById('q-dialn').textContent=left; document.getElementById('q-dial').style.setProperty('--p',(t%15)/15*100);
-          if(t===15) document.getElementById('q-tryst').innerHTML='Lần 2: <b>cả bàn tay đặt lên, cổ tay thẳng và mềm</b>. Đẩy nhẹ từ chân và hông, nghiêng người về phía tay.';
-          if(t>=30){clearInterval(tryTimer);document.getElementById('q-dialn').textContent='✓';document.getElementById('q-dial').style.setProperty('--p',100);document.getElementById('q-tryst').innerHTML='Xong. Cổ tay và ngón cái của bạn thấy khác chưa?';document.getElementById('q-tryfb').hidden=false;return;}
+          var left=t<15?15-t:30-t; $('q-dialn').textContent=left; $('q-dial').style.setProperty('--p',(t%15)/15*100);
+          if(t===15) $('q-tryst').innerHTML='Lần 2: <b>cả bàn tay đặt lên, cổ tay thẳng và mềm</b>. Đẩy nhẹ từ chân và hông, nghiêng người về phía tay.';
+          if(t>=30){clearInterval(tryTimer);$('q-dialn').textContent='✓';$('q-dial').style.setProperty('--p',100);$('q-tryst').innerHTML='Xong. Cổ tay và ngón cái của bạn thấy khác chưa?';$('q-tryfb').hidden=false;return;}
           t++;
         }
         tick(); tryTimer=setInterval(tick,1000);
       };
-      [].forEach.call(d.querySelectorAll('.q-try-fb button'),function(b){b.onclick=function(){var y=document.getElementById('q-trysay');y.textContent=SAY[+b.dataset.f];y.hidden=false;};});
+      [].forEach.call(d.querySelectorAll('.q-try-fb button'),function(b){b.onclick=function(){var y=$('q-trysay');y.textContent=SAY[+b.dataset.f];y.hidden=false;};});
     },0);
     return d;
   }
-  var LV=['Vững','Cần cải thiện','Ưu tiên ngay'];
   function finish(){
     $('q-prog').style.width='100%';
-    var sum=[0,0,0,0,0,0,0,0,0,0,0], cnt=sum.slice(), wrong=[];
-    Q.forEach(function(x,k){
-      if(typeof x.a!=='number'||ans[k]===null) return;
-      var v=x.o[ans[k]][1]; sum[x.a]+=v; cnt[x.a]++;
-      if(x.safe&&v>0){var good=x.o.filter(function(o){return o[1]===0})[0][0];wrong.push({q:x.q,good:good});}
-    });
-    var lv=[0], avg=[0];
-    for(var p=1;p<=10;p++){var a=cnt[p]?sum[p]/cnt[p]:0; avg[p]=a; lv[p]=a<0.75?0:(a<1.5?1:2);}
-    if(wrong.length) lv[1]=2;
-    var weakest=0; for(p=1;p<=10;p++){ if(lv[p]>0&&(weakest===0||avg[p]>avg[weakest]||(p===1&&wrong.length))) weakest=p; }
-    if(wrong.length) weakest=1;
-    var iR=Q.findIndex(function(x){return x.a==='R'}),iS=Q.findIndex(function(x){return x.a==='S'}),iF=Q.findIndex(function(x){return x.a==='F'});
-    var sched=(ans[iS]||[]).map(function(j){return Q[iS].o[j][0].replace('.','')});
+    var sum=new Array(9).fill(0),cnt=new Array(9).fill(0),wrong=[];
+    Q.forEach(function(x,k){ if(ans[k]===null) return; var v=x.o[ans[k]][1]; sum[x.p]+=v; cnt[x.p]++; if(x.safe&&v>0){wrong.push({q:x.q,good:x.o.filter(function(o){return o[1]===0})[0][0]});} });
+    var avg=[],lv=[];for(var p=0;p<9;p++){avg[p]=cnt[p]?sum[p]/cnt[p]:0;lv[p]=avg[p]<0.75?0:(avg[p]<1.5?1:2);}
+    if(wrong.length) lv[0]=2;
+    var tAvg=[0,1,2].map(function(t){return (avg[t*3]+avg[t*3+1]+avg[t*3+2])/3});
+    var tOk=[0,1,2].map(function(t){return tAvg[t]<0.67&&lv[t*3]<2&&lv[t*3+1]<2&&lv[t*3+2]<2});
+    if(wrong.length) tOk[0]=false;
+    var cur=tOk.indexOf(false); var all=cur===-1; if(all) cur=2;
+    var focus=cur*3;for(p=cur*3;p<cur*3+3;p++){if(avg[p]>avg[focus])focus=p;} if(wrong.length) focus=0;
     var name=($('q-name').value||'').trim(), years=($('q-years').value||'').trim();
-    // Chọn chương trình: nhóm trụ cột yếu đầu tiên trên lộ trình + câu "kẹt ở đâu"
-    function grp(arr){return arr.reduce(function(s,p){return s+lv[p]},0)}
-    var gN=grp([1,2,3,4,5]), gM=grp([6,7]), gB=grp([9,10]);
-    var RV={nen:0,mo:0,but:0};
-    if(gN>=2||[1,2,3].some(function(p){return lv[p]===2})) RV.nen+=2;
-    else if(gM>=1) RV.mo+=2;
-    else if(gB>=1||lv[8]===2) RV.but+=2;
-    else if(gN>=1) RV.nen+=2;
-    else RV.but+=2;
-    if(iR>-1&&ans[iR]!==null) RV[Q[iR].o[ans[iR]][1]]+=2;
-    var pk='nen';['mo','but'].forEach(function(r){if(RV[r]>RV[pk])pk=r;});
-    if(wrong.length) pk='nen';
-
-    var PROG={
-      nen:{n:'Giữ Khách',goal:['<b>Giữ khách:</b> mẹ ở cữ đặt thêm buổi hoặc giữ bạn đến hết cữ sau khi thấy rõ khác biệt.','<b>Tăng thu:</b> có ít nhất một khách giới thiệu thêm người quen.','Làm trọn ca không còn gồng cổ tay, cuối ngày bớt mỏi hơn.']},
-      mo:{n:'Tăng Thu',goal:['<b>Giữ khách:</b> mỗi gia đình đang chăm sóc gắn bó lâu hơn sau khi mẹ hết ở cữ.','<b>Tăng thu:</b> thêm dịch vụ cho ông bà hoặc người thân của ít nhất 2 gia đình khách.','Có bảng giá gói gia đình rõ ràng và tự tin giới thiệu.']},
-      but:{n:'Tự Chủ',goal:['<b>Giữ khách:</b> có hệ thống chăm sóc khách sau ca để khách quay lại và giới thiệu đều đặn.','<b>Tăng thu:</b> có người cộng tác nhận ca, thu nhập không còn giới hạn bởi một đôi tay.','Kênh mạng xã hội chạy đều, không tốn thêm nhiều giờ mỗi ngày.']}
-    };
-    var STUCK={nen:'Mẹ ở cữ chưa thấy khác biệt đủ rõ để giữ bạn đến hết cữ',mo:'Đang bỏ lỡ cơ hội chăm sóc cả gia đình khách ngay trên ca làm',but:'Khách đã đông, nhưng sự nghiệp chưa có hệ thống để tích lũy và truyền lại'};
-    var SMSG={nen:'Gốc rễ nằm ở chính ca chăm sóc mẹ: khi mẹ thấy dễ chịu, nhẹ nhõm từ buổi đầu, mẹ sẽ muốn giữ bạn đến hết cữ và giới thiệu thêm người quen.',mo:'Bạn đã làm tốt cho mẹ. Mỗi gia đình bạn bước vào còn ông bà, người thân cũng cần được chăm sóc, và đó là nguồn thu bạn đang bỏ ngỏ.',but:'Đôi tay bạn đã được tin. Bước tiếp theo là xây đội ngũ, hệ thống hóa cách làm để nghề tích lũy được và truyền lại được, không phụ thuộc mãi vào sức một người.'};
-    var PG=PROG[pk];
-    var ST=['<i class="st ok">✓</i>Vững','<i class="st mid">!</i>Cần cải thiện','<i class="st bad">✕</i>Ưu tiên ngay'];
-    var nn=function(p){return (p<10?'0':'')+p};
-    var h='';
-    h+='<div class="r-map"><p class="r-map-k">✦ Bản đồ nghề của bạn</p><img id="r-mapimg" alt="Bản đồ nghề 10 trụ cột của bạn"><div class="r-map-act"><button class="btn btn-gold" id="r-save" type="button">Lưu ảnh Bản đồ nghề</button><button class="q-back" id="r-share" type="button" hidden>Chia sẻ</button></div><p class="r-map-note" id="r-mapnote">Nhấn giữ vào ảnh để lưu, đăng trang cá nhân hoặc gửi nhóm nghề.</p></div>';
-    h+='<p class="r-eyebrow">KẾT QUẢ CỦA BẠN'+(name?' · '+esc(name).toUpperCase():'')+'</p>';
-    h+='<div class="r-verdict"><span class="r-vlabel">Vấn đề lớn nhất lúc này</span><h3 class="r-title">'+(wrong.length?'Cần nắm chắc dấu hiệu cần dừng tay trước khi chạm':STUCK[pk])+'</h3><p class="r-msg">'+(wrong.length?'Biết khi nào không chạm là dấu hiệu của người làm nghề vững. Hãy ôn lại phần an toàn bên dưới trước khi đi tiếp.':SMSG[pk])+(weakest&&!wrong.length?'<br><b>Trụ cột cần ưu tiên: '+nn(weakest)+' · '+PIL[weakest-1]+'.</b>':'')+'</p></div>';
-    var TIP={1:'Ôn lại dấu hiệu cần dừng tay; không chắc thì dừng và khuyên mẹ đi khám.',2:'Đứng chân trước, chân sau; lấy lực từ chân và hông thay cho ngón cái.',3:'Đầu ca, nhờ mẹ tự chấm mức căng mỏi 0–10; cuối ca hỏi lại.',4:'Viết ra 7 chặng của một ca, từ lúc chào hỏi đến tin nhắn hỏi thăm sau ca.',5:'Tối nay nhắn hỏi thăm một mẹ đã chăm trong tuần, nhắc lại điều mẹ thấy dễ chịu.',6:'Ghi lại giá hiện tại và thử viết một gói cho cả gia đình khách.',7:'Ghi thu nhập từng tuần và để riêng một khoản cho tháng ít khách.',8:'Chặn một khung giờ cố định mỗi tuần cho gia đình và cho chính mình.',9:'Xin phép đăng một tin nhắn cảm ơn của mẹ, đã che tên, lên trang cá nhân.',10:'Ghi lại cách làm của mình thành checklist để người khác làm theo được.'};
-    var good=[],weak=[];for(p=1;p<=10;p++){if(lv[p]===0)good.push(p);}
-    var ord=[];for(p=1;p<=10;p++)if(lv[p]>0)ord.push(p);ord.sort(function(x,y){return (lv[y]-lv[x])||(avg[y]-avg[x])});if(wrong.length){ord=[1].concat(ord.filter(function(x){return x!==1}))}weak=ord.slice(0,2);
-    if(good.length) h+='<div class="r-good"><span class="r-vlabel">Bạn đang vững ở</span><p>'+good.map(function(p){return '<b>'+PIL[p-1]+'</b>'}).join(' · ')+'. Đây là nền để bạn đi tiếp.</p></div>';
-    if(weak.length) h+='<div class="r-todo"><span class="r-vlabel">Việc nên làm ngay trong tuần này</span><ol>'+weak.map(function(p){return '<li><b>'+nn(p)+' · '+PIL[p-1]+':</b> '+TIP[p]+'</li>'}).join('')+'</ol></div>';
-    h+='<div class="r-rx"><span class="r-rxlabel">Chương trình phù hợp nhất với bạn</span><h3><a class="r-plink" href="#nen-tang">'+PG.n+' <span aria-hidden="true">→</span></a></h3>'+(pk!=='nen'?'<p class="r-rxmeta">Chương trình '+PG.n+' sẽ mở sau, ưu tiên học viên Giữ Khách. Bấm để xem lộ trình, bắt đầu từ chương trình Giữ Khách.</p>':'<p class="r-rxmeta">Bấm vào tên chương trình để xem chi tiết.</p>')+'</div>';
-    h+='<div class="r-goal"><h4>Mục tiêu 60 ngày · Giữ khách · Tăng thu</h4><ul>'+PG.goal.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>';
-    h+='<div class="r-check r-pil"><h4>Bức tranh 10 trụ cột của bạn</h4>';
-    for(p=1;p<=10;p++){var w=wrong.length&&p===1?12:Math.max(12,Math.round(100-avg[p]*44));h+='<div class="r-prow"><span class="r-pn">'+nn(p)+'</span><span class="r-pt">'+PIL[p-1]+'<small>'+PDESC[p-1]+'</small></span><span class="r-bar"><i class="b'+lv[p]+'" style="width:'+w+'%"></i></span><b class="lvt lv'+lv[p]+'">'+ST[lv[p]]+'</b></div>';}
-    h+='<p class="r-pnote">01–05: tay nghề và giữ khách · 06–07: nguồn thu · 08: sức khỏe của bạn · 09–10: sự nghiệp lâu dài.</p></div>';
+    var it=Q.findIndex(function(x){return x.test}),tc=it>-1?ans[it]:null;
+    var LEAD=['Bạn đang dồn lực vào <b>ngón cái và cổ tay</b>, lý do tay mỏi rã rời sau mỗi ca.','Bạn đã biết lấy lực từ <b>chân và hông</b>. Làm thử để kiểm tra mình đúng tới đâu.','Bạn đang <b>cúi người, dồn sức từ vai và lưng</b>. Làm lâu, lưng sẽ mỏi trước cả tay.','Bạn chưa để ý lực đến từ đâu. 30 giây này cho bạn thấy ngay trên tay mình.'];
+    var ST=['<i class="st ok">✓</i>','<i class="st mid">!</i>','<i class="st bad">✕</i>'];
+    var h='<p class="r-eyebrow">BẬC THANG NGHỀ CHĂM SÓC'+(name?' · '+esc(name).toUpperCase():'')+'</p>';
+    h+='<div class="bx-head"><span class="bx-badge">'+(all?'Vững cả 3 bậc':'Bậc '+(cur+1))+'</span><h3>'+(all?'Bạn đang đứng vững trên bậc thang nghề':'Bạn đang ở bậc '+(cur+1)+': '+T[cur].n)+'</h3><p>'+(wrong.length?'Trước hết, cần nắm chắc lúc nào phải dừng tay. Biết khi nào không chạm là dấu hiệu của người làm nghề vững.':MSG[all?3:cur])+'</p></div>';
+    h+='<div class="bx-ladder">';
+    for(var t=2;t>=0;t--){
+      var state=all||t<cur?'done':(t===cur?'now':'next');
+      h+='<div class="bx-step s'+t+' '+state+'"><div class="bx-sh"><b>Bậc '+(t+1)+'</b><span>'+T[t].n+'</span>'+(state==='now'?'<em>Bạn đang ở đây</em>':(state==='done'?'<em class="ok">Đã vững</em>':''))+'</div><ul>'+[0,1,2].map(function(k){var pp=t*3+k;return '<li class="lv'+lv[pp]+'">'+ST[lv[pp]]+T[t].pts[k]+'</li>'}).join('')+'</ul></div>';
+    }
+    h+='</div>';
+    h+='<div class="bx-todo"><span class="r-vlabel">Một việc làm ngay tuần này</span><p><b>'+T[tierOf(focus)].pts[focus%3]+':</b> '+TIP[focus]+'</p></div>';
     if(wrong.length){h+='<details class="r-box warn" open><summary><b>Xem '+wrong.length+' câu an toàn cần ôn lại</b></summary><ul>'+wrong.map(function(w){return '<li><b>'+esc(w.q)+'</b><br>Cách đúng: '+esc(w.good)+'</li>'}).join('')+'</ul></details>';}
-    var rows=[]; for(p=1;p<=10;p++) rows.push(nn(p)+' '+PIL[p-1]+': '+LV[lv[p]]);
-    var txt=['BỨC TRANH 10 TRỤ CỘT – KẾT QUẢ','Họ tên: '+(name||'(chưa ghi tên)')+(years?' · '+years+' năm làm nghề':'')].concat(rows,[
-      'An toàn: '+(wrong.length?'sai '+wrong.length+'/3':'đạt 3/3'),
-      'Đang vướng ở: '+(wrong.length?'An toàn khi chạm':STUCK[pk]),'Trụ cột cần ưu tiên: '+(weakest?nn(weakest)+' '+PIL[weakest-1]:'–'),'Chương trình phù hợp: '+PG.n,
-      'Lịch học: '+(sched.join('; ')||'–'),(ans[iF]?'Điều mình mong nhất lúc này: '+ans[iF]+'\n':'')+'Mình mong được Thảo tư vấn bước tiếp theo ạ. Cảm ơn Thảo!']).join('\n');
-    h+='<div class="r-voice"><img src="img/ava-thao.jpg" alt="Bích Thảo"><div><p class="r-voice-k">Quà riêng cho bạn</p><h4>Gửi kết quả, Thảo nhắn thoại 1 phút chỉ ra <em>một việc nên sửa trước</em></h4><p>Không phải tư vấn bán khóa. Thảo đọc bản đồ của bạn và nói thật một điều nên đổi ngay trong tuần này.</p><div class="r-seats" aria-hidden="true">'+new Array(21).join('<i></i>')+'</div><p class="r-voice-n">Mỗi tuần Thảo nhận 20 người, vì nghe và trả lời từng người một.</p></div></div>';
-    h+='<div class="r-actions"><button class="btn" id="r-copy" type="button">Gửi kết quả cho Thảo qua Zalo</button><button class="q-back" id="r-again" type="button">Làm lại</button><p class="r-copy-status" id="r-status"></p><textarea class="q-free r-text" id="r-text" readonly hidden></textarea></div>';
+    h+='<div class="r-voice"><img src="img/ava-thao.jpg" alt="Bích Thảo"><div><p class="r-voice-k">Quà riêng cho bạn</p><h4>Gửi kết quả, Thảo nhắn thoại 1 phút chỉ bạn bước lên bậc tiếp theo</h4><p>Không phải tư vấn bán khóa. Thảo đọc bậc thang của bạn và nói thật một điều nên đổi ngay.</p></div></div>';
+    h+='<div class="r-actions"><button class="btn" id="r-copy" type="button">Gửi kết quả cho Thảo qua Zalo</button><p class="r-copy-status" id="r-status"></p><textarea class="q-free r-text" id="r-text" readonly hidden></textarea></div>';
+    h+='<div class="r-map"><img id="r-mapimg" alt="Ảnh Bậc thang nghề chăm sóc của bạn"><div class="r-map-act"><button class="btn btn-gold" id="r-save" type="button">Lưu ảnh bậc thang</button><button class="q-back" id="r-share" type="button" hidden>Chia sẻ</button><button class="q-back" id="r-again" type="button">Làm lại</button></div><p class="r-map-note" id="r-mapnote">Nhấn giữ vào ảnh để lưu nếu nút chưa chạy.</p></div>';
+    h+='<details class="bx-gift"><summary>🎁 Quà phụ: đổi lực trong 30 giây, tay nhẹ ngay hôm nay</summary><p class="r-unlock-lead">'+LEAD[tc!==null&&LEAD[tc]?tc:3]+'</p><div id="bx-try"></div></details>';
+    h+='<p class="bx-prog">Chương trình <a href="#nen-tang">Giữ Khách →</a> '+(cur===0&&!all?'giúp bạn vững Bậc 1 và bước lên Bậc 2.':(cur===1&&!all?'đi cùng bạn trọn Bậc 2: khách ở lại đến hết cữ, chăm được cả nhà.':'là nền chung. Thảo sẽ tư vấn bước hợp với bạn qua Zalo.'))+'</p>';
     run.hidden=true; res.hidden=false; res.innerHTML=h;
+    $('bx-try').appendChild(tryBox());
+    var rows=[];for(t=0;t<3;t++){rows.push('Bậc '+(t+1)+' · '+T[t].n+': '+[0,1,2].map(function(k){return T[t].pts[k]+' ('+LV[lv[t*3+k]]+')'}).join(', '));}
+    var txt=['BẬC THANG NGHỀ CHĂM SÓC – KẾT QUẢ','Họ tên: '+(name||'(chưa ghi tên)')+(years?' · '+years+' năm làm nghề':'')].concat(rows,[
+      'An toàn: '+(wrong.length?'sai '+wrong.length+'/2':'đạt 2/2'),
+      'Mình đang ở: '+(all?'vững cả 3 bậc':'Bậc '+(cur+1)+' · '+T[cur].n),
+      'Việc nên làm tuần này: '+T[tierOf(focus)].pts[focus%3],
+      'Mình mong được Thảo nhắn thoại chỉ bước tiếp theo ạ. Cảm ơn Thảo!']).join('\n');
     var tarea=$('r-text'); tarea.value=txt;
     $('r-copy').addEventListener('click',function(){
       var done=function(){$('r-status').innerHTML='Đã sao chép kết quả. Zalo đang mở, bạn dán vào khung chat gửi Thảo nhé. <a href="https://zalo.me/0967678787" target="_blank" rel="noopener">Mở lại Zalo ↗</a>';setTimeout(function(){window.open('https://zalo.me/0967678787','_blank');},350);};
@@ -4176,50 +4180,46 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
       try{navigator.clipboard.writeText(txt).then(done,fall);}catch(e){fall();}
     });
     $('r-again').addEventListener('click',function(){ans=new Array(Q.length).fill(null);res.hidden=true;start.hidden=false;});
-    (document.getElementById('q-result')||document.getElementById('diem-nghen-noi')).scrollIntoView({behavior:'smooth',block:'start'});
-    window.__qr={lv:lv,pk:pk,wrong:wrong.length};
-    (function(){var it=Q.findIndex(function(x){return x.test}),c=it>-1?ans[it]:null,rm=document.querySelector('.r-map');if(!rm)return;
-      var LEAD=['Bạn đang dồn lực vào <b>ngón cái và cổ tay</b>. Đây là lý do tay mỏi rã rời sau mỗi ca, và khách thấy đau mà không thả lỏng được.','Bạn đã biết dùng lực từ <b>chân và hông</b>. 30 giây này giúp bạn kiểm tra mình đã làm đúng tới đâu.','Bạn đang <b>cúi người, dồn sức từ vai và lưng</b>. Làm lâu, lưng bạn sẽ mỏi trước cả tay.','Bạn chưa để ý lực của mình đến từ đâu. 30 giây này cho bạn thấy ngay trên tay mình.'];
-      var w=document.createElement('div');w.className='r-unlock';w.innerHTML='<p class="r-unlock-lead">'+(c!==null&&LEAD[c]?LEAD[c]:LEAD[3])+'</p>';
-      var tb=tryBox();tb.querySelector('.q-try-h').textContent='Đổi lực trong 30 giây, tay nhẹ ngay hôm nay';w.appendChild(tb);
-      rm.parentNode.insertBefore(w,rm.nextSibling);})();
-    drawMap(name,years,avg,lv,good,weakest,wrong.length);
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    window.__qr={lv:lv,cur:cur,all:all,wrong:wrong.length};
+    drawMap(name,years,lv,cur,all,focus);
   }
   function loadI(src){return new Promise(function(ok){var m=new Image();m.onload=function(){ok(m)};m.onerror=function(){ok(null)};m.src=src;});}
-  function drawMap(name,years,avg,lv,good,weakest,nWrong){
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function drawMap(name,years,lv,cur,all,focus){
     var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d');
+    var F='"Be Vietnam Pro",system-ui,sans-serif';
     var go=function(av){
-      var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#4A120C');g.addColorStop(.55,'#2A0B07');g.addColorStop(1,'#1A0705');c.fillStyle=g;c.fillRect(0,0,1080,1350);
-      var rg=c.createRadialGradient(540,605,40,540,605,520);rg.addColorStop(0,'rgba(247,192,106,.20)');rg.addColorStop(1,'rgba(247,192,106,0)');c.fillStyle=rg;c.fillRect(0,0,1080,1350);
-      c.fillStyle='#F7C06A';c.font='700 24px "Be Vietnam Pro",sans-serif';c.fillText('BÍCH THẢO · DƯỠNG KHỎE VIỆT',64,80);
-      c.fillStyle='#FFF3E6';c.font='700 66px "Playfair Display",Georgia,serif';c.fillText('Bản đồ nghề',64,170);
-      c.fillStyle='#F7C06A';c.font='600 34px "Be Vietnam Pro",sans-serif';c.fillText((name?'của '+name:'của tôi')+(years?' · '+years+' năm làm nghề':''),64,222);
-      var cx=540,cy=605,R=285,N=10,k;
-      function pt(idx,rr){var a=-Math.PI/2+idx*2*Math.PI/N;return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)];}
-      c.lineWidth=1.5;
-      for(var ring=1;ring<=4;ring++){c.beginPath();for(k=0;k<N;k++){var q=pt(k,R*ring/4);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);}c.closePath();c.strokeStyle='rgba(247,192,106,'+(ring===4?.45:.18)+')';c.stroke();}
-      for(k=0;k<N;k++){var e=pt(k,R);c.beginPath();c.moveTo(cx,cy);c.lineTo(e[0],e[1]);c.strokeStyle='rgba(247,192,106,.16)';c.stroke();}
-      var vals=[];for(k=1;k<=10;k++){vals.push(Math.max(.14,1-(avg[k]||0)/2));}
-      c.beginPath();vals.forEach(function(v,idx){var q=pt(idx,R*v);idx?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.closePath();
-      var fg=c.createRadialGradient(cx,cy,10,cx,cy,R);fg.addColorStop(0,'rgba(255,226,168,.75)');fg.addColorStop(1,'rgba(255,138,61,.45)');c.fillStyle=fg;c.fill();c.lineWidth=4;c.strokeStyle='#F7C06A';c.stroke();
-      vals.forEach(function(v,idx){var q=pt(idx,R*v);var L2=lv[idx+1];c.beginPath();c.arc(q[0],q[1],10,0,7);c.fillStyle=L2===0?'#FFF1DC':(L2===1?'#F7C06A':'#FF8A3D');c.fill();c.lineWidth=3;c.strokeStyle='#2A0B07';c.stroke();});
-      c.font='600 23px "Be Vietnam Pro",sans-serif';
-      for(k=0;k<N;k++){var lp=pt(k,R+56),lab=PIL[k];c.fillStyle=lv[k+1]===0?'#FFF3E6':(lv[k+1]===1?'#F7C06A':'#FFB28A');c.textAlign=lp[0]<cx-20?'right':(lp[0]>cx+20?'left':'center');var words=lab.split(' '),l1=words.slice(0,Math.ceil(words.length/2)).join(' '),l2=words.slice(Math.ceil(words.length/2)).join(' ');c.fillText(l1,lp[0],lp[1]-4);c.fillText(l2,lp[0],lp[1]+24);}
-      c.textAlign='left';
-      var y=1050;c.fillStyle='rgba(255,243,230,.07)';c.fillRect(64,y-40,952,150);
-      c.fillStyle='#F7C06A';c.font='700 24px "Be Vietnam Pro",sans-serif';c.fillText('VỮNG NHẤT',92,y);c.fillText('ĐANG RÈN',560,y);
-      c.fillStyle='#FFF3E6';c.font='600 28px "Be Vietnam Pro",sans-serif';
-      var gs=good.slice(0,2).map(function(p){return PIL[p-1]});c.fillText(gs[0]||'Đang xây nền',92,y+44);if(gs[1])c.fillText(gs[1],92,y+82);
-      var wk=0;for(var pp=2;pp<=10;pp++){if(lv[pp]>0&&(!wk||avg[pp]>avg[wk]))wk=pp;}c.fillText(wk?PIL[wk-1]:'Giữ nhịp hiện tại',560,y+44);
-      c.fillStyle='#CDB8B0';c.font='400 22px "Be Vietnam Pro",sans-serif';c.fillText('Trắc nghiệm 10 trụ cột nghề chăm sóc tại nhà',560,y+82);
-      if(av){c.save();c.beginPath();c.arc(112,1262,40,0,7);c.clip();c.drawImage(av,72,1222,80,80);c.restore();}
-      c.fillStyle='#FFF3E6';c.font='700 26px "Be Vietnam Pro",sans-serif';c.fillText('Bạn đang vững ở đâu? Làm thử 5 phút',172,1252);
-      c.fillStyle='#F7C06A';c.font='800 30px "Be Vietnam Pro",sans-serif';c.fillText('duongkhoeviet.com',172,1292);
-      var img=document.getElementById('r-mapimg');
-      try{img.src=cv.toDataURL('image/jpeg',.9);}catch(err){document.getElementById('r-mapnote').textContent='Máy chưa tạo được ảnh, bạn chụp màn hình giúp mình nha.';}
-      var sv=document.getElementById('r-save'),sh=document.getElementById('r-share');
-      sv.onclick=function(){var a=document.createElement('a');a.href=img.src;a.download='ban-do-nghe.jpg';document.body.appendChild(a);a.click();a.remove();document.getElementById('r-mapnote').textContent='Nếu máy chưa tự lưu, bạn nhấn giữ vào ảnh rồi chọn Lưu ảnh nha.';};
-      if(navigator.canShare){sh.hidden=false;sh.onclick=function(){fetch(img.src).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'ban-do-nghe.jpg',{type:'image/jpeg'});var d={files:[f],text:'Bản đồ nghề của mình. Bạn đang vững ở đâu? Thử 5 phút: https://duongkhoeviet.com/#diem-nghen'};if(navigator.canShare(d))return navigator.share(d);return navigator.share({url:'https://duongkhoeviet.com/#diem-nghen',text:'Bạn đang vững ở đâu? Thử 5 phút'});}).catch(function(){});};}
+      var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#7A2519');g.addColorStop(.5,'#4E150E');g.addColorStop(1,'#220907');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+      var rg=c.createRadialGradient(980,120,20,980,120,700);rg.addColorStop(0,'rgba(232,128,82,.45)');rg.addColorStop(1,'rgba(232,128,82,0)');c.fillStyle=rg;c.fillRect(0,0,1080,1350);
+      c.fillStyle='#EDBE78';c.font='700 24px '+F;c.fillText('BÍCH THẢO · DƯỠNG KHỎE VIỆT',64,84);
+      c.fillStyle='#FFF4E8';c.font='800 64px '+F;c.fillText('Bậc thang nghề',64,170);c.fillText('chăm sóc',64,244);
+      c.fillStyle='#F8DDAA';c.font='600 32px '+F;c.fillText((name?'của '+name:'của tôi')+(years?' · '+years+' năm làm nghề':''),64,298);c.fillStyle='rgba(255,244,232,.7)';c.font='500 24px '+F;c.fillText('Mỗi bậc đứng trên bậc dưới.',64,350);
+      var COL=['#FFF1DC','#F3C98A','#FF9A63'];
+      for(var t=0;t<3;t++){
+        var x=64+t*50,w=952-t*100,y=1000-t*250,h=220;
+        var state=all||t<cur?'done':(t===cur?'now':'next');
+        rr(c,x,y,w,h,26);
+        c.fillStyle=state==='now'?'rgba(248,221,170,.22)':(state==='done'?'rgba(255,236,214,.12)':'rgba(255,236,214,.05)');c.fill();
+        c.lineWidth=state==='now'?4:2;c.strokeStyle=state==='now'?'#F3C98A':'rgba(243,201,138,.35)';c.stroke();
+        c.fillStyle='#EDBE78';c.font='800 24px '+F;c.fillText('BẬC '+(t+1),x+34,y+52);
+        c.fillStyle='#FFF4E8';c.font='800 40px '+F;c.fillText(T[t].n,x+34,y+100);
+        if(state==='now'){c.font='800 22px '+F;var lab='BẠN ĐANG Ở ĐÂY',lw=c.measureText(lab).width+36;rr(c,x+w-lw-28,y+26,lw,42,21);c.fillStyle='#F3C98A';c.fill();c.fillStyle='#2A1208';c.fillText(lab,x+w-lw-10,y+55);}
+        if(state==='done'){c.font='700 22px '+F;c.fillStyle='#BFE3C4';c.textAlign='right';c.fillText('✓ ĐÃ VỮNG',x+w-34,y+55);c.textAlign='left';}
+        c.font='600 21px '+F;var px=x+34;
+        for(var k=0;k<3;k++){var L2=lv[t*3+k],tx=T[t].pts[k],tw=c.measureText(tx).width;if(px+26+tw>x+w-24){px=x+34;}var yy=y+(px===x+34&&k>0?196:156);c.beginPath();c.arc(px+9,yy-7,9,0,7);c.fillStyle=COL[L2];c.fill();c.fillStyle='rgba(255,244,232,.9)';c.fillText(tx,px+26,yy);px+=tw+56;}
+      }
+      c.fillStyle='rgba(255,244,232,.75)';c.font='500 22px '+F;
+      c.beginPath();c.arc(76,1286,9,0,7);c.fillStyle=COL[0];c.fill();c.fillStyle='rgba(255,244,232,.8)';c.fillText('Vững',94,1294);
+      c.beginPath();c.arc(196,1286,9,0,7);c.fillStyle=COL[1];c.fill();c.fillStyle='rgba(255,244,232,.8)';c.fillText('Cần cải thiện',214,1294);
+      c.beginPath();c.arc(392,1286,9,0,7);c.fillStyle=COL[2];c.fill();c.fillStyle='rgba(255,244,232,.8)';c.fillText('Ưu tiên ngay',410,1294);
+      if(av){c.save();c.beginPath();c.arc(1000,1280,36,0,7);c.clip();c.drawImage(av,964,1244,72,72);c.restore();}
+      c.fillStyle='#F3C98A';c.font='800 26px '+F;c.textAlign='right';c.fillText('duongkhoeviet.com',946,1292);c.textAlign='left';
+      var img=$('r-mapimg');
+      try{img.src=cv.toDataURL('image/jpeg',.9);}catch(err){$('r-mapnote').textContent='Máy chưa tạo được ảnh, bạn chụp màn hình giúp mình nha.';}
+      var sv=$('r-save'),sh=$('r-share');
+      sv.onclick=function(){var a=document.createElement('a');a.href=img.src;a.download='bac-thang-nghe.jpg';document.body.appendChild(a);a.click();a.remove();$('r-mapnote').textContent='Nếu máy chưa tự lưu, bạn nhấn giữ vào ảnh rồi chọn Lưu ảnh nha.';};
+      if(navigator.canShare){sh.hidden=false;sh.onclick=function(){fetch(img.src).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'bac-thang-nghe.jpg',{type:'image/jpeg'});var d={files:[f],text:'Bậc thang nghề chăm sóc của mình. Bạn đang ở bậc nào? Thử 2 phút: https://duongkhoeviet.com/#diem-nghen'};if(navigator.canShare(d))navigator.share(d).catch(function(){});});};}
     };
     var fr=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
     fr.then(function(){return loadI('img/ava-thao.jpg')}).then(go);
