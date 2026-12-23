@@ -528,6 +528,17 @@ window.SOTAY=[
    },
    "Người ngoài ngành biết được vọng, văn, vấn là đủ.",
    "Thất tình là chỉ 7 trạng thái tâm lý tình cảm bao gồm hỷ, nộ, ưu, tư, bi, khủng, kinh.",
+   {
+    "h": "Ngũ sắc nuôi ngũ tạng",
+    "li": [
+     "Xanh → Can (gan) · hành Mộc",
+     "Đỏ → Tâm (tim) · hành Hỏa",
+     "Vàng → Tỳ (lá lách) · hành Thổ",
+     "Trắng → Phế (phổi) · hành Kim",
+     "Đen, tím → Thận · hành Thủy"
+    ],
+    "ul": 1
+   },
    "Lựa nhiều màu nhất thì cân bằng âm dương."
   ],
   "them": "KTV quan sát và hỏi han; việc bắt mạch, kê bài thuốc để lương y, bác sĩ đông y làm.",
@@ -559,15 +570,15 @@ window.SOTAY=[
     "e": "7 trạng thái tâm lý tình cảm."
    },
    {
-    "t": "Cách đơn giản để cân bằng âm dương bữa ăn?",
+    "t": "Theo ngũ sắc – ngũ tạng, món màu đỏ như cà chua, gấc, đậu đỏ nuôi tạng nào?",
     "o": [
-     "Chỉ ăn đồ màu đỏ",
-     "Chọn thực phẩm nhiều màu nhất",
-     "Chỉ ăn đồ luộc",
-     "Bỏ bữa"
+     "Tâm (tim)",
+     "Can (gan)",
+     "Phế (phổi)",
+     "Thận"
     ],
-    "a": 1,
-    "e": "Lựa nhiều màu nhất thì cân bằng âm dương."
+    "a": 0,
+    "e": "Đỏ thuộc hành Hỏa, nuôi Tâm (tim). Xanh nuôi Can, vàng nuôi Tỳ, trắng nuôi Phế, đen tím nuôi Thận."
    },
    {
     "t": "Khi chạm cho người thân, \"nhìn – nghe – hỏi\" theo cách của Dưỡng Khỏe Việt là gì?",
@@ -592,9 +603,20 @@ window.SOTAY=[
   "nho": [
    "Đường bột là dư, đạm là thiếu, béo là dư, rau củ quả là thiếu.",
    "Cân bằng màu sắc: trắng, đỏ, cam vàng, xanh, tím/đen.",
+   {
+    "h": "Ngũ sắc nuôi ngũ tạng",
+    "li": [
+     "Xanh → Can (gan) · hành Mộc",
+     "Đỏ → Tâm (tim) · hành Hỏa",
+     "Vàng → Tỳ (lá lách) · hành Thổ",
+     "Trắng → Phế (phổi) · hành Kim",
+     "Đen, tím → Thận · hành Thủy"
+    ],
+    "ul": 1
+   },
    "Mỗi bữa ăn cần tinh thần, môi trường, dinh dưỡng, màu sắc, năng lượng."
   ],
-  "them": "WHO: dưới 5 g muối/ngày (khoảng 1 thìa cà phê, tính cả nước mắm, bột nêm); ít nhất 400 g rau quả/ngày.",
+  "them": "WHO: dưới 5 g muối/ngày (khoảng 1 thìa cà phê, tính cả nước mắm, bột nêm); ít nhất 400 g rau quả/ngày. Ít nhất 400 g rau quả mỗi ngày là khoảng 5 phần.",
   "lam": [
    "Làm 1 đĩa cơm có đủ 5 màu",
    "Giảm chấm nước mắm trong bữa hôm nay"
@@ -623,15 +645,15 @@ window.SOTAY=[
     "e": "Đường bột dư, béo dư; đạm và rau củ quả thiếu."
    },
    {
-    "t": "WHO khuyên ăn tối thiểu bao nhiêu rau quả mỗi ngày?",
+    "t": "Muốn nuôi Thận theo ngũ sắc, mâm cơm nên có thêm món màu gì?",
     "o": [
-     "50 g",
-     "100 g",
-     "400 g",
-     "2 kg"
+     "Đen, tím: đậu đen, mè đen, nấm mèo",
+     "Đỏ: cà chua, gấc",
+     "Xanh: rau cải, rau ngót",
+     "Trắng: củ cải, hạt sen"
     ],
-    "a": 2,
-    "e": "Ít nhất 400 g rau quả mỗi ngày, khoảng 5 phần."
+    "a": 0,
+    "e": "Đen, tím thuộc hành Thủy, nuôi Thận. Đủ 5 màu là nuôi đủ 5 tạng."
    },
    {
     "t": "Mẹ nấu mâm cơm 5 màu cho cả nhà. Theo tinh thần Dưỡng Khỏe Việt, phần ăn của mẹ thì sao?",

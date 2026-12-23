@@ -57,6 +57,18 @@ function table(top,sub,L){
    <circle cx="${x}" cy="300" r="40" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="311" text-anchor="middle" font-size="30">${e}</text>
    <text x="${x}" y="364" text-anchor="middle" ${F} font-size="18" font-weight="700" fill="${c}">${t}</text><text x="${x}" y="388" text-anchor="middle" ${F} font-size="15" fill="#6b5a52">${u}</text>`});
   return s+'</svg>'}
+const NS=[['Xanh','#4E9A4A','#fff','rau cải, rau ngót, rau má','Can','gan','Mộc'],['Đỏ','#C8413A','#fff','cà chua, gấc, đậu đỏ','Tâm','tim','Hỏa'],['Vàng','#E3A72F','#fff','bí đỏ, khoai lang, bắp','Tỳ','lá lách','Thổ'],['Trắng','#F4F0E6','#5E140D','củ cải, hạt sen, đậu phụ','Phế','phổi','Kim'],['Đen, tím','#3B2E4A','#fff','đậu đen, mè đen, nấm mèo','Thận','thận','Thủy']];
+function nguSac(){const a='ans'+(++N);let s=`<svg viewBox="0 0 600 430" class="dg">${arrow(a)}
+ <text x="95" y="28" text-anchor="middle" ${F} font-size="14" font-weight="700" letter-spacing="2" fill="${Y}">MÀU MÓN ĂN</text>
+ <text x="490" y="28" text-anchor="middle" ${F} font-size="14" font-weight="700" letter-spacing="2" fill="${Y}">TẠNG ĐƯỢC NUÔI</text>`;
+ NS.forEach(([c,f,tc,food,t,v,h],i)=>{const y=78+i*78;
+  s+=`<g class="nsrow" style="animation-delay:${i*.12}s"><circle cx="48" cy="${y}" r="30" fill="${f}" stroke="#d8cbb8" stroke-width="${c==='Trắng'?2:0}"/><text x="48" y="${y+5}" text-anchor="middle" ${F} font-size="${c.length>5?12.5:14.5}" font-weight="700" fill="${tc}">${c}</text>
+  <text x="88" y="${y+6}" ${F} font-size="16.5" fill="#3a2a24">${food}</text>
+  <line x1="300" y1="${y}" x2="378" y2="${y}" stroke="${c==='Trắng'?'#B9B2A6':f}" stroke-width="3" marker-end="url(#${a})"/>
+  <rect x="388" y="${y-27}" width="204" height="54" rx="27" fill="#fff" stroke="${c==='Trắng'?'#B9B2A6':f}" stroke-width="2.5"/>
+  <text x="490" y="${y-2}" text-anchor="middle" ${P} font-size="19" font-weight="700" fill="#5E140D">${t} <tspan ${F} font-size="14" font-weight="400" fill="#6b5a52">(${v})</tspan></text>
+  <text x="490" y="${y+18}" text-anchor="middle" ${F} font-size="13.5" font-weight="700" fill="${c==='Trắng'?'#8a8172':f}">hành ${h}</text></g>`});
+ return s+'</svg>'}
 const W='#A3271C',G='#2F7A68',Y='#B07A3E',D='#5E140D';
 const FIGS={
 'nen-tang':[draw('4 chân bàn dưỡng khỏe mỗi ngày',table('Dưỡng khỏe mỗi ngày','triết lý Dưỡng Khỏe Việt',[['Tinh thần','lạc quan','#A3271C','😊'],['Vận động','hợp lý','#2F7A68','🚶‍♀️'],['Ngủ, nghỉ','đủ giấc','#5B6FA8','🌙'],['Dinh dưỡng','cân bằng','#B07A3E','🍲']]),'Thiếu một chân thì bàn chênh. Mỗi ngày tự hỏi: hôm nay mình đã đủ 4 chân chưa?'),
@@ -137,16 +149,18 @@ const FIGS={
   rows.forEach(([a,m,d],i)=>{const y=125+i*62;s+=`<rect x="10" y="${y-28}" width="580" height="54" rx="14" fill="${i%2?'#fff':'#F5EFE6'}"/><text x="105" y="${y+6}" text-anchor="middle" ${F} font-size="16.5" fill="#2E3A59">${a}</text><text x="300" y="${y+6}" text-anchor="middle" ${F} font-size="17" font-weight="700" fill="${G}">${m}</text><text x="495" y="${y+6}" text-anchor="middle" ${F} font-size="16.5" fill="${W}">${d}</text>`});
   return s+'</svg>'})(),'Bữa ăn có đủ cả hai phía, nhiều màu nhất, là bữa ăn cân bằng âm dương.'),
  body({vb:[140,210,440,520],alt:'Ngũ tạng trên cơ thể',title:'Ngũ tạng và ngũ hành',
-  o:[['phoi','#9AA5B1'],['tim',W],['gan',G],['ty','#C9A227'],['than','#2E3A59']],
-  legend:[[G,'Can (gan) · Mộc'],[W,'Tâm (tim) · Hỏa'],['#C9A227','Tỳ · Thổ'],['#9AA5B1','Phế (phổi) · Kim'],['#2E3A59','Thận · Thủy']]})],
+  o:[['phoi','#B9B2A6'],['tim','#C8413A'],['gan','#4E9A4A'],['ty','#E3A72F'],['than','#3B2E4A']],
+  legend:[['#4E9A4A','Can (gan) · Mộc · màu xanh'],['#C8413A','Tâm (tim) · Hỏa · màu đỏ'],['#E3A72F','Tỳ · Thổ · màu vàng'],['#E9E4D8','Phế (phổi) · Kim · màu trắng'],['#3B2E4A','Thận · Thủy · màu đen, tím']],note:'Màu của mỗi tạng cũng là màu món ăn nuôi tạng đó.'}),
+ draw('Ngũ sắc nuôi ngũ tạng',nguSac(),'Đĩa cơm đủ 5 màu là đang nuôi đủ cả 5 tạng.')],
 
 'dinh-duong':[
- draw('Đĩa cơm 5 màu',(()=>{const c=[['Trắng','cơm, đậu phụ, củ cải','#E9E2D3','#5E140D'],['Đỏ','cà chua, gấc, thịt nạc','#D9534F','#fff'],['Cam vàng','bí đỏ, cà rốt, trứng','#F0A93B','#fff'],['Xanh','rau cải, rau ngót','#5FA35A','#fff'],['Tím, đen','đậu đen, cà tím, mè đen','#6B4C7A','#fff']];
+ draw('Đĩa cơm 5 màu',(()=>{const c=[['Trắng','nuôi Phế (phổi)','#F4F0E6','#5E140D'],['Đỏ','nuôi Tâm (tim)','#C8413A','#fff'],['Cam vàng','nuôi Tỳ','#E3A72F','#fff'],['Xanh','nuôi Can (gan)','#4E9A4A','#fff'],['Tím, đen','nuôi Thận','#3B2E4A','#fff']];
   let s=`<svg viewBox="0 0 600 380" class="dg"><circle cx="190" cy="190" r="170" fill="#fff" stroke="#E8DCCB" stroke-width="10"/>`;
   c.forEach(([t,u,f,tc],i)=>{const a0=-Math.PI/2+i*2*Math.PI/5,a1=a0+2*Math.PI/5,r=150,m=(a0+a1)/2;
    s+=`<path d="M190 190 L${190+r*Math.cos(a0)} ${190+r*Math.sin(a0)} A${r} ${r} 0 0 1 ${190+r*Math.cos(a1)} ${190+r*Math.sin(a1)}Z" fill="${f}" stroke="#fff" stroke-width="4" class="slice"/><text x="${190+92*Math.cos(m)}" y="${196+92*Math.sin(m)}" text-anchor="middle" ${F} font-size="16" font-weight="700" fill="${tc}">${t}</text>`;
    s+=`<circle cx="390" cy="${60+i*62}" r="11" fill="${f}" stroke="#d8cbb8"/><text x="410" y="${56+i*62}" ${F} font-size="16" font-weight="700" fill="${D}">${t}</text><text x="410" y="${76+i*62}" ${F} font-size="13.5" fill="#6b5a52">${u}</text>`});
-  return s+'</svg>'})(),'Mỗi bữa nhìn vào mâm cơm: thiếu màu nào thì bổ sung màu đó. Ví dụ thực phẩm là phần Dưỡng Khỏe Việt gợi ý thêm.')],
+  return s+'</svg>'})(),'Mỗi bữa nhìn vào mâm cơm: thiếu màu nào thì bổ sung màu đó, vì mỗi màu nuôi một tạng.'),
+ draw('Ngũ sắc nuôi ngũ tạng',nguSac(),'Ví dụ thực phẩm là phần Dưỡng Khỏe Việt gợi ý thêm.')],
 
 'tam-thai':[draw('Từ môi trường đến năng lực',(()=>{const a='att';const st=[['Môi trường','nơi mình sống, người mình gặp','#8A6A4A'],['Quan niệm','mình tin điều gì là đúng',Y],['Tâm thái','mình đón nhận mỗi ngày ra sao',G],['Năng lực','sức khỏe mình làm ra được',W]];
   let s=`<svg viewBox="0 0 600 400" class="dg">${arrow(a)}`;
