@@ -273,7 +273,8 @@ window.SOTAY=[
   "them": "Vị trí chườm: hạ sườn phải, lót khăn, ấm vừa đủ. WHO: không có mức uống rượu nào là an toàn.",
   "lam": [
    "Chườm ấm hạ sườn phải 30 phút tối nay (lót khăn)",
-   "Thêm 1 đĩa rau xanh lá vào bữa tối"
+   "Ăn sáng đầy đủ, vì không ăn sáng là hại lá gan",
+  "Vỗ bàn chân 5 phút trước khi ngủ để thông kinh hoạt lạc"
   ],
   "q": [
    {

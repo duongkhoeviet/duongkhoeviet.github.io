@@ -23,11 +23,11 @@ function body(f){
  const id='b'+(++N),[x,y,w,h]=f.vb;
  const paths=f.o.map(([k,c])=>`<path d="${SH[k]}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="5" fill-rule="evenodd" class="org" filter="url(#${id}g)"/>`).join('');
  const hole=f.o.map(([k])=>`<path d="${SH[k]}" fill="#000" fill-rule="evenodd"/>`).join('');
- return `<figure class="fig body"><div class="bwrap"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${f.alt}">
+ return `<figure class="fig body"><div class="bwrap"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${f.alt}">
  <defs><filter id="${id}g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <mask id="${id}m"><rect x="0" y="0" width="720" height="1279" fill="#fff"/>${hole}</mask>
  <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED9C6" stop-opacity=".55"/><stop offset="1" stop-color="#2F7A68" stop-opacity=".35"/></linearGradient></defs>
- <image href="${IMG}" width="720" height="1279"/>
+ <image href="${IMG}" xlink:href="${IMG}" x="0" y="0" width="720" height="1279" preserveAspectRatio="none"/>
  <rect width="720" height="1279" fill="#FAF7F2" opacity=".42" mask="url(#${id}m)"/>
  ${f.band?`<rect x="0" y="${f.band.y0}" width="720" height="${f.band.y1-f.band.y0}" fill="${f.band.c}" opacity=".13"/><line x1="0" x2="720" y1="${f.band.y0}" y2="${f.band.y0}" stroke="${f.band.c}" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/><line x1="0" x2="720" y1="${f.band.y1}" y2="${f.band.y1}" stroke="${f.band.c}" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>`:''}
  ${f.water?`<g class="water"><path d="M0 ${f.water} Q90 ${f.water-18} 180 ${f.water} T360 ${f.water} T540 ${f.water} T720 ${f.water} V1279 H0Z" fill="url(#${id}w)"/></g>`:''}
