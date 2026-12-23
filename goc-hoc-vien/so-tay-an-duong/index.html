@@ -127,8 +127,8 @@
 .fig.draw svg{max-width:640px;margin:0 auto}
 .fig.draw figcaption{text-align:center}
 @media(min-width:760px){.fig.body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:22px}}
-.fig.body .bwrap{border-radius:16px;overflow:hidden;background:#F4EDE3;max-height:440px;display:flex;justify-content:center}
-.fig.body .bwrap svg{max-height:440px;width:auto;max-width:100%}
+.fig.body .bwrap{border-radius:16px;overflow:hidden;background:#F4EDE3;width:100%}
+.fig.body .bwrap svg{display:block;width:100%;height:auto;max-height:440px}
 .fig .org{animation:orgPulse 2.6s ease-in-out infinite}
 @keyframes orgPulse{0%,100%{fill-opacity:.18;stroke-opacity:.75}50%{fill-opacity:.42;stroke-opacity:1}}
 .fig .ring{animation:ringSpin 9s linear infinite;transform-box:fill-box;transform-origin:center}
