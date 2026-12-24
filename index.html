@@ -4117,7 +4117,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
   function tryBox(){
     clearInterval(tryTimer);
     var d=document.createElement('div'); d.className='q-try'; d.id='q-try';
-    d.innerHTML='<p class="q-try-h">Đổi lực trong 30 giây</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>ấn bằng ngón cái</b>, gồng cổ tay như bạn vẫn làm.</p></div><button class="btn btn-gold q-try-go" id="q-trygo" type="button">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><button type="button" data-f="0">Nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Chưa thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p>';
+    d.innerHTML='<p class="q-try-h">Đổi lực trong 30 giây</p><p class="q-try-p">Ngồi hoặc đứng, đặt tay lên đùi mình. Làm theo đồng hồ, để ý cổ tay và ngón cái.</p><div class="q-try-row"><div class="q-dial" id="q-dial"><b id="q-dialn">15</b></div><p class="q-try-st" id="q-tryst">Lần 1: <b>làm tự do như bạn vẫn đang làm</b>. Cảm nhận cổ tay và ngón cái lúc này.</p></div><button class="btn btn-gold q-try-go" id="q-trygo" type="button">Bắt đầu 30 giây</button><div class="q-try-fb" id="q-tryfb" hidden><button type="button" data-f="0">Nhẹ hơn hẳn</button><button type="button" data-f="1">Hơi khác</button><button type="button" data-f="2">Chưa thấy khác</button></div><p class="q-try-say" id="q-trysay" hidden></p>';
     var SAY=['Đó là lực từ trọng tâm cơ thể. Tay chỉ dẫn lực, không tạo lực. Làm 4–5 ca một ngày mà cổ tay không mỏi bắt đầu từ đây.','Bạn đã cảm nhận được. Lần sau thử đứng chân trước chân sau và chuyển trọng tâm chậm hơn, sẽ thấy rõ hơn.','Không sao. Đổi thế đứng là kỹ năng cần người chỉnh tận tay. Gửi kết quả cho Thảo, Thảo chỉ bạn cách tập.'];
     setTimeout(function(){
       var go=$('q-trygo'); if(!go) return;
@@ -4125,7 +4125,7 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
         go.hidden=true; var t=0;
         function tick(){
           var left=t<15?15-t:30-t; $('q-dialn').textContent=left; $('q-dial').style.setProperty('--p',(t%15)/15*100);
-          if(t===15) $('q-tryst').innerHTML='Lần 2: <b>cả bàn tay đặt lên, cổ tay thẳng và mềm</b>. Đẩy nhẹ từ chân và hông, nghiêng người về phía tay.';
+          if(t===15) $('q-tryst').innerHTML='Lần 2, chú ý 3 điều: <b>cả bàn tay đặt lên</b>, <b>cổ tay thẳng và mềm</b>, <b>lực đẩy nhẹ từ chân và hông</b>, nghiêng người về phía tay.';
           if(t>=30){clearInterval(tryTimer);$('q-dialn').textContent='✓';$('q-dial').style.setProperty('--p',100);$('q-tryst').innerHTML='Xong. Cổ tay và ngón cái của bạn thấy khác chưa?';$('q-tryfb').hidden=false;return;}
           t++;
         }
