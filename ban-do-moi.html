@@ -374,7 +374,7 @@ $('tgo').onclick=function(){
  function tick(){var left=total-t;$('dialn').textContent=left;$('dial').style.setProperty('--p',t/total*100);
   if(t===0)$('tstep').innerHTML='Bước 1: <b>xoa hai bàn tay vào nhau cho thật ấm</b>.<small>Xoa nhanh, tới khi lòng bàn tay nóng lên.</small>';
   if(t>=10&&t<total){if(t===10)$('dial').classList.add('breathe');var c=(t-10)%10,inh=c<4;
-   $('tstep').innerHTML='Bước 2: <b>áp cả bàn tay '+pl+'</b>. Không bóp, không ấn, chỉ để yên.<small>'+(inh?'Hít vào chậm… bụng phồng nhẹ.':'Thở ra dài… thả lỏng vai, ngực, bụng.')+'</small>'}
+   $('tstep').innerHTML='Bước 2: <b>áp cả bàn tay '+pl+'</b>. Không bóp, không ấn, chỉ để yên.<small>'+(inh?'Hít vào chậm… ngực, vai thả lỏng để hơi xuống tới bụng.':'Thở ra dài… vai, ngực, bụng vẫn mềm.')+'</small>'}
   if(t>=total){clearInterval(tt);$('dial').classList.remove('breathe');$('dial').style.setProperty('--p',100);$('dialn').textContent='✓';$('tstep').innerHTML='Xong rồi. Từ từ bỏ tay ra.<small>Để ý chỗ vừa áp tay.</small>';$('tfb').hidden=false;return}
   t++}
  tick();tt=setInterval(tick,1000);
