@@ -120,7 +120,7 @@ h1,h2,h3{margin:0;line-height:1.15}
 .fb3 button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px}
 .fb3 button:hover{border-color:var(--gold)}
 .say{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(247,192,106,.08);color:var(--ink)}
-.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#2A0F0A url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
+.zmsg{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(255,243,230,.08);border:1px dashed rgba(247,192,106,.55);color:#FFF3E6;font-size:15px;line-height:1.55;white-space:pre-line}.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#2A0F0A url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
 .clip:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,12,8,.25),rgba(30,12,8,.75))}
 .clip div{position:relative;padding:14px}
 .clip b{display:block;font:700 20px/1.3 var(--d);color:var(--gold2)}
@@ -219,17 +219,19 @@ h1,h2,h3{margin:0;line-height:1.15}
         <div class="say" id="tsay" hidden></div>
       </div>
     </div>
-    <div class="box">
-      <div class="k">Làm trước · mỗi tối</div>
-      <h3>2 phút cho đôi chân gánh cả nhà</h3>
-      <div class="clip"><div><div class="play"></div><b>Clip Thảo hướng dẫn</b><span>Đang quay, sắp có tại đây</span></div></div>
-      <p>Bàn chân gánh cả cơ thể khi bạn đứng lâu, đi lại, bế con hay chạy việc cả ngày. Đây là chỗ dễ tự với tới nhất, và bạn làm được cho người thân, cho ông bà.</p>
-      <p id="habit" style="color:var(--gold2)"></p>
+    <div class="box zgift">
+      <div class="k">Quà của Thảo · qua Zalo</div>
+      <h3>Mỏi chỗ nào, Thảo gửi bạn một mẹo nhanh nhất</h3>
+      <p>Bấm nút dưới đây, lời nhắn đã soạn sẵn theo bản đồ của bạn sẽ được sao chép. Mở Zalo Bích Thảo, dán vào và gửi. Thảo nhắn lại cho bạn <b style="color:#FFE2A8">một mẹo nhanh nhất để đỡ mỏi đúng vùng đó</b>.</p>
+      <div class="zmsg" id="zmsg"></div>
+      <div class="row" style="margin-top:12px"><button class="zalo" id="zcopy" type="button">Sao chép và mở Zalo</button></div>
+      <p class="note" id="zok" hidden style="margin-top:8px;color:var(--gold2)">Đã sao chép. Trong Zalo, nhấn giữ vào ô nhắn tin, chọn Dán rồi gửi Thảo nha.</p>
+      <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
     </div>
   </div>
 
   <div class="g2">
-    <div class="box"><div class="k">Mẹo riêng cho chỗ bạn mỏi</div><h3 id="tiph">Làm ngay hôm nay</h3><ul class="tips" id="tips"></ul><p class="note" style="margin-top:12px">Làm nhẹ, thở chậm. Thấy đau thì dừng lại.</p></div>
+    <div class="box"><div class="k">Mẹo riêng cho chỗ bạn mỏi</div><h3 id="tiph">Làm ngay hôm nay</h3><ul class="tips" id="tips"></ul><p id="habit" style="color:var(--gold2);margin:12px 0 0"></p><p class="note" style="margin-top:12px">Làm nhẹ, thở chậm. Thấy đau thì dừng lại.</p></div>
     <div class="box warn"><div class="k" style="color:#FFB199">Luôn nhớ</div><h3>Đi khám ngay khi</h3><ul id="warn"></ul><p class="note" style="margin-top:12px">Bản đồ mỏi để tham khảo, không thay cho khám bệnh. Dưỡng Khỏe Việt không phải cơ sở khám, chữa bệnh.</p></div>
   </div>
 
@@ -246,13 +248,9 @@ h1,h2,h3{margin:0;line-height:1.15}
       <p class="note" id="savehint" hidden style="margin-top:8px">Nhấn giữ vào ảnh để lưu, hoặc gửi cho người thân xem nha.</p>
     </div>
     <div class="box" style="border-color:rgba(247,192,106,.5)">
-      <div class="k">Sửa riêng cho bạn</div>
-      <h3>Gửi Thảo clip 10 giây bạn làm thử</h3>
-      <p>Quay 10 giây lúc bạn làm, thấy rõ tay và chỗ chạm. Thảo xem và gửi lời nhắn thoại sửa riêng cho bạn trong 3 ngày.</p>
-      <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="note">Mỗi tuần Thảo nhận 20 người, vì xem từng clip một.</p>
-      <div class="row" style="margin-top:10px"><a class="zalo" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Gửi clip qua Zalo</a></div>
-      <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
+      <div class="k">Làm lại khi cần</div>
+      <h3>Mỏi đổi chỗ theo từng giai đoạn</h3>
+      <p>Mỗi khi thấy mỏi chỗ mới, làm lại bản đồ 1 phút rồi nhắn Thảo nha.</p>
       <div class="row" style="margin-top:12px"><button class="back" id="again" type="button">↺ Làm lại trắc nghiệm</button></div>
     </div>
   </div>
@@ -276,7 +274,7 @@ var TIP={
  vai:[['Thả vai 3 nhịp','Hít vào, nhún nhẹ vai lên gần tai. Thở ra, thả vai rơi xuống. Làm 3 lần thật chậm.'],['Bàn tay ấm','Xoa hai bàn tay cho ấm, đặt lên vai bên kia, để yên 3 nhịp thở, không bóp.']],
  tay:[['Xoay cổ tay','Xoay chậm 5 vòng mỗi chiều, biên độ nhỏ, không bẻ mạnh.'],['Ôm cổ tay','Lòng bàn tay này ôm quanh cổ tay kia, giữ ấm 3 nhịp thở rồi đổi bên.']],
  lung:[['Kê gối sau lưng','Khi ngồi cho bú hay ngồi lâu, kê gối nhỏ sau thắt lưng để lưng được đỡ.'],['Úp tay ấm','Ngồi tựa lưng, úp hai bàn tay ấm lên thắt lưng, thở chậm 5 nhịp.']],
- chan:[['Bài 2 phút mỗi tối','Làm theo clip của Thảo trước giờ ngủ.'],['Kê chân cao','Lúc ngồi nghỉ, kê chân cao hơn một chút vài phút.']],
+ chan:[['Xoa ấm lòng bàn chân','Trước giờ ngủ, xoa nhẹ lòng bàn chân bằng cả bàn tay ấm, mỗi bên 1 phút.'],['Kê chân cao','Lúc ngồi nghỉ, kê chân cao hơn một chút vài phút.']],
  ngu:[['Thở bụng 5 phút','Nằm, một tay đặt lên bụng. Hít vào bụng phồng nhẹ, thở ra dài hơn hít vào.'],['Tạm cất điện thoại','30 phút trước khi ngủ, để điện thoại xa giường.']]
 };
 var STAGE={
@@ -346,6 +344,7 @@ function result(){
  $('tips').innerHTML=tips.map(function(t){return '<li><b>'+t[0]+'</b><span>'+t[1]+'</span></li>'}).join('');
  $('warn').innerHTML=st.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('');
  $('gift6').hidden=S.stage!=='moi';
+ $('zmsg').textContent=zText();$('zok').hidden=true;
  res.hidden=false;
 }
 function show(){
@@ -354,6 +353,10 @@ function show(){
  paint();
 }
 document.querySelectorAll('.hs').forEach(function(b){b.addEventListener('click',function(){if(S.step<0){S.step=0;show();return}if(S.step===1)pick(b.dataset.a)})});
+function zText(){var st=STAGE[S.stage],nm=S.areas.map(function(a){return AREA[a].toLowerCase()});return 'Chào Thảo, mình vừa làm Bản đồ mỏi trên web.\nMình đang mỏi ở: '+nm.join(' và ')+'.\nGiai đoạn: '+(st?st.t.toLowerCase():'')+'.\nNhờ Thảo gửi mình một mẹo nhanh nhất để đỡ mỏi vùng này nha ❤️'}
+function zCopy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return zFall(t)})}return Promise.resolve(zFall(t))}
+function zFall(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x)}
+$('zcopy').onclick=function(){var t=zText();zFall(t);zCopy(t);$('zok').hidden=false;var w=window.open('https://zalo.me/0967678787','_blank');if(!w)setTimeout(function(){location.href='https://zalo.me/0967678787'},600)};
 $('again').onclick=function(){S={step:0,stage:null,areas:[],work:null,when:null,habit:null,name:S.name};$('cardimg').hidden=true;$('savehint').hidden=true;$('share').hidden=true;resetT();show();window.scrollTo({top:0,behavior:'smooth'})};
 $('nm').oninput=function(e){S.name=e.target.value.trim();if(S.step>Q.length)$('mapk').textContent='Bản đồ mỏi của '+(S.name||'bạn')+' · '+STAGE[S.stage].t};
 
