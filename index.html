@@ -2892,6 +2892,7 @@ h1 em,h2 em,h3 em,.vk-h1 em,.vk-h2 em{font-family:"Playfair Display",Georgia,ser
       <h2>Tự do bằng nghề chăm sóc tại nhà, <span>bắt đầu từ đôi tay khỏe.</span></h2>
       <p class="xf-p">Dưỡng khỏe cả nhà bằng phương pháp Chạm Từng Lớp. Đồng hành cùng người làm nghề chăm sóc tại nhà từ 2022.</p>
       <div class="xf-act"><a class="xf-b1" href="#nen-tang">Xem cách Thảo đồng hành →</a><a class="xf-b2" href="https://zalo.me/0967678787" target="_blank" rel="noopener">Nhắn Thảo qua Zalo</a></div>
+      <div data-lead="Trang chủ: muốn Thảo nhắn tư vấn" data-title="Hoặc để lại số Zalo, Thảo nhắn bạn" data-sub="Bạn đang làm nghề hay muốn tự chăm cả nhà, Thảo nhắn hỏi thăm và chỉ bạn bước hợp nhất."></div>
     </div>
     <div class="xf-mark" aria-hidden="true"><span class="xf-halo"></span><img src="img/logo.png" alt=""></div>
   </div>
@@ -4162,11 +4163,13 @@ Thông tin tham khảo để chăm sóc tại nhà, không thay lời khuyên c�
     if(wrong.length){h+='<details class="r-box warn" open><summary><b>Xem '+wrong.length+' câu an toàn cần ôn lại</b></summary><ul>'+wrong.map(function(w){return '<li><b>'+esc(w.q)+'</b><br>Cách đúng: '+esc(w.good)+'</li>'}).join('')+'</ul></details>';}
     h+='<div class="r-voice"><img src="img/ava-thao.jpg" alt="Bích Thảo"><div><p class="r-voice-k">Quà riêng cho bạn</p><h4>Gửi kết quả, Thảo nhắn thoại 1 phút chỉ bạn bước lên bậc tiếp theo</h4><p>Không phải tư vấn bán khóa. Thảo đọc bậc thang của bạn và nói thật một điều nên đổi ngay.</p></div></div>';
     h+='<div class="r-actions"><button class="btn" id="r-copy" type="button">Gửi kết quả cho Thảo qua Zalo</button><p class="r-copy-status" id="r-status"></p><textarea class="q-free r-text" id="r-text" readonly hidden></textarea></div>';
+    h+='<div id="bx-lead" data-lead="Bậc thang nghề" data-title="Hoặc để lại số Zalo, Thảo chủ động nhắn thoại cho bạn" data-sub="Không cần soạn tin. Thảo nhắn bạn trong ngày."></div>';
     h+='<div class="r-map"><img id="r-mapimg" alt="Ảnh Bậc thang nghề chăm sóc của bạn"><div class="r-map-act"><button class="btn btn-gold" id="r-save" type="button">Lưu ảnh bậc thang</button><button class="q-back" id="r-share" type="button" hidden>Chia sẻ</button><button class="q-back" id="r-again" type="button">Làm lại</button></div><p class="r-map-note" id="r-mapnote">Nhấn giữ vào ảnh để lưu nếu nút chưa chạy.</p></div>';
     h+='<details class="bx-gift"><summary>🎁 Quà phụ: đổi lực trong 30 giây, tay nhẹ ngay hôm nay</summary><p class="r-unlock-lead">'+LEAD[tc!==null&&LEAD[tc]?tc:3]+'</p><div id="bx-try"></div></details>';
     h+='<p class="bx-prog">Chương trình <a href="#nen-tang">Giữ Khách →</a> '+(cur===0&&!all?'giúp bạn vững Bậc 1 và bước lên Bậc 2.':(cur===1&&!all?'đi cùng bạn trọn Bậc 2: khách ở lại đến hết cữ, chăm được cả nhà.':'là nền chung. Thảo sẽ tư vấn bước hợp với bạn qua Zalo.'))+'</p>';
     run.hidden=true; res.hidden=false; res.innerHTML=h;
     $('bx-try').appendChild(tryBox());
+    var bl=$('bx-lead');if(bl){bl.dlTopic=function(){return 'Bậc thang nghề: '+(all?'vững cả 3 bậc':'Bậc '+(cur+1)+' · '+T[cur].n)+(years?' · '+years+' năm làm nghề':'')};if(window.DKVLead)DKVLead.init();}
     var rows=[];for(t=0;t<3;t++){rows.push('Bậc '+(t+1)+' · '+T[t].n+': '+[0,1,2].map(function(k){return T[t].pts[k]+' ('+LV[lv[t*3+k]]+')'}).join(', '));}
     var txt=['BẬC THANG NGHỀ CHĂM SÓC – KẾT QUẢ','Họ tên: '+(name||'(chưa ghi tên)')+(years?' · '+years+' năm làm nghề':'')].concat(rows,[
       'An toàn: '+(wrong.length?'sai '+wrong.length+'/2':'đạt 2/2'),
@@ -4355,4 +4358,6 @@ v.addEventListener('wheel',function(e){e.preventDefault();var r=v.getBoundingCli
 v.addEventListener('dblclick',function(e){var r=v.getBoundingClientRect();zoomAt(s>1.2?1:2.5,e.clientX-r.left,e.clientY-r.top)});
 var dg=null;v.addEventListener('mousedown',function(e){dg={px:e.clientX,py:e.clientY,x:x,y:y}});window.addEventListener('mousemove',function(e){if(!dg)return;x=dg.x+e.clientX-dg.px;y=dg.y+e.clientY-dg.py;ap()});window.addEventListener('mouseup',function(){dg=null});
 window.addEventListener('resize',function(){if(!z.hidden)fit()});})();</script>
-<script src="td.js?v=7" defer></script></body></html>
+<script src="td.js?v=7" defer></script><script src="/analytics.js" defer></script>
+<script src="/lead.js" defer></script>
+</body></html>

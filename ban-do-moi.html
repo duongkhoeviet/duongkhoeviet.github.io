@@ -226,6 +226,7 @@ h1,h2,h3{margin:0;line-height:1.15}
       <div class="zmsg" id="zmsg"></div>
       <p class="znow">Nhắn ngay lúc chỗ đó còn đang mỏi, Thảo gửi được mẹo trúng nhất. Thảo trả lời trong ngày.</p>
       <div class="row" style="margin-top:10px"><button class="zalo" id="zcopy" type="button">Sao chép và mở Zalo</button></div>
+      <div id="bdm-lead" data-lead="Bản đồ mỏi" data-title="Ngại soạn tin? Để lại số Zalo, Thảo nhắn bạn" data-sub="Thảo gửi mẹo cho đúng chỗ bạn mỏi, trong ngày."></div>
       <p class="note" id="zok" hidden style="margin-top:8px;color:var(--gold2)">Đã sao chép. Trong Zalo, nhấn giữ vào ô nhắn tin, chọn Dán rồi gửi Thảo nha.</p>
       <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
     </div>
@@ -350,6 +351,7 @@ document.querySelectorAll('.hs').forEach(function(b){b.addEventListener('click',
 function zText(){var st=STAGE[S.stage],nm=S.areas.map(function(a){return AREA[a].toLowerCase()});return 'Chào Thảo, mình vừa làm Bản đồ mỏi trên web.\nMình đang mỏi ở: '+nm.join(' và ')+'.\nGiai đoạn: '+(st?st.t.toLowerCase():'')+'.'+(TFB?'\nMình vừa thử bàn tay ấm 30 giây, '+FBT[TFB]+'.':'')+'\nNhờ Thảo gửi mình một mẹo nhanh nhất để đỡ mỏi vùng này nha ❤️'}
 function zCopy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return zFall(t)})}return Promise.resolve(zFall(t))}
 function zFall(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x)}
+var bdl=$('bdm-lead');if(bdl){bdl.dlTopic=function(){return 'Bản đồ mỏi: '+S.areas.map(function(a){return AREA[a].toLowerCase()}).join(' và ')+(STAGE[S.stage]?' · '+STAGE[S.stage].t.toLowerCase():'')};bdl.dlNote=function(){return TFB?'Thử bàn tay ấm: '+FBT[TFB]:''}}
 $('zcopy').onclick=function(){var t=zText();zFall(t);zCopy(t);$('zok').hidden=false;var w=window.open('https://zalo.me/0967678787','_blank');if(!w)setTimeout(function(){location.href='https://zalo.me/0967678787'},600)};
 $('again').onclick=function(){S={step:0,stage:null,areas:[],work:null,when:null,habit:null,name:S.name};$('cardimg').hidden=true;$('savehint').hidden=true;$('share').hidden=true;resetT();show();window.scrollTo({top:0,behavior:'smooth'})};
 $('nm').oninput=function(e){S.name=e.target.value.trim();if(S.step>Q.length)$('mapk').textContent='Bản đồ mỏi của '+(S.name||'bạn')+' · '+STAGE[S.stage].t};
@@ -415,5 +417,7 @@ $('share').onclick=async function(){try{var b=await (await fetch($('cardimg').sr
 show();
 })();
 </script>
+<script src="/analytics.js" defer></script>
+<script src="/lead.js" defer></script>
 </body>
 </html>
