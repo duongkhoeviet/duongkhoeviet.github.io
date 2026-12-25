@@ -96,7 +96,7 @@ h1,h2,h3{margin:0;line-height:1.15}
 
 /* results */
 .res{max-width:1200px;margin:0 auto;padding:6px max(5vw,16px) 50px;display:grid;gap:18px}
-.res[hidden]{display:none}
+.res[hidden]{display:none!important}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .box{border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(255,240,225,.07),rgba(255,240,225,.02));border:1px solid var(--line);position:relative;overflow:hidden}
 .box h3{font:700 22px/1.25 var(--d);margin-bottom:10px;color:var(--gold2)}
@@ -118,7 +118,7 @@ h1,h2,h3{margin:0;line-height:1.15}
 .tstep small{display:block;color:var(--dim);font-size:13.5px;margin-top:4px}
 .fb3{display:flex;gap:8px;flex-wrap:wrap}
 .fb3 button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px}
-.fb3 button:hover{border-color:var(--gold)}
+.fb3 button:hover,.fb3 button.on{border-color:var(--gold)}.fb3 button.on{background:rgba(247,192,106,.18)}.dial.breathe{animation:brz 10s ease-in-out infinite}@keyframes brz{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.dial.breathe{animation:none}}
 .say{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(247,192,106,.08);color:var(--ink)}
 .zmsg{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(255,243,230,.08);border:1px dashed rgba(247,192,106,.55);color:#FFF3E6;font-size:15px;line-height:1.55;white-space:pre-line}.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#2A0F0A url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
 .clip:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,12,8,.25),rgba(30,12,8,.75))}
@@ -209,13 +209,13 @@ h1,h2,h3{margin:0;line-height:1.15}
   <div class="g2">
     <div class="box tryb" id="try">
       <div class="k">Thử ngay · 30 giây</div>
-      <h3>Sức tay hay trọng lượng?</h3>
-      <p>Đặt một bàn chân lên đùi bên kia, hoặc đặt tay lên vai đối diện. Làm theo đồng hồ, rồi cho mình biết bạn thấy gì.</p>
-      <div class="timer"><div class="dial" id="dial"><b id="dialn">15</b></div><div class="tstep" id="tstep">Lần 1: <b>ấn bằng sức tay</b>, như cách bạn vẫn bóp.<small>Bấm bắt đầu khi đã đặt tay vào chỗ.</small></div></div>
+      <h3>Bàn tay ấm: nhẹ mà vẫn thấm</h3>
+      <p>Ai cũng làm được, không cần biết kỹ thuật. Làm theo đồng hồ, rồi cho mình biết bạn thấy gì.</p>
+      <div class="timer"><div class="dial" id="dial"><b id="dialn">30</b></div><div class="tstep" id="tstep">Bước 1: <b>xoa hai bàn tay vào nhau cho thật ấm</b>.<small>Bấm bắt đầu rồi xoa tay ngay.</small></div></div>
       <div class="row" id="trow"><button class="go" id="tgo" type="button">Bắt đầu 30 giây</button></div>
       <div id="tfb" hidden>
-        <p style="color:var(--ink);margin-top:6px"><b>Hai lần có khác nhau không?</b></p>
-        <div class="fb3"><button type="button" data-f="ro">Khác rõ luôn</button><button type="button" data-f="hoi">Hơi khác</button><button type="button" data-f="chua">Chưa thấy gì</button></div>
+        <p style="color:var(--ink);margin-top:6px"><b>Chỗ đó giờ thấy sao?</b></p>
+        <div class="fb3"><button type="button" data-f="ro">Ấm và nhẹ hơn</button><button type="button" data-f="hoi">Hơi khác</button><button type="button" data-f="chua">Chưa thấy gì</button></div>
         <div class="say" id="tsay" hidden></div>
       </div>
     </div>
@@ -346,7 +346,7 @@ function show(){
  paint();
 }
 document.querySelectorAll('.hs').forEach(function(b){b.addEventListener('click',function(){if(S.step<0){S.step=0;show();return}if(S.step===1)pick(b.dataset.a)})});
-function zText(){var st=STAGE[S.stage],nm=S.areas.map(function(a){return AREA[a].toLowerCase()});return 'Chào Thảo, mình vừa làm Bản đồ mỏi trên web.\nMình đang mỏi ở: '+nm.join(' và ')+'.\nGiai đoạn: '+(st?st.t.toLowerCase():'')+'.\nNhờ Thảo gửi mình một mẹo nhanh nhất để đỡ mỏi vùng này nha ❤️'}
+function zText(){var st=STAGE[S.stage],nm=S.areas.map(function(a){return AREA[a].toLowerCase()});return 'Chào Thảo, mình vừa làm Bản đồ mỏi trên web.\nMình đang mỏi ở: '+nm.join(' và ')+'.\nGiai đoạn: '+(st?st.t.toLowerCase():'')+'.'+(TFB?'\nMình vừa thử bàn tay ấm 30 giây, '+FBT[TFB]+'.':'')+'\nNhờ Thảo gửi mình một mẹo nhanh nhất để đỡ mỏi vùng này nha ❤️'}
 function zCopy(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return zFall(t)})}return Promise.resolve(zFall(t))}
 function zFall(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x)}
 $('zcopy').onclick=function(){var t=zText();zFall(t);zCopy(t);$('zok').hidden=false;var w=window.open('https://zalo.me/0967678787','_blank');if(!w)setTimeout(function(){location.href='https://zalo.me/0967678787'},600)};
@@ -364,20 +364,24 @@ window.addEventListener('pointerup',function(e){if(!drag)return;var dx=e.clientX
 stage.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 $('rot').onclick=function(e){e.stopPropagation();ang+=180;setA(ang,true);lab()};
 
-/* 30s try */
-var tt=null;
-function resetT(){clearInterval(tt);tt=null;$('dial').style.setProperty('--p',0);$('dialn').textContent='15';$('tstep').innerHTML='Lần 1: <b>ấn bằng sức tay</b>, như cách bạn vẫn bóp.<small>Bấm bắt đầu khi đã đặt tay vào chỗ.</small>';$('trow').hidden=false;$('tfb').hidden=true;$('tsay').hidden=true}
+/* 30s try: ban tay am */
+var tt=null,TFB=null;
+var PLACE={vai:'lên vai bên kia (tay trái áp vai phải)',lung:'lên thắt lưng, hai bàn tay úp ra phía sau',tay:'ôm quanh cổ tay đang mỏi',chan:'lên mu bàn chân hoặc cổ chân',ngu:'lên bụng, ngay dưới rốn'};
+var INIT='Bước 1: <b>xoa hai bàn tay vào nhau cho thật ấm</b>.<small>Bấm bắt đầu rồi xoa tay ngay.</small>';
+function resetT(){clearInterval(tt);tt=null;TFB=null;$('dial').classList.remove('breathe');$('dial').style.setProperty('--p',0);$('dialn').textContent='30';$('tstep').innerHTML=INIT;$('trow').hidden=false;$('tfb').hidden=true;$('tsay').hidden=true}
 $('tgo').onclick=function(){
- $('trow').hidden=true;var t=0,total=30;
- function tick(){var phase=t<15?1:2,left=phase===1?15-t:30-t;$('dialn').textContent=left;$('dial').style.setProperty('--p',(t%15)/15*100);
-  if(t===0)$('tstep').innerHTML='Lần 1: <b>ấn bằng sức tay</b>. Để ý cảm giác dưới tay.<small>Thở bình thường.</small>';
-  if(t===15)$('tstep').innerHTML='Lần 2: <b>đặt tay lên, chỉ thả nhẹ sức nặng cơ thể xuống</b>. Không gồng tay.<small>Hơi nghiêng người về phía tay, thở chậm.</small>';
-  if(t>=total){clearInterval(tt);$('dial').style.setProperty('--p',100);$('dialn').textContent='✓';$('tstep').innerHTML='Xong rồi. <b>Bạn thấy sao?</b>';$('tfb').hidden=false;return}
+ $('trow').hidden=true;var t=0,total=30,pl=PLACE[S.areas[0]]||'lên đúng chỗ bạn mỏi';
+ function tick(){var left=total-t;$('dialn').textContent=left;$('dial').style.setProperty('--p',t/total*100);
+  if(t===0)$('tstep').innerHTML='Bước 1: <b>xoa hai bàn tay vào nhau cho thật ấm</b>.<small>Xoa nhanh, tới khi lòng bàn tay nóng lên.</small>';
+  if(t>=10&&t<total){if(t===10)$('dial').classList.add('breathe');var c=(t-10)%10,inh=c<4;
+   $('tstep').innerHTML='Bước 2: <b>áp cả bàn tay '+pl+'</b>. Không bóp, không ấn, chỉ để yên.<small>'+(inh?'Hít vào chậm… bụng phồng nhẹ.':'Thở ra dài… thả lỏng vai, ngực, bụng.')+'</small>'}
+  if(t>=total){clearInterval(tt);$('dial').classList.remove('breathe');$('dial').style.setProperty('--p',100);$('dialn').textContent='✓';$('tstep').innerHTML='Xong rồi. Từ từ bỏ tay ra.<small>Để ý chỗ vừa áp tay.</small>';$('tfb').hidden=false;return}
   t++}
  tick();tt=setInterval(tick,1000);
 };
-var SAY={ro:'Đó chính là "nhẹ mà sâu". Không cần mạnh, chỉ cần đúng cách đặt sức. Phương pháp Chạm Từng Lớp của Thảo bắt đầu từ cảm giác bạn vừa thấy.',hoi:'Vậy là cơ thể bạn đã bắt đầu nhận ra. Thử lại tối nay, thở chậm hơn ở lần 2, bạn sẽ thấy rõ hơn.',chua:'Không sao, lần đầu nhiều người cũng vậy. Quay 10 giây gửi Thảo qua Zalo, Thảo xem bạn đặt tay và sửa riêng cho bạn.'};
-document.querySelectorAll('.fb3 button').forEach(function(b){b.onclick=function(){$('tsay').textContent=SAY[b.dataset.f];$('tsay').hidden=false}});
+var SAY={ro:'Đó chính là "nhẹ mà sâu": không cần bóp mạnh, cơ thể vẫn được thả lỏng khi được chạm đúng cách và thở chậm. Phương pháp Chạm Từng Lớp của Thảo bắt đầu từ cảm giác bạn vừa thấy.',hoi:'Cơ thể bạn đã bắt đầu nhận ra. Tối nay trước khi ngủ làm lại 1 phút, thở ra dài hơn, bạn sẽ thấy rõ hơn.',chua:'Không sao, mỗi người mỗi khác, có khi chỗ mỏi cần cách khác. Nhắn Thảo ở ô bên cạnh, Thảo gửi bạn cách hợp hơn cho đúng chỗ này.'};
+var FBT={ro:'thấy ấm và nhẹ hơn',hoi:'thấy hơi khác',chua:'chưa thấy gì khác'};
+document.querySelectorAll('.fb3 button').forEach(function(b){b.onclick=function(){TFB=b.dataset.f;$('tsay').textContent=SAY[TFB];$('tsay').hidden=false;document.querySelectorAll('.fb3 button').forEach(function(x){x.classList.toggle('on',x===b)});$('zmsg').textContent=zText();$('zok').hidden=true}});
 
 /* card */
 function loadImg(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
