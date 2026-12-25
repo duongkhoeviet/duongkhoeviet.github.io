@@ -2,8 +2,8 @@
    VOICE: trang học trang nhã, ấm, như một thư viện riêng của lớp
    IDEA: cuốn sổ tay học viên: thư viện khóa, lộ trình từng buổi, bảng điểm
    COLOUR and TYPE: kem ấm, đỏ rượu, vàng đồng của Dưỡng Khỏe Việt; Playfair Display + Be Vietnam Pro */
-:root{--cream:#FAF7F2;--card:#FFFDF8;--ink:#24100B;--soft:#6B5A52;--wine:#A3271C;--deep:#5E140D;--gold:#B07A3E;--gold-l:#F3CC94;--gold-p:#FBE6C8;--line:#EADBC6;--ok:#2E7D4F;
---f-d:"Playfair Display",Georgia,serif;--f-b:"Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:only light;--cream:#FAF7F2;--card:#FFFDF8;--ink:#24100B;--soft:#6B5A52;--wine:#A3271C;--deep:#5E140D;--gold:#B07A3E;--gold-l:#F3CC94;--gold-p:#FBE6C8;--line:#EADBC6;--ok:#2E7D4F;
+--f-d:"Be Vietnam Pro",system-ui,sans-serif;--f-b:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -128,3 +128,6 @@ footer{background:rgba(250,246,240,.6)}
 @keyframes hvRip{to{transform:scale(5);opacity:0}}
 @media (prefers-reduced-motion:reduce){body::before,h1 i,h1 em,.meter i{animation:none}.hv-rv{opacity:1;transform:none;transition:none}.hv-rip{display:none}}
 @media(max-width:420px){.brand span{display:none}.nav>.btn{padding:0 10px;font-size:13.5px}}
+
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}h1{line-height:1.12}
+h1 i,h1 em,em,i{font-style:normal}
