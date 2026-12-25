@@ -81,7 +81,7 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
   <div>
     <span class="kick">8 buổi · 8 bài chạm mang về</span>
     <h1>Chạm Thương</h1>
-    <p>Khóa dưỡng khỏe gia đình cho mẹ: tự chăm chồng, ông bà, con và chính mình mỗi tối tại nhà.</p>
+    <p>Khóa dưỡng khỏe gia đình: tự chăm người thân, ông bà, con và chính mình mỗi tối tại nhà.</p>
     <div class="row"><a class="btn gold" href="#lo-trinh">Bắt đầu học ngay ↓</a><a class="btn ghost-l" href="#bang-diem">Xem bảng điểm</a></div>
   </div>
   <div class="c-ph"><img src="../../img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già"><span><b>CÙNG THẢO</b>Học hiểu, chạm thương.</span></div>
@@ -90,9 +90,9 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
 
 <section><div class="wrap">
   <div class="three">
-    <div class="card"><b>01</b><h3>Điểm danh</h3><p>Xác nhận mẹ đã tham gia từng buổi học trong khóa.</p></div>
+    <div class="card"><b>01</b><h3>Điểm danh</h3><p>Xác nhận bạn đã tham gia từng buổi học trong khóa.</p></div>
     <div class="card"><b>02</b><h3>Bài tập &amp; đấu trường</h3><p>Ôn bài bằng trắc nghiệm, thực hành bài chạm cho người thân mỗi tối.</p></div>
-    <div class="card"><b>03</b><h3>Bảng điểm</h3><p>Theo dõi điểm danh và điểm đấu trường của mẹ qua 8 buổi.</p></div>
+    <div class="card"><b>03</b><h3>Bảng điểm</h3><p>Theo dõi điểm danh và điểm đấu trường của bạn qua 8 buổi.</p></div>
   </div>
 </div></section>
 
@@ -115,13 +115,13 @@ tfoot td{font-weight:700;color:var(--deep);border-bottom:0;font-size:17px}
 <section id="bang-diem" style="padding-top:0"><div class="wrap">
   <div class="sec-h">
     <div><span class="kick">Chỉ trong khóa này</span><h2>Bảng điểm của tôi</h2></div>
-    <p>Mỗi buổi điểm danh được 10 điểm. Đấu trường tính điểm cao nhất mẹ đạt được.</p>
+    <p>Mỗi buổi điểm danh được 10 điểm. Đấu trường tính điểm cao nhất bạn đạt được.</p>
   </div>
   <div class="card sc"><table>
     <thead><tr><th>Buổi</th><th>Điểm danh</th><th class="n">Đấu trường</th><th class="n">Tổng</th></tr></thead>
     <tbody id="tb"></tbody><tfoot><tr><td colspan="3">Tổng điểm khóa</td><td class="n" id="tot"></td></tr></tfoot>
   </table></div>
-  <div class="card rules">Điểm danh: +10 điểm mỗi buổi. Đấu trường: mỗi câu đúng 100 điểm, đúng liên tiếp được thưởng thêm; bảng điểm ghi trận cao nhất. Bảng điểm lưu trên điện thoại hoặc máy tính mẹ đang dùng.</div>
+  <div class="card rules">Điểm danh: +10 điểm mỗi buổi. Đấu trường: mỗi câu đúng 100 điểm, đúng liên tiếp được thưởng thêm; bảng điểm ghi trận cao nhất. Bảng điểm lưu trên điện thoại hoặc máy tính bạn đang dùng.</div>
 </div></section>
 </main>
 
@@ -143,14 +143,14 @@ const B=[
  {t:'Lưng người gánh việc',take:'30 phút cho chồng, hoặc bất kỳ ai ngồi nhiều, làm nhiều.'},
  {t:'Ông bà',take:'30 phút cho người lớn tuổi, chậm, nhẹ và ấm.'},
  {t:'Con ngủ sâu',take:'Giờ vỗ về con mỗi tối, 15–30 phút.'},
- {t:'Dưỡng mẹ',take:'5 phút tự chăm mình mỗi tối, 30 phút cho mình mỗi tuần.'},
+ {t:'Dưỡng mình',take:'5 phút tự chăm mình mỗi tối, 30 phút cho mình mỗi tuần.'},
  {t:'Tự thiết kế và Lễ Trao Chạm',take:'Cách tự thiết kế một lần chạm cho bất kỳ ai, trong bất kỳ hoàn cảnh nào.'}
 ];
 const VUNG={1:'coVai',2:'tay',3:'chan',4:'lung',5:'coVai',7:'bung'},VUNG_N={1:'cổ – vai',2:'tay',3:'chân',4:'lưng – mông – háng',5:'cổ – vai',7:'bụng – sàn chậu'};
 const fmt=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
 function paint(){
   const att=HV.att(), best=HV.get('best',null), plays=HV.get('plays',0), n=HV.name();
-  document.getElementById('who').textContent = n ? `Chào ${n}. Mẹ đã điểm danh ${Object.keys(att).length}/8 buổi.` : 'Ghi danh để lưu điểm danh và điểm đấu trường của mẹ.';
+  document.getElementById('who').textContent = n ? `Chào ${n}. Bạn đã điểm danh ${Object.keys(att).length}/8 buổi.` : 'Ghi danh để lưu điểm danh và điểm đấu trường của bạn.';
   document.getElementById('days').innerHTML=B.map((b,i)=>{
     const k=i+1, on=!!att[k];
     return `<article class="card day ${b.open?'':'off'}">
@@ -194,7 +194,7 @@ function paintBoard(){
       box.innerHTML=`<div class="empty"><h3>🏆 Bảng xếp hạng mở khi đủ ${need} người chơi</h3><p>Hiện có <b>${n}/${need}</b> học viên đã chơi. Rủ bạn cùng lớp vào chơi để mở bảng nhé!</p><div class="meter" style="max-width:360px;margin:0 auto"><i style="width:${Math.min(100,n/need*100)}%"></i></div></div>`;return}
     const me=HV.name();
     box.innerHTML=`<div class="sc"><table><thead><tr><th>Hạng</th><th>Học viên</th><th class="n">Tổng điểm</th></tr></thead><tbody>${d.top.map(x=>`<tr${x.name===me?' style="background:#FFF6E8;font-weight:700"':''}><td>${x.rank<=3?['🥇','🥈','🥉'][x.rank-1]:x.rank}</td><td>${HV.esc(x.name||'Học viên')}</td><td class="n">${Number(x.total).toLocaleString('vi-VN')}</td></tr>`).join('')}</tbody></table></div>`;
-  }).catch(()=>{box.innerHTML='<div class="empty"><p>Chưa tải được bảng xếp hạng, mẹ thử lại sau nhé.</p></div>'});
+  }).catch(()=>{box.innerHTML='<div class="empty"><p>Chưa tải được bảng xếp hạng, bạn thử lại sau nhé.</p></div>'});
 }
 paintBoard();
 }

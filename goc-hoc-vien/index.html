@@ -64,15 +64,15 @@
 <section id="thu-vien"><div class="wrap">
   <div class="sec-h">
     <div><span class="kick">Thư viện học tập</span><h2>Chọn khóa học của bạn.</h2></div>
-    <p>Học theo nhịp của mẹ.<br>Thực hành để nhớ lâu hơn.</p>
+    <p>Học theo nhịp của bạn.<br>Thực hành để nhớ lâu hơn.</p>
   </div>
 
   <article class="card course">
-    <div class="ph"><img src="../img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già" loading="lazy"><em>Khóa dưỡng khỏe gia đình dành cho mẹ</em></div>
+    <div class="ph"><img src="../img/cham-thuong-tay.jpg" alt="Bàn tay con đặt lên bàn tay mẹ già" loading="lazy"><em>Khóa dưỡng khỏe gia đình: tự chăm cả nhà</em></div>
     <div class="bd">
       <span class="pill live">🔒 Dành cho học viên đã đăng ký · 8 buổi</span>
       <h3>Chạm Thương</h3>
-      <p class="sub" style="margin:0">8 buổi, 8 bài chạm để mẹ tự chăm chồng, ông bà, con và chính mình mỗi tối tại nhà.</p>
+      <p class="sub" style="margin:0">8 buổi, 8 bài chạm để bạn tự chăm người thân, ông bà, con và chính mình mỗi tối tại nhà.</p>
       <ul class="feats"><li>8 bài chạm mang về</li><li>Điểm danh từng buổi</li><li>Đấu trường ôn bài</li><li>Bảng điểm riêng</li></ul>
       <div><a class="btn" href="cham-thuong/">Vào cổng khóa học ↗</a></div>
     </div>
@@ -90,7 +90,7 @@
   </article>
 
   <article class="card course">
-    <div class="ph"><img src="ban-do-co-the/img/co-the.jpg" alt="Minh họa các cơ quan trong cơ thể" loading="lazy" style="object-position:50% 30%"><em>Dành cho Mẹ VIP &amp; người làm nghề chăm sóc</em></div>
+    <div class="ph"><img src="ban-do-co-the/img/co-the.jpg" alt="Minh họa các cơ quan trong cơ thể" loading="lazy" style="object-position:50% 30%"><em>Dành cho học viên VIP &amp; người làm nghề chăm sóc</em></div>
     <div class="bd">
       <span class="pill">Mỗi ngày một kiến thức</span>
       <h3>Bản đồ cơ thể: hiểu để dưỡng</h3>
@@ -113,7 +113,7 @@
 
   <div class="card more">
     <div><span class="kick">Không gian tiếp tục mở rộng</span><h3>Nhiều kiến thức.<br>Nhiều cách chăm cả nhà.</h3></div>
-    <p>Các khóa tiếp theo sẽ xuất hiện tại đây khi Thảo mở lớp. Mẹ tiếp tục dùng cùng một hồ sơ học viên.</p>
+    <p>Các khóa tiếp theo sẽ xuất hiện tại đây khi Thảo mở lớp. Bạn tiếp tục dùng cùng một hồ sơ học viên.</p>
   </div>
 </div></section>
 
@@ -152,7 +152,7 @@
   function paint(){
     const box=document.getElementById('jbox'), n=HV.name(), att=HV.att(), done=Object.keys(att).length, best=HV.get('best',null), plays=HV.get('plays',0);
     if(!n && !done && best===null){
-      box.innerHTML='<div class="empty"><h3>Ghi danh để bắt đầu hành trình</h3><p>Lưu điểm danh từng buổi, điểm đấu trường và theo dõi tiến bộ của mẹ qua 8 buổi Chạm Thương.</p><button class="btn" id="jGo">Ghi danh học viên</button></div>';
+      box.innerHTML='<div class="empty"><h3>Ghi danh để bắt đầu hành trình</h3><p>Lưu điểm danh từng buổi, điểm đấu trường và theo dõi tiến bộ của bạn qua 8 buổi Chạm Thương.</p><button class="btn" id="jGo">Ghi danh học viên</button></div>';
       document.getElementById('jGo').onclick=HV.openProfile; return;
     }
     const pct=Math.round(done/HV.BUOI*100);

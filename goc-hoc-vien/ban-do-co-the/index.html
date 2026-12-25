@@ -320,8 +320,8 @@ body{background:#F6F0E8}
     <p><b>Hai lớp kiến thức riêng biệt:</b> giải phẫu mô tả cấu trúc cơ thể; Tam Tiêu, khai khiếu thuộc hệ khái niệm Đông y. Bài học không chẩn đoán bệnh và không thay cho việc khám, chữa bệnh.</p>
   </details>
     <div class="gate hide" id="gate"><div class="card">
-      <span class="kick">Dành cho Mẹ VIP &amp; người làm nghề chăm sóc</span><h3>Ghi danh để vào bảo tàng cơ thể</h3>
-      <p class="note" style="font-size:15px">Chỉ cần họ tên, số Zalo và khu vực sinh sống. Thảo sẽ dùng để theo dõi tiến bộ và hỗ trợ mẹ khi cần.</p>
+      <span class="kick">Dành cho học viên VIP &amp; người làm nghề chăm sóc</span><h3>Ghi danh để vào bảo tàng cơ thể</h3>
+      <p class="note" style="font-size:15px">Chỉ cần họ tên, số Zalo và khu vực sinh sống. Thảo sẽ dùng để theo dõi tiến bộ và hỗ trợ bạn khi cần.</p>
       <button class="btn" id="gateGo">Ghi danh và bắt đầu →</button>
     </div></div>
   </div>
@@ -414,7 +414,7 @@ function lens(o){
 
 let STK=0;
 const PRAISE=['Chính xác!','Tuyệt vời!','Quá giỏi!','Xuất sắc!','Nhớ rất chắc!'];
-function fbBox(good,e){return good?`<div class="fb good" role="status"><b>${PRAISE[Math.min(STK,PRAISE.length)-1]||'Chính xác!'}${STK>1?`<span class="streak">🔥 ${STK} câu liên tiếp</span>`:''}</b>${esc(e)}</div>`:`<div class="fb bad" role="status"><b>Chưa đúng rồi, mẹ xem đáp án sáng xanh nhé</b>${esc(e)}</div>`}
+function fbBox(good,e){return good?`<div class="fb good" role="status"><b>${PRAISE[Math.min(STK,PRAISE.length)-1]||'Chính xác!'}${STK>1?`<span class="streak">🔥 ${STK} câu liên tiếp</span>`:''}</b>${esc(e)}</div>`:`<div class="fb bad" role="status"><b>Chưa đúng rồi, bạn xem đáp án sáng xanh nhé</b>${esc(e)}</div>`}
 /* ---------- 01 explore ---------- */
 let cur=null;
 function dots(sel){return O.map(o=>o.pts.map(([x,y])=>`<button class="dot ${o.id===sel?'on':''} ${!st.seen.includes(o.id)&&!reduce?'pulse':''}" style="${pct(x,y)}" data-o="${o.id}" aria-label="${o.name}"><span class="lb">${o.name}</span></button>`).join('')).join('')}
@@ -429,7 +429,7 @@ function exView(id){
   const chips=`<div class="chips">${O.map(o=>`<button data-o="${o.id}" class="${o.id===id?'on':st.seen.includes(o.id)?'seen':''}">${o.name}${st.seen.includes(o.id)?' ✓':''}</button>`).join('')}</div>`;
   if(!cur){
     $('panel').innerHTML=`<span class="kick">Khám phá · ${O.length} cơ quan</span><h2>Cơ thể có gì bên trong?</h2>
-    <p class="sub">Chạm trực tiếp vào chấm trên hình hoặc chọn tên bên dưới. Mỗi cơ quan có vị trí, chức năng, góc nhìn Đông y, dinh dưỡng, cách dưỡng tại nhà và một câu hỏi ngắn để mẹ ghi nhớ.</p>${chips}
+    <p class="sub">Chạm trực tiếp vào chấm trên hình hoặc chọn tên bên dưới. Mỗi cơ quan có vị trí, chức năng, góc nhìn Đông y, dinh dưỡng, cách dưỡng tại nhà và một câu hỏi ngắn để bạn ghi nhớ.</p>${chips}
     <div class="msg2">Trên hình nhìn từ phía trước, <b>bên phải của cơ thể nằm ở bên trái màn hình</b>. Vì vậy gan (hạ sườn phải) nằm phía trái hình.</div>
     <button class="btn cta-pl" data-tabgo="pl">Thử đặt cơ quan vào vị trí →</button>`;
     return;
@@ -493,7 +493,7 @@ function mmMenu(){
   mode='mm'; spot(null); $('map').classList.remove('focus'); $('layer').innerHTML=''; $('figT').textContent='Trí nhớ vàng'; $('figN').textContent=''; $('figHint').textContent='Học xong rồi, giờ thử trí nhớ nhé!';
   const b=mmBest();
   $('panel').innerHTML=`<span class="kick">Thử thách trí nhớ</span><h2><span class="gold">Trí nhớ vàng</span></h2>
-   <p class="sub">Không xem lại bài, mẹ nhớ được bao nhiêu? Ba trò ngắn, mỗi trò 1–2 phút. Làm mỗi ngày một lần, kiến thức sẽ ở lại rất lâu.</p>
+   <p class="sub">Không xem lại bài, bạn nhớ được bao nhiêu? Ba trò ngắn, mỗi trò 1–2 phút. Làm mỗi ngày một lần, kiến thức sẽ ở lại rất lâu.</p>
    <div class="games">
     <button class="gm" data-g="sort"><span>Trò 1 · Tam Tiêu</span><b>Đưa tạng về nhà</b><span>Xếp 12 cơ quan về đúng Thượng tiêu, Trung tiêu, Hạ tiêu.</span><em>${b.sort===null?'Chơi ngay →':'Kỷ lục '+b.sort+'/120 · Chơi lại →'}</em></button>
     <button class="gm" data-g="flip1"><span>Trò 2 · Lật thẻ</span><b>Tìm đôi Đông – Tây</b><span>Lật thẻ, ghép tên Tây y với tên Đông y: Gan ↔ Can, Phổi ↔ Phế…</span><em>${b.flip1===null?'Chơi ngay →':'Kỷ lục '+b.flip1+' điểm · Chơi lại →'}</em></button>
@@ -530,9 +530,9 @@ function sortPick(z){
 }
 function sortEnd(){
   S.done(); const nb=mmSave('sort',SO.score,120);
-  $('panel').innerHTML=`<span class="kick">Đưa tạng về nhà · hoàn thành</span><h2>Mẹ đã đưa đủ 12 cơ quan về nhà!</h2>
+  $('panel').innerHTML=`<span class="kick">Đưa tạng về nhà · hoàn thành</span><h2>Bạn đã đưa đủ 12 cơ quan về nhà!</h2>
    <div class="big">${SO.score}<span style="font-size:22px;color:var(--soft)"> / 120 điểm</span></div>
-   <p class="sub">${nb?'Kỷ lục mới!':'Kỷ lục của mẹ: '+mmBest().sort+' điểm.'}</p>
+   <p class="sub">${nb?'Kỷ lục mới!':'Kỷ lục của bạn: '+mmBest().sort+' điểm.'}</p>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-g="sort">Chơi lại</button><button class="btn out" data-g="menu">Trò khác →</button></div>`;
 }
 /* Trò 2 & 3: Lật thẻ */
@@ -572,7 +572,7 @@ function flipEnd(){
   S.done(); const nb=mmSave(FL.k,score,n*30);
   $('panel').innerHTML=`<span class="kick">Lật thẻ · hoàn thành</span><h2>Ghép đủ ${n} đôi trong ${FL.moves} lượt!</h2>
    <div class="big">${score}<span style="font-size:22px;color:var(--soft)"> điểm</span></div>
-   <p class="sub">Thời gian: ${sec} giây. ${nb?'Kỷ lục mới!':'Kỷ lục của mẹ: '+mmBest()[FL.k]+' điểm.'} Ít lượt hơn, nhanh hơn thì điểm cao hơn.</p>
+   <p class="sub">Thời gian: ${sec} giây. ${nb?'Kỷ lục mới!':'Kỷ lục của bạn: '+mmBest()[FL.k]+' điểm.'} Ít lượt hơn, nhanh hơn thì điểm cao hơn.</p>
    <div class="rows">${FL.src.map(p=>`<div class="rw"><b>${FL.k==='flip1'?byId[p[0]].name:p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-g="${FL.k}">Chơi lại</button><button class="btn out" data-g="menu">Trò khác →</button></div>`;
 }
@@ -601,7 +601,7 @@ function plView(){
   $('plRe').onclick=()=>{S.tap();plStart()};$('plLearn').onclick=()=>setTab('ex');
 }
 function plPick(slotId,el){
-  if(!P.sel){$('plMsg').innerHTML='Mẹ chọn một thẻ cơ quan trước nhé.';S.no();return}
+  if(!P.sel){$('plMsg').innerHTML='Bạn chọn một thẻ cơ quan trước nhé.';S.no();return}
   if(P.done[slotId])return;
   P.tries[P.sel]=(P.tries[P.sel]||0)+1;
   if(slotId===P.sel){const t=P.tries[P.sel],g=t===1?10:t===2?5:2;P.score+=g;P.done[P.sel]=1;S.ok('+'+g);P.sel=null;plView()}
@@ -610,9 +610,9 @@ function plPick(slotId,el){
 function plEnd(){
   S.done(); const best=st.best===null||P.score>st.best; if(best){st.best=P.score;save()}
   HV.send('score',{game:'ban-do-co-the',part:'vi-tri',score:P.score,max:120});
-  $('panel').innerHTML=`<span class="kick">Hoàn thành thử thách</span><h2>Mẹ đã đặt đủ ${O.length} cơ quan!</h2>
+  $('panel').innerHTML=`<span class="kick">Hoàn thành thử thách</span><h2>Bạn đã đặt đủ ${O.length} cơ quan!</h2>
    <div class="big">${P.score}<span style="font-size:22px;color:var(--soft)"> / 120 điểm</span></div>
-   <p class="sub">${best?'Kỷ lục mới của mẹ!':'Kỷ lục của mẹ: '+st.best+' điểm.'} Mỗi ngày quay lại một lần, cơ thể sẽ quen thuộc như căn nhà của mình.</p>
+   <p class="sub">${best?'Kỷ lục mới của bạn!':'Kỷ lục của bạn: '+st.best+' điểm.'} Mỗi ngày quay lại một lần, cơ thể sẽ quen thuộc như căn nhà của mình.</p>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="plRe">Chơi lại</button><button class="btn out" id="toD">5 câu hôm nay →</button></div>`;
   $('plRe').onclick=()=>plStart();$('toD').onclick=()=>setTab('dl');
 }
@@ -652,7 +652,7 @@ function dlEnd(){
   S.done();
   $('panel').innerHTML=`<span class="kick">5 câu hôm nay · hoàn thành</span><h2>${D.right}/5 câu đúng</h2>
    <div class="big">${D.right*10}<span style="font-size:22px;color:var(--soft)"> điểm</span></div>
-   <p class="sub">${first?'Điểm hôm nay đã được ghi lại.':'Hôm nay mẹ đã làm rồi; điểm chính thức là lần làm đầu tiên ('+st.daily[D.key]+' điểm).'} Chuỗi ngày học liên tiếp: <b>${streak} ngày</b>. Ngày mai sẽ có 5 câu mới.</p>
+   <p class="sub">${first?'Điểm hôm nay đã được ghi lại.':'Hôm nay bạn đã làm rồi; điểm chính thức là lần làm đầu tiên ('+st.daily[D.key]+' điểm).'} Chuỗi ngày học liên tiếp: <b>${streak} ngày</b>. Ngày mai sẽ có 5 câu mới.</p>
    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="dRe">Làm lại để ôn</button><button class="btn out" id="toEx">Khám phá cơ quan</button></div>`;
   $('dRe').onclick=()=>dlStart();$('toEx').onclick=()=>setTab('ex');
 }
