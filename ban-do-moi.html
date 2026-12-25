@@ -230,10 +230,7 @@ h1,h2,h3{margin:0;line-height:1.15}
     </div>
   </div>
 
-  <div class="g2">
-    <div class="box"><div class="k">Mẹo riêng cho chỗ bạn mỏi</div><h3 id="tiph">Làm ngay hôm nay</h3><ul class="tips" id="tips"></ul><p id="habit" style="color:var(--gold2);margin:12px 0 0"></p><p class="note" style="margin-top:12px">Làm nhẹ, thở chậm. Thấy đau thì dừng lại.</p></div>
-    <div class="box warn"><div class="k" style="color:#FFB199">Luôn nhớ</div><h3>Đi khám ngay khi</h3><ul id="warn"></ul><p class="note" style="margin-top:12px">Bản đồ mỏi để tham khảo, không thay cho khám bệnh. Dưỡng Khỏe Việt không phải cơ sở khám, chữa bệnh.</p></div>
-  </div>
+  <div class="box warn"><div class="k" style="color:#FFB199">Luôn nhớ</div><h3>Đi khám ngay khi</h3><ul id="warn"></ul><p class="note" style="margin-top:12px">Bản đồ mỏi để tham khảo, không thay cho khám bệnh. Dưỡng Khỏe Việt không phải cơ sở khám, chữa bệnh.</p></div>
 
   <div class="box gift6" id="gift6" hidden><div class="k">Quà tặng thêm cho mẹ mới sinh</div><h3>Sổ tay Sáu Tuần Đầu Sau Sinh</h3><p>36 trang trả lời những câu mẹ hay hỏi nhất trong sáu tuần đầu, kèm dấu hiệu cần đi khám. Đọc lật trang ngay trên điện thoại.</p><a class="ghost" href="./#doc-6tuan">Đọc sổ tay →</a></div>
 
@@ -338,10 +335,6 @@ function result(){
  var other=S.areas.filter(function(a){return a!=='chan'});
  $('extra').textContent=HAB[S.habit];
  $('zoom').innerHTML=S.areas.map(function(a){var m=IMG[a];return '<figure style="background-image:url('+m[0]+');background-position:'+m[1]+(m[2]?';background-size:'+m[2]:'')+'"><figcaption>'+AREA[a]+'<span>'+ZCAP[a]+'</span></figcaption></figure>'}).join('');
- $('habit').textContent=st.habit;
- var tips=[];S.areas.forEach(function(a){TIP[a].forEach(function(t){tips.push(t)})});
- $('tiph').textContent='Cho '+names.join(' và ').toLowerCase();
- $('tips').innerHTML=tips.map(function(t){return '<li><b>'+t[0]+'</b><span>'+t[1]+'</span></li>'}).join('');
  $('warn').innerHTML=st.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('');
  $('gift6').hidden=S.stage!=='moi';
  $('zmsg').textContent=zText();$('zok').hidden=true;
@@ -404,9 +397,8 @@ $('mk').onclick=async function(){
  c.fillStyle='#CDB8B0';c.font='500 26px "Be Vietnam Pro"';c.fillText(st.t,548,308);
  var y=380;c.fillStyle='#FFE2A8';c.font='700 30px "Be Vietnam Pro"';c.fillText('Chỗ đang mỏi',548,y);y+=48;
  c.font='600 32px "Be Vietnam Pro"';S.areas.forEach(function(a){c.fillStyle='#FF8A3D';c.beginPath();c.arc(562,y-11,9,0,7);c.fill();c.fillStyle='#FFF3E6';y=wrap(c,AREA[a],584,y,460,42)+8});
- y+=26;c.fillStyle='#FFE2A8';c.font='700 30px "Be Vietnam Pro"';c.fillText('Làm trước mỗi tối',548,y);y+=46;
- c.fillStyle='#FFF3E6';c.font='500 27px "Be Vietnam Pro"';y=wrap(c,'2 phút chạm nhẹ cho bàn chân, cổ chân.',548,y,480,38);
- S.areas.forEach(function(a){if(a!=='chan'){TIP[a].forEach(function(t){c.fillStyle='#FF8A3D';c.fillText('✦',548,y+4);c.fillStyle='#FFF3E6';y=wrap(c,t[0],584,y+4,450,38)})}});
+ y+=26;c.fillStyle='#FFE2A8';c.font='700 30px "Be Vietnam Pro"';c.fillText('Mẹo riêng cho bạn',548,y);y+=46;
+ c.fillStyle='#FFF3E6';c.font='500 27px "Be Vietnam Pro"';y=wrap(c,'Nhắn Zalo Bích Thảo 0967 678 787 để nhận một mẹo nhanh nhất cho đúng chỗ bạn đang mỏi.',548,y,480,38);
  y+=20;c.fillStyle='#F7C06A';c.font='600 29px "Be Vietnam Pro"';wrap(c,'Nhẹ mà sâu: thả sức nặng, không cần bóp mạnh.',548,Math.max(y,820),480,40);
  var av=await loadImg('img/ava-thao.jpg');if(av){c.save();c.beginPath();c.arc(588,1110,40,0,7);c.clip();c.drawImage(av,548,1070,80,80);c.restore()}c.fillStyle='#FFF3E6';c.font='700 24px "Be Vietnam Pro"';c.fillText('Bích Thảo',644,1100);c.fillStyle='#CDB8B0';c.font='400 20px "Be Vietnam Pro"';c.fillText('Chạm Từng Lớp · Nhẹ mà sâu',644,1132);
  c.fillStyle='rgba(247,192,106,.14)';c.fillRect(0,1190,1080,160);
