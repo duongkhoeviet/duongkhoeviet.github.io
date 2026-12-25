@@ -120,7 +120,7 @@ h1,h2,h3{margin:0;line-height:1.15}
 .fb3 button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px}
 .fb3 button:hover,.fb3 button.on{border-color:var(--gold)}.fb3 button.on{background:rgba(247,192,106,.18)}.dial.breathe{animation:brz 10s ease-in-out infinite}@keyframes brz{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.dial.breathe{animation:none}}
 .say{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(247,192,106,.08);color:var(--ink)}
-.zmsg{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(255,243,230,.08);border:1px dashed rgba(247,192,106,.55);color:#FFF3E6;font-size:15px;line-height:1.55;white-space:pre-line}.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#2A0F0A url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
+.znow{margin:12px 0 0;font-weight:700;color:#FFE2A8;font-size:15px}.zalo.nudge{animation:znd 1.1s ease-in-out 3}@keyframes znd{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(30,136,255,.25)}}.zmsg{margin-top:12px;padding:14px 16px;border-radius:14px;background:rgba(255,243,230,.08);border:1px dashed rgba(247,192,106,.55);color:#FFF3E6;font-size:15px;line-height:1.55;white-space:pre-line}.clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#2A0F0A url(img/bdm/chan.jpg) center/cover;margin-bottom:12px;display:grid;place-items:center;text-align:center}
 .clip:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,12,8,.25),rgba(30,12,8,.75))}
 .clip div{position:relative;padding:14px}
 .clip b{display:block;font:700 20px/1.3 var(--d);color:var(--gold2)}
@@ -224,7 +224,8 @@ h1,h2,h3{margin:0;line-height:1.15}
       <h3>Mỏi chỗ nào, Thảo gửi bạn một mẹo nhanh nhất</h3>
       <p>Bấm nút dưới đây, lời nhắn đã soạn sẵn theo bản đồ của bạn sẽ được sao chép. Mở Zalo Bích Thảo, dán vào và gửi. Thảo nhắn lại cho bạn <b style="color:#FFE2A8">một mẹo nhanh nhất để đỡ mỏi đúng vùng đó</b>.</p>
       <div class="zmsg" id="zmsg"></div>
-      <div class="row" style="margin-top:12px"><button class="zalo" id="zcopy" type="button">Sao chép và mở Zalo</button></div>
+      <p class="znow">Nhắn ngay lúc chỗ đó còn đang mỏi, Thảo gửi được mẹo trúng nhất.</p>
+      <div class="row" style="margin-top:10px"><button class="zalo" id="zcopy" type="button">Sao chép và mở Zalo</button></div>
       <p class="note" id="zok" hidden style="margin-top:8px;color:var(--gold2)">Đã sao chép. Trong Zalo, nhấn giữ vào ô nhắn tin, chọn Dán rồi gửi Thảo nha.</p>
       <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
     </div>
@@ -374,14 +375,14 @@ $('tgo').onclick=function(){
  function tick(){var left=total-t;$('dialn').textContent=left;$('dial').style.setProperty('--p',t/total*100);
   if(t===0)$('tstep').innerHTML='Bước 1: <b>xoa hai bàn tay vào nhau cho thật ấm</b>.<small>Xoa nhanh, tới khi lòng bàn tay nóng lên.</small>';
   if(t>=10&&t<total){if(t===10)$('dial').classList.add('breathe');var c=(t-10)%10,inh=c<4;
-   $('tstep').innerHTML='Bước 2: <b>áp cả bàn tay '+pl+'</b>. Không bóp, không ấn, chỉ để yên.<small>'+(inh?'Hít vào chậm… ngực, vai thả lỏng để hơi xuống tới bụng.':'Thở ra dài… vai, ngực, bụng vẫn mềm.')+'</small>'}
+   $('tstep').innerHTML='Bước 2: <b>áp cả bàn tay '+pl+'</b>. Không bóp, không ấn, chỉ để yên.<small>'+(inh?'Hít vào chậm… ngực, vai thả lỏng để hơi xuống tới bụng.':'Thở ra thật chậm… thả vai rơi xuống, bụng xẹp nhẹ.')+'</small>'}
   if(t>=total){clearInterval(tt);$('dial').classList.remove('breathe');$('dial').style.setProperty('--p',100);$('dialn').textContent='✓';$('tstep').innerHTML='Xong rồi. Từ từ bỏ tay ra.<small>Để ý chỗ vừa áp tay.</small>';$('tfb').hidden=false;return}
   t++}
  tick();tt=setInterval(tick,1000);
 };
-var SAY={ro:'Đó chính là "nhẹ mà sâu": không cần bóp mạnh, cơ thể vẫn được thả lỏng khi được chạm đúng cách và thở chậm. Phương pháp Chạm Từng Lớp của Thảo bắt đầu từ cảm giác bạn vừa thấy.',hoi:'Cơ thể bạn đã bắt đầu nhận ra. Tối nay trước khi ngủ làm lại 1 phút, thở ra dài hơn, bạn sẽ thấy rõ hơn.',chua:'Không sao, mỗi người mỗi khác, có khi chỗ mỏi cần cách khác. Nhắn Thảo ở ô bên cạnh, Thảo gửi bạn cách hợp hơn cho đúng chỗ này.'};
+var SAY={ro:'Đó chính là "nhẹ mà sâu": không cần bóp mạnh, cơ thể vẫn thả lỏng khi được chạm đúng cách. Đây mới là bước 1. Nhắn Thảo ngay lúc này, Thảo gửi bạn bước tiếp theo cho đúng chỗ bạn mỏi.',hoi:'Cơ thể bạn đã bắt đầu nhận ra. Nhắn Thảo ngay lúc này, Thảo chỉ bạn cách làm để thấy rõ hơn cho đúng chỗ đó.',chua:'Không sao, mỗi người mỗi khác, có khi chỗ mỏi cần cách khác. Nhắn Thảo ngay lúc này, Thảo gửi bạn cách hợp hơn cho đúng chỗ này.'};
 var FBT={ro:'thấy ấm và nhẹ hơn',hoi:'thấy hơi khác',chua:'chưa thấy gì khác'};
-document.querySelectorAll('.fb3 button').forEach(function(b){b.onclick=function(){TFB=b.dataset.f;$('tsay').textContent=SAY[TFB];$('tsay').hidden=false;document.querySelectorAll('.fb3 button').forEach(function(x){x.classList.toggle('on',x===b)});$('zmsg').textContent=zText();$('zok').hidden=true}});
+document.querySelectorAll('.fb3 button').forEach(function(b){b.onclick=function(){TFB=b.dataset.f;$('tsay').textContent=SAY[TFB];$('tsay').hidden=false;document.querySelectorAll('.fb3 button').forEach(function(x){x.classList.toggle('on',x===b)});$('zmsg').textContent=zText();$('zok').hidden=true;var zb=$('zcopy');zb.classList.remove('nudge');void zb.offsetWidth;zb.classList.add('nudge');if(innerWidth<760)setTimeout(function(){document.querySelector('.zgift').scrollIntoView({behavior:'smooth',block:'center'})},1600)}});
 
 /* card */
 function loadImg(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
