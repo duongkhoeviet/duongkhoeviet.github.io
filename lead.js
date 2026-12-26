@@ -3,7 +3,7 @@
    Số khách để lại được gửi về Google Sheet "Khách để lại số Zalo · Dưỡng Khỏe Việt".
    Dán đường dẫn Web App (Apps Script) vào LEAD_API. Khi chưa có, form sẽ sao chép lời nhắn và mở Zalo Thảo. */
 (function(){
-  var LEAD_API = '';
+  var LEAD_API = 'https://script.google.com/macros/s/AKfycbx_yZXkxFvq3FPmnXK0pKoPdfUibzpwmxXsTbAOscVPesnh2fQ5v-QPUwUwytVpya72/exec';
   var ZALO = 'https://zalo.me/0967678787';
   var css = '.dl{margin-top:14px;padding:16px;border-radius:16px;border:1px solid rgba(176,122,62,.45);background:rgba(255,248,238,.06)}'+
     '.dl h4{margin:0 0 4px;font:700 16px/1.35 "Be Vietnam Pro",system-ui,sans-serif;color:inherit}'+
