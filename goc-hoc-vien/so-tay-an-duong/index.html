@@ -166,6 +166,9 @@
 .qlist::before{display:none!important}
 .dkv p a{color:#A3271C;text-decoration:underline;text-decoration-color:rgba(163,39,28,.35);text-underline-offset:4px}
 .dkvlink{display:inline-flex;margin:4px 0 10px;padding:8px 14px;border-radius:99px;background:#A3271C;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.cdots{display:flex;align-items:center;gap:6px;margin:0 0 14px}.cdots .cd{width:22px;height:6px;border-radius:99px;border:0;padding:0;background:#E7DCCB;cursor:pointer}.cdots .cd.dn{background:#9ED9C6}.cdots .cd.on{background:#2F7A68;width:34px}.cdots span{margin-left:auto;font-size:14px;font-weight:700;color:#2F7A68}
+.ccard{min-height:0}.ccard>*{margin-bottom:0!important}.ccard.in{animation:ccin .35s ease both}@keyframes ccin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.cnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 </style>
 </head>
 <body>
@@ -259,17 +262,22 @@ function paintGrid(){
 }
 
 /* bài học */
-let cur=0,step=0,Q=null;
-function open(i){if(gate())return;cur=i;step=0;Q=null;S.tap();$('lesson').classList.add('show');paintLesson();$('lesson').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+let cur=0,step=0,Q=null;let sub=0;
+function open(i){if(gate())return;cur=i;step=0;sub=0;Q=null;S.tap();$('lesson').classList.add('show');paintLesson();$('lesson').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 function paintLesson(){
  const l=L[cur],tk=st.tick[l.id]||{},nTick=Object.values(tk).filter(Boolean).length,qDone=st.best[l.id]!=null;
  const tabs=[['Nhớ nhanh',true],['Tự chăm hôm nay',nTick>0],['Kiểm tra nhẹ',qDone]];
  let body='';
  if(step===0){
-  body=`${(window.SOTAY_FIGS&&SOTAY_FIGS[l.id]||[]).length?`<div class="figs n${SOTAY_FIGS[l.id].length}">${SOTAY_FIGS[l.id].join('')}</div>`:''}${l.nho.map(t=>typeof t==='string'?`<blockquote class="quote">${esc(t)}</blockquote>`:`<div class="quote qlist"><b>${esc(t.h)}</b><${t.ul?'ul':'ol'}>${t.li.map(x=>`<li>${esc(x)}</li>`).join('')}</${t.ul?'ul':'ol'}></div>`).join('')}
-   <p class="add"><b>Bổ sung</b>${esc(l.them)}</p>
-   ${l.dkv?`<div class="dkv"><span>🌸 Triết lý Dưỡng Khỏe Việt</span><p>${esc(l.dkv).replace(/Chạm Thương|Chạm Từng Lớp/,m=>`<a href="/cham-thuong.html" target="_blank" rel="noopener">${m}</a>`)}</p>${/Chạm Thương|Chạm Từng Lớp/.test(l.dkv)?`<a class="dkvlink" href="/cham-thuong.html" target="_blank" rel="noopener">Tìm hiểu khóa Chạm Thương →</a>`:''}<em>Bích Thảo · Dưỡng Khỏe Việt</em></div>`:''}
-   <div class="next"><button class="btn" data-go="1">Sang việc tự chăm →</button></div>`;
+  const cards=[...((window.SOTAY_FIGS&&SOTAY_FIGS[l.id])||[]).map(f=>`<div class="figs n1">${f}</div>`),
+   ...l.nho.map(t=>typeof t==='string'?`<blockquote class="quote">${esc(t)}</blockquote>`:`<div class="quote qlist"><b>${esc(t.h)}</b><${t.ul?'ul':'ol'}>${t.li.map(x=>`<li>${esc(x)}</li>`).join('')}</${t.ul?'ul':'ol'}></div>`),
+   `<p class="add"><b>Bổ sung</b>${esc(l.them)}</p>`,
+   ...(l.dkv?[`<div class="dkv"><span>🌸 Triết lý Dưỡng Khỏe Việt</span><p>${esc(l.dkv).replace(/Chạm Thương|Chạm Từng Lớp/,m=>`<a href="/cham-thuong.html" target="_blank" rel="noopener">${m}</a>`)}</p>${/Chạm Thương|Chạm Từng Lớp/.test(l.dkv)?`<a class="dkvlink" href="/cham-thuong.html" target="_blank" rel="noopener">Tìm hiểu khóa Chạm Thương →</a>`:''}<em>Bích Thảo · Dưỡng Khỏe Việt</em></div>`]:[])];
+  if(sub>=cards.length)sub=cards.length-1;if(sub<0)sub=0;
+  const last=sub===cards.length-1;
+  body=`<div class="cdots" aria-label="Thẻ ${sub+1} trên ${cards.length}">${cards.map((_,k)=>`<button class="cd ${k===sub?'on':''} ${k<sub?'dn':''}" data-c="${k}" aria-label="Thẻ ${k+1}"></button>`).join('')}<span>${sub+1}/${cards.length}</span></div>
+   <div class="ccard" id="ccard">${cards[sub]}</div>
+   <div class="next cnav">${sub>0?`<button class="btn out" data-c="${sub-1}">← Trước</button>`:'<span></span>'}${last?`<button class="btn" data-go="1">Sang việc tự chăm →</button>`:`<button class="btn" data-c="${sub+1}">Tiếp →</button>`}</div>`;
  }else if(step===1){
   body=`<p class="soft">Chọn ít nhất 1 việc làm được hôm nay. Tick khi đã làm xong.</p>
    ${l.lam.map((t,k)=>`<label class="task ${tk[k]?'ok':''}"><input type="checkbox" data-k="${k}" ${tk[k]?'checked':''}><span>${esc(t)}</span></label>`).join('')}
@@ -280,8 +288,10 @@ function paintLesson(){
  $('lesson').innerHTML=`<div class="lhead"><span class="ic">${l.ic}</span><div><span class="kick">Bài ${cur+1}/${L.length}</span><h2>${esc(l.t)}</h2><small>${esc(l.s)}</small></div><button class="btn out back" id="back">← Danh sách bài</button></div>
   <div class="steps3">${tabs.map(([n,d],k)=>`<button data-go="${k}" class="${k===step?'on':''} ${d&&k!==step?'dn':''}"><i>${d&&k!==step?'✓':k+1}</i>${n}</button>`).join('')}</div>
   <div class="panel">${body}</div>`;
- try{localStorage.setItem('ct2_st_run',JSON.stringify({cur,step,Q,at:Date.now()}))}catch(e){}
+ try{localStorage.setItem('ct2_st_run',JSON.stringify({cur,step,sub,Q,at:Date.now()}))}catch(e){}
  $('back').onclick=()=>{try{localStorage.removeItem('ct2_st_run')}catch(e){}$('lesson').classList.remove('show');$('list').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ $('lesson').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sub=+b.dataset.c;S.tap();paintLesson();const cc=$('ccard');if(cc){cc.classList.add('in');const top=$('lesson').querySelector('.steps3');if(top&&top.getBoundingClientRect().top<0)top.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+ {const cc=$('ccard');if(cc){let x0=null,y0=0;cc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});cc.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const b=dx<0?$('lesson').querySelector('.cnav [data-c]:not(.out)'):$('lesson').querySelector('.cnav .out');if(b)b.click()}})}}
  $('lesson').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;S.tap();if(step===2&&!Q)Q={i:0,ok:0,ans:null};paintLesson()});
  $('lesson').querySelectorAll('.task input').forEach(c=>c.onchange=()=>{const id=l.id,was=lit(id);st.tick[id]=st.tick[id]||{};st.tick[id][c.dataset.k]=c.checked;save();if(c.checked)S.ok();
    paintGrid();c.closest('.task').classList.toggle('ok',c.checked);if(!was&&lit(id))celebrate(id);else paintLamps()});
@@ -322,7 +332,7 @@ function celebrate(id){S.bell();rain();paintLamps(id)}
 paintLamps();paintMood();paintGrid();gate();
 if(HV.profile())HV.visit();
 /* mở lại đúng bài, đúng bước đang học nếu trang bị tải lại (ví dụ quay lại từ Zalo) */
-try{const r=JSON.parse(localStorage.getItem('ct2_st_run')||'null');if(r&&Date.now()-r.at<12*3600e3&&L[r.cur]&&HV.profile()){cur=r.cur;step=r.step||0;Q=r.Q||null;$('lesson').classList.add('show');paintLesson();setTimeout(()=>$('lesson').scrollIntoView({behavior:'auto'}),60)}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem('ct2_st_run')||'null');if(r&&Date.now()-r.at<12*3600e3&&L[r.cur]&&HV.profile()){cur=r.cur;step=r.step||0;sub=r.sub||0;Q=r.Q||null;$('lesson').classList.add('show');paintLesson();setTimeout(()=>$('lesson').scrollIntoView({behavior:'auto'}),60)}}catch(e){}
 }
 </script>
 <script src="/analytics.js" defer></script>
