@@ -280,7 +280,8 @@ function paintLesson(){
  $('lesson').innerHTML=`<div class="lhead"><span class="ic">${l.ic}</span><div><span class="kick">Bài ${cur+1}/${L.length}</span><h2>${esc(l.t)}</h2><small>${esc(l.s)}</small></div><button class="btn out back" id="back">← Danh sách bài</button></div>
   <div class="steps3">${tabs.map(([n,d],k)=>`<button data-go="${k}" class="${k===step?'on':''} ${d&&k!==step?'dn':''}"><i>${d&&k!==step?'✓':k+1}</i>${n}</button>`).join('')}</div>
   <div class="panel">${body}</div>`;
- $('back').onclick=()=>{$('lesson').classList.remove('show');$('list').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ try{localStorage.setItem('ct2_st_run',JSON.stringify({cur,step,Q,at:Date.now()}))}catch(e){}
+ $('back').onclick=()=>{try{localStorage.removeItem('ct2_st_run')}catch(e){}$('lesson').classList.remove('show');$('list').scrollIntoView({behavior:reduce?'auto':'smooth'})};
  $('lesson').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;S.tap();if(step===2&&!Q)Q={i:0,ok:0,ans:null};paintLesson()});
  $('lesson').querySelectorAll('.task input').forEach(c=>c.onchange=()=>{const id=l.id,was=lit(id);st.tick[id]=st.tick[id]||{};st.tick[id][c.dataset.k]=c.checked;save();if(c.checked)S.ok();
    paintGrid();c.closest('.task').classList.toggle('ok',c.checked);if(!was&&lit(id))celebrate(id);else paintLamps()});
@@ -305,7 +306,7 @@ function bindQuiz(){
   $('ops').querySelectorAll('.op').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
   if(good){Q.ok++;S.ok()}else S.no();
   $('qfb').innerHTML=`<div class="fb ${good?'good':'bad'}"><b>${good?'Chính xác!':'Chưa đúng, xem đáp án sáng xanh nhé'}</b>${esc(q.e)}</div>
-   <div class="next"><button class="btn" id="qn">${Q.i<2?'Câu tiếp →':'Xem kết quả'}</button></div>`;
+   <div class="next"><button class="btn" id="qn">${Q.i<l.q.length-1?'Câu tiếp →':'Xem kết quả'}</button></div>`;
   $('qn').onclick=()=>{Q.i++;if(Q.i>=l.q.length)finish();paintLesson()};$('qn').focus({preventScroll:true});
  };
 }
@@ -320,6 +321,8 @@ function celebrate(id){S.bell();rain();paintLamps(id)}
 
 paintLamps();paintMood();paintGrid();gate();
 if(HV.profile())HV.visit();
+/* mở lại đúng bài, đúng bước đang học nếu trang bị tải lại (ví dụ quay lại từ Zalo) */
+try{const r=JSON.parse(localStorage.getItem('ct2_st_run')||'null');if(r&&Date.now()-r.at<12*3600e3&&L[r.cur]&&HV.profile()){cur=r.cur;step=r.step||0;Q=r.Q||null;$('lesson').classList.add('show');paintLesson();setTimeout(()=>$('lesson').scrollIntoView({behavior:'auto'}),60)}}catch(e){}
 }
 </script>
 <script src="/analytics.js" defer></script>

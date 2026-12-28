@@ -179,6 +179,7 @@ footer a{color:var(--gold)}
   <div class="glass">
     <label for="nm">Tên chiến binh của bạn</label>
     <input type="text" id="nm" maxlength="40" placeholder="Ví dụ: Lan" autocomplete="given-name">
+    <div class="mt hide" id="resumeBox"><button class="btn wide" id="resume">▶ Tiếp tục trận đang dở</button><p class="soft" id="resumeTxt" style="margin:8px 0 0;text-align:center"></p></div>
     <div class="mt"><button class="btn wide" id="go">VÀO ĐẤU TRƯỜNG ⚔️</button></div>
     <div class="row mt"><button class="btn ghost" id="openMap">Sơ đồ 8 huyệt</button></div>
   </div>
@@ -453,7 +454,7 @@ function countdown(then){
 function start(subset){
   const qs=subset||drawSet();
   S={qs,i:0,right:0,pts:0,streak:0,wrong:[],full:!subset,locked:false};
-  show('quiz');render();
+  show('quiz');render();saveRun();
 }
 function render(){
   const q=S.qs[S.i],tot=S.qs.length;
@@ -490,8 +491,9 @@ function choose(k){
   const nx=$('qnext');nx.textContent=S.i+1<S.qs.length?'Câu tiếp →':'Xem kết quả 🏆';nx.classList.remove('hide');nx.focus({preventScroll:true});
   $('qf').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
 }
-function next(){if(!S.locked)return;S.i++;if(S.i<S.qs.length){render();$('qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else finish()}
+function next(){if(!S.locked)return;S.i++;saveRun();if(S.i<S.qs.length){render();$('qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else finish()}
 function finish(){
+  clearRun();
   const tot=S.qs.length,pct=S.right/tot,name=$('nm').value.trim();
   if(S.full&&window.HV)HV.send('score',{game:'dau-truong',part:'buoi-1',score:S.pts,max:2600,sai:S.wrong.map(q=>q.question.slice(0,70)).join('; ')});
   if(S.full){const b=store.get('best',null);if(b===null||S.pts>b)store.set('best',S.pts);store.set('plays',store.get('plays',0)+1);paintBest()}
@@ -514,13 +516,20 @@ let mapSel='kientinh';
 function paintMap(){$('mapFig').innerHTML=backSVG('map',mapSel);$('mapArm').innerHTML=armSVG('map',mapSel);
   $('plist').innerHTML=Object.entries(PTS).map(([id,p])=>`<button class="pbtn ${id===mapSel?'on':''}" data-p="${id}"><span class="n">${p.n}</span><strong>${p.name}</strong><p><b>Vị trí:</b> ${p.pos}</p><p><b>Tác dụng:</b> ${p.use}</p><p><b>Lưu ý:</b> ${p.care}</p></button>`).join('')}
 
+/* ---------- lưu trận đang dở: tải lại trang hay quay lại từ Zalo vẫn làm tiếp được ---------- */
+function saveRun(){try{if(S&&S.i<S.qs.length)localStorage.setItem('ct2_dt_run',JSON.stringify({qs:S.qs,i:S.i,right:S.right,pts:S.pts,streak:S.streak,wrong:S.wrong,full:S.full,at:Date.now()}))}catch(e){}}
+function clearRun(){try{localStorage.removeItem('ct2_dt_run')}catch(e){}}
+function getRun(){try{const r=JSON.parse(localStorage.getItem('ct2_dt_run')||'null');return r&&Date.now()-r.at<12*3600e3&&r.i<r.qs.length?r:null}catch(e){return null}}
+function paintResume(){const r=getRun();$('resumeBox').classList.toggle('hide',!r);if(r)$('resumeTxt').textContent=`Đang ở câu ${r.i+1}/${r.qs.length} · ${r.pts} điểm`;}
+$('resume').addEventListener('click',()=>{const r=getRun();if(!r){paintResume();return}S=Object.assign(r,{locked:false});SFX.tap();show('quiz');render();});
+paintResume();
 /* ---------- events ---------- */
 $('go').addEventListener('click',()=>{SFX.tap();$('readOk').checked=false;$('fight').disabled=true;show('safe')});
 $('fight').addEventListener('click',()=>countdown(()=>start()));
 $('safeBack').addEventListener('click',()=>show('home'));
 $('qo').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(b.dataset.k)});
 $('qnext').addEventListener('click',next);
-$('quit').addEventListener('click',()=>show('home'));
+$('quit').addEventListener('click',()=>{saveRun();paintResume();show('home')});
 $('again').addEventListener('click',()=>{$('readOk').checked=false;$('fight').disabled=true;show('safe')});
 $('retryWrong').addEventListener('click',()=>start(S.wrong.slice()));
 $('home2').addEventListener('click',()=>show('home'));

@@ -131,3 +131,26 @@ footer{background:rgba(250,246,240,.6)}
 
 h1,h2,h3{font-weight:700;letter-spacing:-.015em}h1{line-height:1.12}
 h1 i,h1 em,em,i{font-style:normal}
+
+/* ===== Dễ đọc trên điện thoại (12/2026): bỏ chữ nghiêng, chữ phụ to hơn, bớt khung lồng khung ===== */
+html body *{font-style:normal!important}
+html body small,html body .soft,html body .note,html body .tip,html body figcaption{font-size:max(14px,1em)}
+html body p,html body li{line-height:1.7}
+@media(max-width:640px){
+  html body .lhead{padding:0 16px}
+  html body .lhead h2{font-size:26px}
+  html body .panel{padding:18px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:#FFFDF8}
+  html body .figs{grid-template-columns:1fr!important}
+  html body .figs svg{width:100%;height:auto}
+  html body .quote{font-size:17px;padding:12px 14px 12px 40px}
+  html body .tabs button,html body .steps button{font-size:15px}
+}
+@media(max-width:640px){
+  html body .steps3{padding:0 12px;gap:6px}
+  html body .steps3 button{padding:8px 6px;font-size:14px;gap:6px}
+  html body .qlist li{background:none;border:0;border-bottom:1px solid #F0E4D2;border-radius:0;padding:10px 4px 10px 42px}
+  html body .qlist li:last-child{border-bottom:0}
+  html body .qlist ol li::before{top:10px}
+  html body .qlist ul li::before{top:19px}
+  html body .figs svg text{font-size:115%}
+}
