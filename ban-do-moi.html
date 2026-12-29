@@ -150,7 +150,13 @@ h1,h2,h3{margin:0;line-height:1.15}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .ct-up{background:radial-gradient(80% 90% at 100% 0%,rgba(247,192,106,.22),transparent 60%),linear-gradient(150deg,#5A140C,#2A0F0A);border-color:rgba(247,192,106,.45)}
 </style>
-<style id="bdm-font">html body *:not(svg):not(path):not(#_){font-family:"Be Vietnam Pro",system-ui,sans-serif!important}html body em:not(#_),html body i:not(#_){font-style:normal!important}</style></head>
+<style id="bdm-font">html body *:not(svg):not(path):not(#_){font-family:"Be Vietnam Pro",system-ui,sans-serif!important}html body em:not(#_),html body i:not(#_){font-style:normal!important}</style><style id="bdm-fix-1229">
+#cardimg:not([src]),#cardimg[src=""]{display:none!important}
+#mapbox,.zgift,#try{scroll-margin-top:96px}
+#again{color:#FFF3E6!important;border-color:rgba(255,243,230,.55)!important;opacity:1!important}
+.g2{align-items:start}
+p,li,small,.note,.znow,figcaption,h1,h2,h3{text-wrap:pretty}
+</style></head>
 <body>
 <header class="top"><a class="brand" href="./"><img src="img/logo.png" alt=""><div><b>BÍCH THẢO</b><span>DƯỠNG KHỎE VIỆT</span></div></a><span class="pill">Quà tặng · 1 phút</span></header>
 
@@ -169,7 +175,7 @@ h1,h2,h3{margin:0;line-height:1.15}
         <button class="hs" data-a="chan" style="left:55%;top:92.5%" aria-label="Bàn chân, cổ chân"><i></i></button>
         <span class="chip" data-c="ngu" style="left:50%;top:5.5%">Giấc ngủ</span>
         <span class="chip" data-c="vai" style="left:77%;top:21%">Cổ vai</span>
-        <span class="chip" data-c="lung" style="left:50%;top:49.5%">Thắt lưng</span>
+        <span class="chip" data-c="lung" style="left:75%;top:45%">Thắt lưng</span>
         <span class="chip" data-c="tay" style="left:82%;top:62%">Cổ tay</span>
         <span class="chip" data-c="chan" style="left:50%;top:85%">Bàn chân</span>
       </div>
@@ -185,7 +191,7 @@ h1,h2,h3{margin:0;line-height:1.15}
         <button class="hs" data-a="chan" style="left:55%;top:92.5%" aria-label="Bàn chân, cổ chân"><i></i></button>
         <span class="chip" data-c="ngu" style="left:50%;top:5.5%">Giấc ngủ</span>
         <span class="chip" data-c="vai" style="left:77%;top:21%">Cổ vai</span>
-        <span class="chip" data-c="lung" style="left:50%;top:49.5%">Thắt lưng</span>
+        <span class="chip" data-c="lung" style="left:75%;top:45%">Thắt lưng</span>
         <span class="chip" data-c="tay" style="left:82%;top:62%">Cổ tay</span>
         <span class="chip" data-c="chan" style="left:50%;top:85%">Bàn chân</span>
       </div>
@@ -222,11 +228,11 @@ h1,h2,h3{margin:0;line-height:1.15}
     <div class="box zgift">
       <div class="k">Quà của Thảo · qua Zalo</div>
       <h3>Mỏi chỗ nào, Thảo gửi bạn một mẹo nhanh nhất</h3>
-      <p>Bấm nút dưới đây, lời nhắn đã soạn sẵn theo bản đồ của bạn sẽ được sao chép. Mở Zalo Bích Thảo, dán vào và gửi. Thảo nhắn lại cho bạn <b style="color:#FFE2A8">một mẹo nhanh nhất để đỡ mỏi đúng vùng đó</b>.</p>
+      <p>Bấm nút dưới đây, lời nhắn đã soạn sẵn theo bản đồ của bạn sẽ được sao chép. Mở Zalo Bích Thảo, dán vào và gửi. Thảo nhắn lại cho bạn <b style="color:#FFE2A8">cách đỡ mỏi đúng vùng đó</b>.</p>
       <div class="zmsg" id="zmsg"></div>
-      <p class="znow">Nhắn ngay lúc chỗ đó còn đang mỏi, Thảo gửi được mẹo trúng nhất. Thảo trả lời trong ngày.</p>
+      <p class="znow">Nhắn lúc chỗ đó còn đang mỏi để Thảo gợi ý trúng hơn. Thảo trả lời trong&nbsp;ngày.</p>
       <div class="row" style="margin-top:10px"><button class="zalo" id="zcopy" type="button">Sao chép và mở Zalo</button></div>
-      <div id="bdm-lead" data-lead="Bản đồ mỏi" data-title="Ngại soạn tin? Để lại số Zalo, Thảo nhắn bạn" data-sub="Thảo gửi mẹo cho đúng chỗ bạn mỏi, trong ngày."></div>
+      <div id="bdm-lead" data-lead="Bản đồ mỏi" data-title="Ngại soạn tin? Để lại số Zalo, Thảo nhắn bạn" data-sub="Thảo nhắn mẹo cho đúng chỗ bạn mỏi qua Zalo."></div>
       <p class="note" id="zok" hidden style="margin-top:8px;color:var(--gold2)">Đã sao chép. Trong Zalo, nhấn giữ vào ô nhắn tin, chọn Dán rồi gửi Thảo nha.</p>
       <div class="who-t"><img src="img/ava-thao.jpg" alt="Bích Thảo"><p><b>Bích Thảo · mẹ của 2 con</b>Người phát triển phương pháp Chạm Từng Lớp · Nhẹ mà sâu</p></div>
     </div>
@@ -288,7 +294,7 @@ var WHEN={sang:'Mỏi ngay từ sáng: cơ thể cần được nghỉ trọn h�
 var HAB={bop:'Bóp mạnh thường đã lúc đó, nhưng rồi mỏi lại nhanh. Thử 30 giây bên dưới, bạn sẽ thấy khác.',nho:'Được người nhà bóp là quý lắm. Những bài dưới đây cả nhà làm cho nhau được.',chiu:'Bạn đã gồng đủ lâu rồi. Vài phút mỗi tối là đủ để bắt đầu.',chua:'Không sao cả, bắt đầu từ 30 giây bên dưới nha.'};
 var Q=[
  {k:'stage',q:'Bạn đang ở giai đoạn nào?',n:'Chọn điều gần với bạn nhất. Bản đồ sẽ vẽ theo đúng nhịp sống của bạn.',o:[['bau','Đang mang bầu'],['moi','Mới sinh','dưới 6 tuần'],['nho','Đang nuôi con nhỏ','6 tuần đến 3 tuổi'],['lon','Bận rộn mỗi ngày','đi làm, đi học, việc nhà'],['cham','Đang chăm người thân','ba mẹ, ông bà, người bệnh']]},
- {k:'areas',q:'Chỗ nào bạn hay mỏi nhất?',n:'Chạm vào chỗ phát sáng trên cơ thể, hoặc chọn bên dưới. Tối đa 2 chỗ. Vuốt ngang để lật xem lớp cơ.',multi:2,o:[['vai','Cổ vai'],['tay','Cổ tay, bàn tay'],['lung','Lưng, thắt lưng'],['chan','Bàn chân, cổ chân'],['ngu','Khó ngủ, ngủ không sâu']]},
+ {k:'areas',q:'Chỗ nào bạn hay mỏi nhất?',n:'Chạm vào chỗ phát sáng trên cơ thể, hoặc chọn bên dưới. Tối đa 2 chỗ. Vuốt ngang để lật qua lại giữa lớp xương và lớp cơ.',multi:2,o:[['vai','Cổ vai'],['tay','Cổ tay, bàn tay'],['lung','Lưng, thắt lưng'],['chan','Bàn chân, cổ chân'],['ngu','Khó ngủ, ngủ không sâu']]},
  {k:'work',q:'Việc nào bạn làm nhiều nhất trong ngày?',o:[['be','Bế con, nâng đỡ người khác'],['bu','Cho con bú','',1],['nau','Đứng nấu ăn, dọn nhà'],['ngoi','Ngồi học, ngồi máy tính, điện thoại'],['di','Đi lại, chạy việc cả ngày']]},
  {k:'when',q:'Mỏi thường đến lúc nào?',o:[['sang','Sáng ngủ dậy'],['cuoi','Cuối ngày'],['sau','Sau khi bế, cúi hay ngồi lâu'],['luon','Gần như lúc nào cũng có']]},
  {k:'habit',q:'Khi mỏi, bạn thường làm gì?',o:[['bop','Bóp mạnh cho đã'],['nho','Nhờ người nhà bóp'],['chiu','Cố chịu, để tự hết'],['chua','Chưa biết làm gì']]}
@@ -305,7 +311,7 @@ function paint(){
  app.classList.toggle('big',S.step===1||S.step>Q.length);
 }
 function intro(){
- panel.innerHTML='<div class="view"><span class="kick">Quà tặng từ Bích Thảo</span><h1>Bạn đang mỏi ở đâu?</h1><p class="lead">Mỗi người mỏi một kiểu. Chạm vào chỗ mỏi trên cơ thể, trả lời 5 câu, bạn nhận <b style="color:#FFE2A8">Bản đồ mỏi của riêng mình</b> và thử ngay bài chạm 30 giây.</p><div class="trio"><span><b>5</b>câu</span><span><b>1</b>phút</span><span><b>1</b>bản đồ riêng</span></div><button class="go" id="start" type="button">Vẽ bản đồ của tôi</button><p class="note">Cho mẹ bầu, mẹ sau sinh, người đi làm, đi học hay đang chăm người thân. Không cần đăng nhập, không cần số điện thoại.</p></div>';
+ panel.innerHTML='<div class="view"><span class="kick">Quà tặng từ Bích Thảo</span><h1>Bạn đang mỏi ở&nbsp;đâu?</h1><p class="lead">Mỗi người mỏi một kiểu. Chạm vào chỗ mỏi trên cơ thể, trả lời 5 câu, bạn nhận <b style="color:#FFE2A8">Bản đồ mỏi của riêng mình</b> và thử ngay bài chạm 30 giây.</p><div class="trio"><span><b>5</b>câu</span><span><b>1</b>phút</span><span><b>1</b>bản đồ riêng</span></div><button class="go" id="start" type="button">Vẽ bản đồ của tôi</button><p class="note">Cho mẹ bầu, mẹ sau sinh, người đi làm, đi học hay đang chăm người thân. Không cần đăng nhập, không cần số điện thoại.</p></div>';
  $('start').onclick=function(){S.step=0;show()};
 }
 function question(){
@@ -336,7 +342,7 @@ function result(){
  $('why').textContent=st.why+' '+WORK[S.work]+' '+WHEN[S.when];
  var other=S.areas.filter(function(a){return a!=='chan'});
  $('extra').textContent=HAB[S.habit];
- $('zoom').innerHTML=S.areas.map(function(a){var m=IMG[a];return '<figure style="background-image:url('+m[0]+');background-position:'+m[1]+(m[2]?';background-size:'+m[2]:'')+'"><figcaption>'+AREA[a]+'<span>'+ZCAP[a]+'</span></figcaption></figure>'}).join('');
+ $('zoom').innerHTML=S.areas.map(function(a){var m=IMG[a];return '<figure style="background-image:url('+m[0]+');background-position:'+m[1]+(m[2]?';background-size:'+m[2]:'')+'"><figcaption>'+AREA[a]+'<span>'+(a==='vai'&&(S.stage==='lon'||S.stage==='cham')?(S.stage==='lon'?'Cơ cổ vai gồng lên mỗi lần bạn cúi nhìn màn hình hay ngồi lâu.':'Cơ cổ vai gồng lên mỗi lần bạn cúi, đỡ người thân hay ngồi lâu.'):ZCAP[a])+'</span></figcaption></figure>'}).join('');
  $('warn').innerHTML=st.warn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('');
  $('gift6').hidden=S.stage!=='moi';
  $('zmsg').textContent=zText();$('zok').hidden=true;
