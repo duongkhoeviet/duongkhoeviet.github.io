@@ -121,7 +121,7 @@ h1 i,h1 em{background:linear-gradient(100deg,#9B1B1B,#C2566A 35%,#3E9C85 65%,#9B
 .meter i{background:linear-gradient(90deg,#9ED9C6,#2F7A68,#B07A3E);background-size:200% 100%;animation:hvShimmer 6s ease-in-out infinite}
 footer{background:rgba(250,246,240,.6)}
 /* hiện dần khi cuộn */
-.hv-rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.hv-rv{opacity:.35;transform:translateY(12px);transition:opacity .45s ease-out,transform .45s ease-out}
 .hv-rv.in{opacity:1;transform:none}
 /* gợn sáng khi chạm */
 .hv-rip{position:fixed;z-index:90;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(62,156,133,.75);box-shadow:0 0 18px rgba(158,217,198,.9);animation:hvRip .7s ease-out forwards}

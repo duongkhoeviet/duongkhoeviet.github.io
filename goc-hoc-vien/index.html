@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://duongkhoeviet.com/goc-hoc-vien/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hv.css">
+<link rel="stylesheet" href="hv.css?v=1229">
 <style>
 .hero{padding:clamp(16px,3vw,28px) 0 0}
 .hero-box{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(420px,58vw,560px);display:flex;align-items:center;background:#3A1712}
@@ -30,7 +30,21 @@
 @media(max-width:760px){.hero-box{align-items:flex-end;min-height:680px;background:#FAF7F2}.hero-box img{object-position:60% 15%;height:46%}
 .hero-box::after{background:linear-gradient(180deg,rgba(250,247,242,0) 30%,#FAF7F2 47%)}}
 </style>
-</head>
+<style id="gh-fix-1229">
+html body .top:not(#_){background:rgba(250,246,240,.97)}
+html body .sec-h h2:not(#_)::after{bottom:-.22em;height:.2em;border-radius:99px}
+html body .hero-box:not(#_){background:#FAF6F0}
+html body .hero-box img:not(#_){left:auto;right:0;width:48%;object-position:50% 18%}
+html body .hero-box:not(#_)::after{background:linear-gradient(90deg,#FAF6F0 0%,#FAF6F0 50%,rgba(250,246,240,.55) 60%,rgba(250,246,240,0) 72%)}
+@media(max-width:760px){html body .hero-box:not(#_){flex-direction:column;align-items:stretch}
+ html body .hero-box img:not(#_){position:relative;width:100%;height:300px;inset:auto;object-position:50% 15%}
+ html body .hero-box:not(#_)::after{display:none}}
+html body .course .ph em:not(#_){right:auto;width:fit-content;max-width:calc(100% - 36px)}
+html body .course .ph img.fit-contain:not(#_){object-fit:contain;background:#F4EEE4}
+html body .feats:not(#_){display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+html body .course p.sub:not(#_){text-wrap:pretty}
+@media(max-width:560px){html body .feats:not(#_){display:flex;flex-wrap:wrap;gap:6px}html body .feats li:not(#_){background:#F6EFE4;border:1px solid #EADBC6;border-radius:99px;padding:3px 10px;font-size:13px}html body .feats li:not(#_)::before{content:none}}
+</style></head>
 <body>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="../img/logo.png" alt="Logo Dưỡng Khỏe Việt"><span><b>GÓC HỌC VIÊN</b><small>HỌC HIỂU · THỰC HÀNH · CHĂM CẢ NHÀ</small></span></a>
@@ -46,7 +60,7 @@
 <main>
 <section class="hero"><div class="wrap">
   <div class="hero-box">
-    <img src="../img/vt-thao-studio.jpg" alt="Bích Thảo mỉm cười trong phòng chăm sóc">
+    <img src="../img/vt-thao-studio-hero.jpg" alt="Bích Thảo mỉm cười trong phòng chăm sóc">
     <div class="hero-tx">
       <span class="kick">Một tài khoản · nhiều hành trình dưỡng khỏe</span>
       <h1>Học để hiểu,<br><i>chạm để thương.</i></h1>
@@ -72,7 +86,7 @@
     <div class="bd">
       <span class="pill live">🔒 Dành cho học viên đã đăng ký · 8 buổi</span>
       <h3>Chạm Thương</h3>
-      <p class="sub" style="margin:0">8 buổi, 8 bài chạm để bạn tự chăm người thân, ông bà, con và chính mình mỗi tối tại nhà.</p>
+      <p class="sub" style="margin:0">8 buổi để bạn tự chăm người thân, ông bà, con và chính mình mỗi tối tại nhà.</p>
       <ul class="feats"><li>8 bài chạm mang về</li><li>Điểm danh từng buổi</li><li>Đấu trường ôn bài</li><li>Bảng điểm riêng</li></ul>
       <div><a class="btn" href="cham-thuong/">Vào cổng khóa học ↗</a></div>
     </div>
@@ -83,25 +97,25 @@
     <div class="bd">
       <span class="pill live">🔒 Dành cho học viên đã đăng ký</span>
       <h3>Chạm Từng Lớp</h3>
-      <p class="sub" style="margin:0">Nhìn xuyên lớp da, cơ nông, cơ sâu. Tên cơ Việt – Anh, đầu bám → cuối bám, và chỗ dễ đau của mẹ sau sinh, ông bà, dân văn phòng.</p>
+      <p class="sub" style="margin:0">Nhìn xuyên lớp da, cơ nông, cơ sâu. Tên cơ Việt – Anh, đầu bám → cuối bám, và chỗ dễ đau của mẹ sau sinh, ông bà, dân&nbsp;văn&nbsp;phòng.</p>
       <ul class="feats"><li>30 cơ, 5 vùng</li><li>Thanh trượt xuyên lớp</li><li>Đường tay khi chạm</li><li>Thử thách giấu tên</li></ul>
       <div><a class="btn" href="cham-tung-lop/">Vào bảo tàng cơ ↗</a></div>
     </div>
   </article>
 
   <article class="card course">
-    <div class="ph"><img src="ban-do-co-the/img/co-the.jpg" alt="Minh họa các cơ quan trong cơ thể" loading="lazy" style="object-position:50% 30%"><em>Dành cho học viên VIP &amp; người làm nghề chăm sóc</em></div>
+    <div class="ph"><img src="ban-do-co-the/img/co-the-card.jpg" alt="Minh họa các cơ quan trong cơ thể" loading="lazy"><em>Dành cho học viên VIP &amp; người làm nghề chăm sóc</em></div>
     <div class="bd">
       <span class="pill">Mỗi ngày một kiến thức</span>
       <h3>Bản đồ cơ thể: hiểu để dưỡng</h3>
       <p class="sub" style="margin:0">Chạm vào 12 cơ quan để biết vị trí, chức năng và cách dưỡng khỏe theo Tây y, Đông y và dinh dưỡng. Thêm ba vùng Tam Tiêu, thử thách vị trí và 5 câu hỏi mới mỗi ngày.</p>
       <ul class="feats"><li>12 cơ quan</li><li>Ba vùng Tam Tiêu</li><li>Thử thách tính điểm</li><li>5 câu mỗi ngày</li></ul>
-      <div><a class="btn" href="ban-do-co-the/">Vào bảo tàng cơ thể ↗</a></div>
+      <div><a class="btn" href="ban-do-co-the/">Mở bản đồ cơ thể ↗</a></div>
     </div>
   </article>
 
   <article class="card course">
-    <div class="ph"><img src="so-tay-an-duong/den.jpg" alt="Hàng đèn dầu nhỏ đang cháy trên nền kem và xanh mint" loading="lazy"><em>Miễn phí cho mọi người</em></div>
+    <div class="ph"><img class="fit-contain" src="so-tay-an-duong/den.jpg" alt="Hàng đèn dầu nhỏ đang cháy trên nền kem và xanh mint" loading="lazy"><em>Miễn phí cho mọi người</em></div>
     <div class="bd">
       <span class="pill">Khi phải tạm nghỉ vì sức khỏe hay tới kỳ</span>
       <h3>Sổ tay An Dưỡng</h3>
@@ -144,7 +158,7 @@
 </div></footer>
 
 
-<script src="hv.js"></script>
+<script src="hv.js?v=1229"></script>
 <script>
 {
   const d=new Date();
