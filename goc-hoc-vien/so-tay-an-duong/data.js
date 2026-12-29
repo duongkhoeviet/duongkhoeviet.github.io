@@ -20,6 +20,7 @@ window.SOTAY=[
     ]
    },
    "Kiểm tra có tính định kỳ + chăm sóc thường xuyên = Bảo dưỡng.",
+   {"h": "Dưỡng khỏe = Bảo tồn + Nuôi dưỡng, mỗi ngày", "li": ["🧹 Bảo tồn: bỏ dần thói quen không tốt", "🌱 Nuôi dưỡng: thêm vào thói quen tốt", "Mẹo nhớ: như chăm vườn, nhổ cỏ dại là bảo tồn, tưới nước là nuôi dưỡng. Mỗi ngày bớt một cái xấu, thêm một cái tốt."], "ul": 1},
    {
     "h": "Thân – Nghiệp – Tâm",
     "li": [
@@ -80,7 +81,10 @@ window.SOTAY=[
     "a": 0,
     "e": "Bàn đứng vững nhờ đủ 4 chân. Thiếu chân nào, sức khỏe chênh chân đó.",
     "dkv": 1
-   }
+   },
+   {"t": "Dưỡng khỏe mỗi ngày gồm 2 việc nào?", "o": ["Bảo tồn và nuôi dưỡng sức khỏe", "Uống thuốc và đi khám", "Ăn thật nhiều và ngủ thật nhiều", "Chỉ nghỉ ngơi khi thấy mệt"], "a": 0, "e": "Dưỡng khỏe = bảo tồn + nuôi dưỡng sức khỏe mỗi ngày."},
+   {"t": "Bảo tồn sức khỏe là làm gì?", "o": ["Thêm vào thói quen tốt", "Bỏ dần thói quen không tốt", "Chỉ đi khám khi đau", "Mua thật nhiều thuốc bổ"], "a": 1, "e": "Bảo tồn là bỏ dần thói quen không tốt, như nhổ cỏ dại trong vườn."},
+   {"t": "Tập thêm thói quen tốt mỗi ngày là đang làm việc gì?", "o": ["Bảo tồn", "Điều trị", "Nuôi dưỡng", "Kiểm tra định kỳ"], "a": 2, "e": "Nuôi dưỡng là thêm vào thói quen tốt, như tưới nước cho cây."}
   ],
   "dkv": "Dưỡng khỏe là chăm sóc cơ thể mỗi ngày: trước khi mệt mỏi thành bệnh, và sau điều trị để cơ thể phục hồi tốt hơn. Bắt đầu từ đôi tay, giấc ngủ, bữa ăn và nếp sống ngay trong nhà mình."
  },
