@@ -31,7 +31,7 @@
       '<input type="tel" name="phone" inputmode="tel" maxlength="14" placeholder="Số Zalo" autocomplete="tel" required>'+
       '<input class="dl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
       '</div>'+
-      '<label class="dl-c"><input type="checkbox" name="consent"> Mình đồng ý để Thảo lưu tên và số Zalo này để liên hệ với mình. Thảo không chia sẻ cho ai.</label>'+
+      '<label class="dl-c"><input type="checkbox" name="consent"> Mình đồng ý để Thảo lưu tên và số Zalo này để liên hệ với mình. Thảo không chia&nbsp;sẻ cho&nbsp;ai.</label>'+
       '<div class="dl-b"><button type="submit">Gửi cho Thảo</button></div>'+
       '<p class="dl-m" hidden></p></form>';
     var f = box.querySelector('form'), m = box.querySelector('.dl-m'), b = f.querySelector('button');
