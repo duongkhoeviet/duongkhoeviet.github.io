@@ -55,7 +55,7 @@ function table(top,sub,L){
   <text x="300" y="97" text-anchor="middle" ${F} font-size="16" font-weight="600" fill="#FFF4E4">${sub}</text>`;
   L.forEach(([t,u,c,e],i)=>{const x=105+i*130;s+=`<rect x="${x-13}" y="110" width="26" height="150" rx="6" fill="${c}" class="leg" style="animation-delay:${i*.15}s"/>
    <circle cx="${x}" cy="300" r="40" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="311" text-anchor="middle" font-size="30">${e}</text>
-   <text x="${x}" y="364" text-anchor="middle" ${F} font-size="18" font-weight="700" fill="${c}">${t}</text><text x="${x}" y="388" text-anchor="middle" ${F} font-size="15" fill="#6b5a52">${u}</text>`});
+   <text x="${x}" y="${u?364:372}" text-anchor="middle" ${F} font-size="${u?18:20}" font-weight="700" fill="${c}">${t}</text>${u?`<text x="${x}" y="388" text-anchor="middle" ${F} font-size="15" fill="#6b5a52">${u}</text>`:''}`});
   return s+'</svg>'}
 const NS=[['Xanh','#4E9A4A','#fff','rau cải, rau ngót, rau má','Can','gan','Mộc'],['Đỏ','#C8413A','#fff','cà chua, gấc, đậu đỏ','Tâm','tim','Hỏa'],['Vàng','#E3A72F','#fff','bí đỏ, khoai lang, bắp','Tỳ','lá lách','Thổ'],['Trắng','#F4F0E6','#5E140D','củ cải, hạt sen, đậu phụ','Phế','phổi','Kim'],['Đen, tím','#3B2E4A','#fff','đậu đen, mè đen, nấm mèo','Thận','thận','Thủy']];
 function nguSac(){const a='ans'+(++N);let s=`<svg viewBox="0 0 600 430" class="dg">${arrow(a)}
@@ -71,7 +71,7 @@ function nguSac(){const a='ans'+(++N);let s=`<svg viewBox="0 0 600 430" class="d
  return s+'</svg>'}
 const W='#A3271C',G='#2F7A68',Y='#B07A3E',D='#5E140D';
 const FIGS={
-'nen-tang':[draw('4 chân bàn dưỡng khỏe mỗi ngày',table('Dưỡng khỏe mỗi ngày','triết lý Dưỡng Khỏe Việt',[['Tinh thần','lạc quan','#A3271C','😊'],['Vận động','hợp lý','#2F7A68','🚶‍♀️'],['Ngủ, nghỉ','đủ giấc','#5B6FA8','🌙'],['Dinh dưỡng','cân bằng','#B07A3E','🍲']]),'Thiếu một chân thì bàn chênh. Mỗi ngày tự hỏi: hôm nay mình đã đủ 4 chân chưa?'),
+'nen-tang':[draw('4 chân bàn dưỡng khỏe mỗi ngày',table('Dưỡng khỏe mỗi ngày','triết lý Dưỡng Khỏe Việt',[['Tinh thần','','#A3271C','😊'],['Vận động','','#2F7A68','🚶‍♀️'],['Ngủ, nghỉ','','#5B6FA8','🌙'],['Dinh dưỡng','','#B07A3E','🍲']]),'Thiếu một chân thì bàn chênh. Mỗi ngày tự hỏi: hôm nay mình đã đủ 4 chân chưa?'),
  draw('Cơ bản – Nền tảng',ladder('nt',[
   {top:'Ngôi nhà',c:D,steps:['Viên gạch','Bức tường','Căn phòng','Nhiều tầng','Ngôi nhà']},
   {top:'Đất nước',c:W,steps:['Gia đình','Khu phố','Phường, xã','Tỉnh, thành','Đất nước']},
